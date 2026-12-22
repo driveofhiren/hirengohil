@@ -1,89 +1,69 @@
 import React, { useEffect, useRef, useState } from 'react'
+import { LuPalette } from 'react-icons/lu'
+import ThemeThumb from './ThemeThumb'
 import themes from '../themes'
 
 const ThemePicker = ({ theme, onChange }) => {
 	const [open, setOpen] = useState(false)
+	const root = useRef(null)
 	const toggle = useRef(null)
-	const panel = useRef(null)
 
 	useEffect(() => {
 		if (!open) return undefined
-		const checked = panel.current.querySelector('input:checked')
-		if (checked) checked.focus({ preventScroll: true })
+		root.current.querySelector('input:checked').focus({ preventScroll: true })
 		const onKey = (e) => {
-			if (e.key === 'Escape') close()
+			if (e.key !== 'Escape') return
+			setOpen(false)
+			toggle.current.focus({ preventScroll: true })
+		}
+		const onPress = (e) => {
+			if (!root.current.contains(e.target)) setOpen(false)
 		}
 		document.addEventListener('keydown', onKey)
-		return () => document.removeEventListener('keydown', onKey)
+		document.addEventListener('pointerdown', onPress)
+		return () => {
+			document.removeEventListener('keydown', onKey)
+			document.removeEventListener('pointerdown', onPress)
+		}
 	}, [open])
 
-	const close = () => {
-		setOpen(false)
-		if (toggle.current) toggle.current.focus({ preventScroll: true })
-	}
-
 	return (
-		<>
+		<div ref={root} className="themes">
 			<button
 				ref={toggle}
 				type="button"
 				className="theme-toggle"
+				aria-label="Change theme"
+				title="Change theme"
 				aria-expanded={open}
 				aria-controls="theme-panel"
-				onClick={() => (open ? close() : setOpen(true))}
+				onClick={() => setOpen(!open)}
 			>
-				Themes
+				<LuPalette aria-hidden="true" />
 			</button>
 
 			{open && (
-				<div
-					ref={panel}
-					id="theme-panel"
-					className="theme-panel"
-					role="dialog"
-					aria-label="Choose a theme"
-				>
-					<div className="theme-panel-top">
-						<p id="theme-title">Choose a theme</p>
-						<button type="button" onClick={close}>
-							Close
-						</button>
-					</div>
-					<div role="radiogroup" aria-labelledby="theme-title">
+				<fieldset id="theme-panel" className="theme-panel">
+					<legend className="theme-legend">Theme</legend>
+					<div className="theme-options">
 						{themes.map((t) => (
 							<label key={t.id} className="theme-option">
 								<input
 									type="radio"
 									name="theme"
 									value={t.id}
-									checked={t.id === theme}
+									checked={t.id === theme.id}
 									onChange={() => onChange(t.id)}
 								/>
-								<span
-									className="theme-swatch"
-									style={{ background: t.ground }}
-									aria-hidden="true"
-								>
-									{t.bars.map((color, i) => (
-										<i
-											key={i}
-											style={{
-												background: color,
-												height: `${28 + i * 15}%`,
-											}}
-										/>
-									))}
-								</span>
-								<span className="theme-label">
-									<b>{t.name}</b>
-									<span>{t.note}</span>
-								</span>
+								<ThemeThumb id={t.id} />
+								<span>{t.name}</span>
 							</label>
 						))}
 					</div>
-				</div>
+					<p className="theme-note">{theme.note}</p>
+				</fieldset>
 			)}
-		</>
+		</div>
 	)
 }
 

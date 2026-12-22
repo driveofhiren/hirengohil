@@ -1,5 +1,7 @@
 import React, { useState } from 'react'
 import Bars from './Bars'
+import ThemePicker from './ThemePicker'
+import useActiveSection from '../useActiveSection'
 
 const LINKS = [
 	['#projects', 'Projects'],
@@ -9,11 +11,14 @@ const LINKS = [
 	['#contact', 'Contact'],
 ]
 
-const Header = ({ resumeData, theme }) => {
+const IDS = LINKS.map(([href]) => href.slice(1))
+
+const Header = ({ resumeData, theme, onTheme }) => {
 	const [open, setOpen] = useState(false)
+	const active = useActiveSection(IDS)
 
 	return (
-		<>
+		<div className="masthead">
 			<nav className="nav" aria-label="Main">
 				<a className="nav-name" href="#home">
 					{resumeData.name}
@@ -30,12 +35,17 @@ const Header = ({ resumeData, theme }) => {
 				<ul id="nav-links" className={open ? 'nav-links is-open' : 'nav-links'}>
 					{LINKS.map(([href, label]) => (
 						<li key={href}>
-							<a href={href} onClick={() => setOpen(false)}>
+							<a
+								href={href}
+								aria-current={href === `#${active}` ? 'true' : undefined}
+								onClick={() => setOpen(false)}
+							>
 								{label}
 							</a>
 						</li>
 					))}
 				</ul>
+				<ThemePicker theme={theme} onChange={onTheme} />
 			</nav>
 
 			<header id="home" className="hero">
@@ -47,7 +57,7 @@ const Header = ({ resumeData, theme }) => {
 					</h1>
 					<p className="hero-role">{resumeData.role}</p>
 					<p className="hero-intro">{resumeData.intro}</p>
-					{/* shown in HR mode only */}
+					{/* the themes that show this list turn it on in their css */}
 					<ul className="hero-contact">
 						<li>
 							<a href={`mailto:${resumeData.email}`}>{resumeData.email}</a>
@@ -80,12 +90,14 @@ const Header = ({ resumeData, theme }) => {
 							View resume
 						</a>
 					</div>
-					<p className="hero-hint">Press the bars to play them.</p>
+					<p className="hero-hint">
+						Press the {theme.keys} to play them.
+					</p>
 				</div>
 				{/* the key makes the bars rise again when the theme changes */}
-				<Bars key={theme} />
+				<Bars key={theme.id} />
 			</header>
-		</>
+		</div>
 	)
 }
 

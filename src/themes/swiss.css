@@ -1,0 +1,367 @@
+/* Swiss: a poster. Giant type on a strict grid */
+
+[data-theme='swiss'] {
+	--ground: #ffffff;
+	--paper: #ffffff;
+	--ink: #0a0a0a;
+	--ink-soft: #4a4a4a;
+	--line: #0a0a0a;
+	--accent: #d50028;
+	--accent-hover: #0a0a0a;
+	--on-accent: #ffffff;
+	--nav-solid: #ffffff;
+	--hero: #e4002b;
+	--hero-ink: #ffffff;
+	--hero-soft: #ffffff;
+
+	--c0: #ffffff;
+	--c1: #ffffff;
+	--c2: #ffffff;
+	--c3: #ffffff;
+	--c4: #ffffff;
+	--c5: #ffffff;
+	--c6: #ffffff;
+	--c7: #ffffff;
+	--c8: #ffffff;
+	--c9: #ffffff;
+	--bar-ink: #d50028;
+	--hit: brightness(0);
+
+	--t1: #e4002b;
+	--t2: #0a0a0a;
+	--t3: #0a0a0a;
+	--t4: #e4002b;
+	--t1-ink: #ffffff;
+	--t2-ink: #ffffff;
+	--t3-ink: #ffffff;
+	--t4-ink: #ffffff;
+
+	--music: #0a0a0a;
+	--music-ink: #ffffff;
+	--music-well: #262626;
+	--contact: #e4002b;
+	--contact-ink: #ffffff;
+
+	--display: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+	--body: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+	--heavy: 800;
+	--tracking: -0.05em;
+}
+
+/* Poster: facts along the top, strips from the right, the name across the foot */
+[data-theme='swiss'] .hero h1 {
+	letter-spacing: -0.065em;
+}
+
+[data-theme='swiss'] .button {
+	border-color: #0a0a0a;
+	background: #0a0a0a;
+}
+
+[data-theme='swiss'] .button-quiet {
+	border-color: #ffffff;
+	background: transparent;
+	color: #ffffff;
+}
+
+[data-theme='swiss'] .button:hover {
+	border-color: #ffffff;
+	background: #ffffff;
+	color: #d50028;
+}
+
+/* ten strips, one under the other, growing from the right edge */
+[data-theme='swiss'] .bars {
+	display: grid;
+	grid-template-rows: repeat(10, 1fr);
+	gap: 4px;
+	justify-items: end;
+}
+
+[data-theme='swiss'] .bar {
+	position: relative;
+	left: auto;
+	width: var(--h);
+	height: 100%;
+}
+
+[data-theme='swiss'] .bar-fill {
+	right: 0;
+	transform-origin: right;
+	animation-name: slide;
+}
+
+[data-theme='swiss'] .bar.is-hit .bar-fill {
+	animation-name: stretch, glow;
+}
+
+[data-theme='swiss'] .bar-note {
+	top: 50%;
+	right: auto;
+	bottom: auto;
+	left: 0.75rem;
+	font-weight: 700;
+	transform: translateY(-50%);
+}
+
+@keyframes slide {
+	from {
+		transform: scaleX(0);
+	}
+}
+
+@keyframes stretch {
+	25% {
+		transform: scaleX(1.05);
+	}
+}
+
+/* Projects: an index of names, as large as they will go */
+[data-theme='swiss'] .tiles {
+	display: block;
+	border-bottom: 4px solid #0a0a0a;
+}
+
+[data-theme='swiss'] .tiles li:nth-child(n) .tile {
+	display: grid;
+	grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+	gap: 2rem;
+	align-items: start;
+	min-height: 0;
+	padding: 1.25rem 0 2.25rem;
+	border-top: 4px solid #0a0a0a;
+	background: none;
+	color: #0a0a0a;
+	transition: none;
+}
+
+[data-theme='swiss'] .tile h3 {
+	font-size: clamp(2.25rem, 5.2vw, 5rem);
+	line-height: 0.92;
+	letter-spacing: -0.055em;
+	justify-content: flex-start;
+}
+
+[data-theme='swiss'] .tile svg {
+	width: 0.6em;
+	height: 0.6em;
+	margin-top: 0.14em;
+}
+
+[data-theme='swiss'] .tile .tech {
+	opacity: 1;
+	font-weight: 600;
+}
+
+[data-theme='swiss'] .tiles li:nth-child(n) .tile:hover {
+	background: #e4002b;
+	box-shadow: -1.25rem 0 0 #e4002b, 1.25rem 0 0 #e4002b;
+	color: #ffffff;
+}
+
+[data-theme='swiss'] .project-row {
+	grid-template-columns: 4fr 6fr 2.5fr 1.25rem;
+}
+
+[data-theme='swiss'] .skills {
+	gap: 2.5rem 1.5rem;
+}
+
+[data-theme='swiss'] .skills > div {
+	padding-top: 0.75rem;
+	border-top: 4px solid #0a0a0a;
+}
+
+/* Graphics: every piece whole, in the same square, on a hairline grid */
+[data-theme='swiss'] .sheet {
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+	grid-template-rows: none;
+	gap: 1px;
+	padding: 1px;
+	background: #c4c4c4;
+}
+
+[data-theme='swiss'] .sheet-prakarsh .art:nth-child(n) {
+	grid-area: auto;
+	aspect-ratio: 1;
+	padding: 0.875rem;
+}
+
+[data-theme='swiss'] .sheet-prakarsh .art img {
+	object-fit: contain;
+	object-position: center;
+}
+
+[data-theme='swiss'] .contact-email {
+	font-weight: 800;
+	font-size: clamp(1.375rem, 7.1vw, 6.75rem);
+	letter-spacing: -0.055em;
+	line-height: 1;
+	text-decoration: none;
+}
+
+[data-theme='swiss'] .contact-email:hover {
+	text-decoration: underline;
+	text-decoration-thickness: 0.06em;
+}
+
+@media (min-width: 901px) {
+	[data-theme='swiss'] {
+		--h0: 26%;
+		--h1: 38%;
+		--h2: 31%;
+		--h3: 47%;
+		--h4: 58%;
+		--h5: 43%;
+		--h6: 72%;
+		--h7: 64%;
+		--h8: 86%;
+		--h9: 100%;
+	}
+
+	[data-theme='swiss'] .hero {
+		display: grid;
+		grid-template-rows: auto minmax(0, 1fr) auto;
+	}
+
+	[data-theme='swiss'] .hero-text {
+		display: contents;
+	}
+
+	[data-theme='swiss'] .hero {
+		grid-template-columns: 3fr 5fr 4fr;
+		gap: 0 2rem;
+	}
+
+	[data-theme='swiss'] .hero-role {
+		grid-area: 1 / 1;
+		margin: 1.75rem 0;
+		padding-left: var(--gutter);
+	}
+
+	[data-theme='swiss'] .hero-intro {
+		grid-area: 1 / 2;
+		margin: 1.75rem 0;
+		font-size: 1.125rem;
+	}
+
+	[data-theme='swiss'] .actions {
+		grid-area: 1 / 3;
+		align-self: start;
+		justify-content: flex-end;
+		margin: 1.75rem 0;
+		padding-right: var(--gutter);
+	}
+
+	[data-theme='swiss'] .hero-hint {
+		grid-area: 2 / 1;
+		z-index: 1;
+		max-width: 11rem;
+		margin: 0;
+		padding-left: var(--gutter);
+		box-sizing: content-box;
+	}
+
+	[data-theme='swiss'] .bars {
+		position: relative;
+		inset: auto;
+		grid-area: 2 / 1 / 3 / 4;
+	}
+
+	[data-theme='swiss'] .hero h1 {
+		grid-area: 3 / 1 / 4 / 4;
+		margin: 0;
+		padding: 0.06em 0 0.12em calc(var(--gutter) - 0.05em);
+		font-size: min(20vw, 38vh);
+		line-height: 0.86;
+		white-space: nowrap;
+	}
+
+	[data-theme='swiss'] .hero h1 span {
+		display: inline;
+	}
+
+	/* Section titles stand on end down the left margin */
+	[data-theme='swiss'] :is(#projects, #skills, #graphics) {
+		display: grid;
+		grid-template-columns: clamp(5rem, 10vw, 9.5rem) minmax(0, 1fr);
+		column-gap: clamp(2rem, 4vw, 4rem);
+		align-items: start;
+	}
+
+	[data-theme='swiss'] :is(#projects, #skills, #graphics) > * {
+		grid-column: 2;
+	}
+
+	[data-theme='swiss'] :is(#projects, #skills, #graphics) > h2 {
+		position: sticky;
+		top: calc(var(--nav) + 1.5rem);
+		grid-column: 1;
+		grid-row: 1 / span 4;
+		margin: 0;
+		font-size: clamp(5.5rem, 11vw, 10.5rem);
+		line-height: 0.8;
+		writing-mode: vertical-rl;
+		transform: rotate(180deg);
+	}
+
+	[data-theme='swiss'] #skills {
+		min-height: clamp(26rem, 46vw, 44rem);
+	}
+
+	[data-theme='swiss'] .contact h2,
+	[data-theme='swiss'] .music h2 {
+		font-size: clamp(4rem, 9vw, 7.5rem);
+		line-height: 0.9;
+	}
+}
+
+@media (max-width: 900px) {
+	[data-theme='swiss'] {
+		--h0: 30%;
+		--h1: 44%;
+		--h2: 36%;
+		--h3: 52%;
+		--h4: 62%;
+		--h5: 48%;
+		--h6: 74%;
+		--h7: 66%;
+		--h8: 88%;
+		--h9: 100%;
+	}
+
+	[data-theme='swiss'] .hero h1 {
+		font-size: 33vw;
+		line-height: 0.8;
+	}
+
+	[data-theme='swiss'] .bars {
+		flex: none;
+		height: 21rem;
+		max-height: none;
+		margin-bottom: 1.5rem;
+		gap: 3px;
+	}
+
+	[data-theme='swiss'] h2 {
+		font-size: clamp(3.25rem, 19vw, 8rem);
+		letter-spacing: -0.065em;
+	}
+
+	[data-theme='swiss'] .tiles li:nth-child(n) .tile {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 1rem;
+	}
+
+	[data-theme='swiss'] .tile h3 {
+		font-size: clamp(2.25rem, 11.5vw, 5rem);
+	}
+
+	[data-theme='swiss'] .project-row {
+		grid-template-columns: minmax(0, 1fr) 1.25rem;
+	}
+
+	[data-theme='swiss'] .sheet {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}

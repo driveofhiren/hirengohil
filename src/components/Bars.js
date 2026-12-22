@@ -1,21 +1,19 @@
 import React, { useRef } from 'react'
 
 // Ten bars, ten notes of a C minor pentatonic scale, low to high.
-// "tall" is the height on wide screens, where the first five bars sit under
-// the hero text. "short" is the height on phones, where the bars get their
-// own row. Colours come from the theme: --c0 to --c9 for the bars and --k0 to
-// --k9 for the note names.
+// Everything visual comes from the theme's css: --h0 to --h9 for the heights,
+// --c0 to --c9 for the colours and --k0 to --k9 for the note names.
 const BARS = [
-	{ note: 'C', octave: 3, freq: 130.81, tall: 9, short: 34 },
-	{ note: 'E♭', octave: 3, freq: 155.56, tall: 15, short: 48 },
-	{ note: 'F', octave: 3, freq: 174.61, tall: 11, short: 40 },
-	{ note: 'G', octave: 3, freq: 196.0, tall: 18, short: 62 },
-	{ note: 'B♭', octave: 3, freq: 233.08, tall: 14, short: 52 },
-	{ note: 'C', octave: 4, freq: 261.63, tall: 40, short: 74 },
-	{ note: 'E♭', octave: 4, freq: 311.13, tall: 57, short: 66 },
-	{ note: 'F', octave: 4, freq: 349.23, tall: 49, short: 86 },
-	{ note: 'G', octave: 4, freq: 392.0, tall: 76, short: 78 },
-	{ note: 'B♭', octave: 4, freq: 466.16, tall: 92, short: 100 },
+	{ note: 'C', octave: 3, freq: 130.81 },
+	{ note: 'E♭', octave: 3, freq: 155.56 },
+	{ note: 'F', octave: 3, freq: 174.61 },
+	{ note: 'G', octave: 3, freq: 196.0 },
+	{ note: 'B♭', octave: 3, freq: 233.08 },
+	{ note: 'C', octave: 4, freq: 261.63 },
+	{ note: 'E♭', octave: 4, freq: 311.13 },
+	{ note: 'F', octave: 4, freq: 349.23 },
+	{ note: 'G', octave: 4, freq: 392.0 },
+	{ note: 'B♭', octave: 4, freq: 466.16 },
 ]
 
 let audio
@@ -94,8 +92,7 @@ const Bars = () => {
 					className="bar"
 					aria-label={`Play ${bar.note.replace('♭', ' flat')} ${bar.octave}`}
 					style={{
-						'--tall': `${bar.tall}%`,
-						'--short': `${bar.short}%`,
+						'--h': `var(--h${i})`,
 						'--color': `var(--c${i})`,
 						'--key': `var(--k${i}, var(--bar-ink))`,
 						'--i': i,

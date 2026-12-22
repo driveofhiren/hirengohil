@@ -1,0 +1,418 @@
+/* Night: a film. A city at sunset, posters on a reel, then the credits */
+
+[data-theme='night'] {
+	--ground: #10131a;
+	--paper: #1b202b;
+	--ink: #eef0f5;
+	--ink-soft: #a9b1bf;
+	--line: #2d3443;
+	--accent: #ffb35c;
+	--accent-hover: #ff8f6b;
+	--on-accent: #1d1206;
+	--nav-solid: #10131a;
+
+	--c0: #ffc46b;
+	--c1: #ffad5f;
+	--c2: #ff955a;
+	--c3: #ff7f5e;
+	--c4: #fb6f6c;
+	--c5: #ee637f;
+	--c6: #dd5f98;
+	--c7: #cd65b4;
+	--c8: #b96ec9;
+	--c9: #a676d8;
+	--bar-ink: #c9cfdb;
+	--hit: brightness(1.3) saturate(1.3);
+
+	--t1: #5a2340;
+	--t2: #3a2a5c;
+	--t3: #1f2c47;
+	--t4: #6b3326;
+	--t1-ink: #ffe9ee;
+	--t2-ink: #efe9ff;
+	--t3-ink: #e6eefc;
+	--t4-ink: #ffeadf;
+
+	--music: #181c26;
+	--music-ink: var(--ink);
+	--music-well: #0a0c11;
+	--contact: #181c26;
+	--contact-ink: #1d1206;
+
+	--display: 'Red Hat Display', 'Segoe UI', system-ui, sans-serif;
+	--body: 'Red Hat Text', 'Segoe UI', system-ui, sans-serif;
+	--heavy: 900;
+	--tracking: -0.03em;
+	--radius: 10px;
+	color-scheme: dark;
+}
+
+/* the reels run off both sides of the screen */
+[data-theme='night'] body {
+	overflow-x: clip;
+}
+
+[data-theme='night'] h2 {
+	text-align: center;
+}
+
+/* Opening scene: the name in the sky, the sun behind the city */
+[data-theme='night'] .hero {
+	background: linear-gradient(
+		#10131a,
+		#1d1730 38%,
+		#4b2149 68%,
+		#a8485b 92%
+	);
+}
+
+[data-theme='night'] .hero::before {
+	content: '';
+	position: absolute;
+	bottom: -7%;
+	left: 50%;
+	width: min(40vh, 60vw, 24rem);
+	aspect-ratio: 1;
+	border-radius: 50%;
+	background: linear-gradient(#ffd08a, #ff955a 55%, #ee637f);
+	box-shadow: 0 0 90px 10px rgba(255, 149, 90, 0.3);
+	transform: translateX(-50%);
+}
+
+[data-theme='night'] .hero-text {
+	width: auto;
+	padding: clamp(1.5rem, 7vh, 5rem) var(--gutter) 0;
+	text-align: center;
+}
+
+[data-theme='night'] .hero h1 {
+	margin-left: 0;
+}
+
+[data-theme='night'] .hero-role {
+	margin-top: clamp(0.75rem, 2.5vh, 1.75rem);
+}
+
+[data-theme='night'] .hero-intro {
+	margin-left: auto;
+	margin-right: auto;
+	color: #d3d6e2;
+}
+
+[data-theme='night'] .actions {
+	justify-content: center;
+}
+
+[data-theme='night'] .hero-hint {
+	color: #d3d6e2;
+}
+
+/* Ten buildings. The theme colour shows through as lit windows. */
+[data-theme='night'] .bar-fill {
+	right: 0;
+	background: repeating-linear-gradient(
+			90deg,
+			#0b0d12 0 9px,
+			transparent 9px 15px
+		),
+		repeating-linear-gradient(to top, #0b0d12 0 12px, transparent 12px 20px),
+		color-mix(in srgb, var(--color) 42%, #0b0d12);
+	border-top: 6px solid #0b0d12;
+}
+
+[data-theme='night'] .bar:hover .bar-fill {
+	filter: brightness(1.6);
+}
+
+[data-theme='night'] .bar-note {
+	bottom: 0;
+	padding: 0.75rem 0 0.875rem;
+	background: #0b0d12;
+}
+
+/* Projects: a reel of posters, the sun lower in each one */
+[data-theme='night'] .tiles,
+[data-theme='night'] .sheet {
+	display: flex;
+	gap: 1rem;
+	margin: 0 calc(50% - 50vw);
+	padding: 4px max(var(--gutter), calc(50vw - 45rem + var(--gutter))) 1.5rem;
+	overflow-x: auto;
+	scroll-snap-type: x proximity;
+	scroll-padding: 0 max(var(--gutter), calc(50vw - 45rem + var(--gutter)));
+	scrollbar-color: var(--accent) #232938;
+}
+
+[data-theme='night'] .tiles li {
+	flex: 0 0 min(30rem, 82vw);
+	scroll-snap-align: start;
+}
+
+[data-theme='night'] .tiles li:nth-child(n) .tile {
+	position: relative;
+	z-index: 0;
+	justify-content: flex-end;
+	gap: 0.75rem;
+	min-height: clamp(28rem, 72vh, 38rem);
+	overflow: hidden;
+	background: linear-gradient(var(--sky), #10131a 82%);
+	color: #ffffff;
+}
+
+[data-theme='night'] .tiles li:nth-child(1) {
+	--sky: #c9553f;
+	--sun: 8%;
+}
+[data-theme='night'] .tiles li:nth-child(2) {
+	--sky: #a33f63;
+	--sun: 20%;
+}
+[data-theme='night'] .tiles li:nth-child(3) {
+	--sky: #6a3a7c;
+	--sun: 32%;
+}
+[data-theme='night'] .tiles li:nth-child(4) {
+	--sky: #2b3a6b;
+	--sun: 44%;
+}
+
+[data-theme='night'] .tile::before {
+	content: '';
+	position: absolute;
+	top: var(--sun);
+	left: 50%;
+	z-index: -2;
+	width: 46%;
+	aspect-ratio: 1;
+	border-radius: 50%;
+	background: linear-gradient(#ffd08a, #ff7f5e);
+	transform: translateX(-50%);
+	transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[data-theme='night'] .tile:hover::before {
+	transform: translate(-50%, -8%);
+}
+
+/* the ground, which the sun sinks behind and the text stands on */
+[data-theme='night'] .tile::after {
+	content: '';
+	position: absolute;
+	inset: 52% 0 0;
+	z-index: -1;
+	background: #10131a;
+}
+
+[data-theme='night'] .tile h3 {
+	font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+}
+
+[data-theme='night'] .tile {
+	outline: 1px solid #2d3443;
+	outline-offset: -1px;
+}
+
+[data-theme='night'] .tile:focus-visible {
+	outline: 3px solid #ffffff;
+	outline-offset: -8px;
+}
+
+/* Everything that is a list runs like the credits, off one centre line */
+[data-theme='night'] .list-title {
+	text-align: center;
+}
+
+[data-theme='night'] .rows li .project-row {
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	gap: 0 2.5rem;
+	padding: 0.75rem 0;
+	border: 0;
+}
+
+[data-theme='night'] .project-row h4 {
+	grid-row: 1 / span 2;
+	text-align: right;
+}
+
+[data-theme='night'] .project-row p {
+	grid-column: 2;
+	max-width: 32rem;
+}
+
+[data-theme='night'] .project-row svg {
+	display: none;
+}
+
+[data-theme='night'] .project-row:hover h4 {
+	text-decoration: underline;
+	text-underline-offset: 0.25em;
+}
+
+[data-theme='night'] .skills {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 2.5rem 3rem;
+}
+
+[data-theme='night'] .skills > div {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+	gap: 1.5rem;
+}
+
+[data-theme='night'] .skills h3 {
+	margin: 0;
+	font-size: 1.1875rem;
+	line-height: 1.75;
+	text-align: right;
+}
+
+/* Graphics: one strip per set, every design whole */
+[data-theme='night'] .set-title {
+	justify-content: center;
+	text-align: center;
+}
+
+[data-theme='night'] .sheet {
+	gap: 0.625rem;
+}
+
+[data-theme='night'] .sheet .art:nth-child(n) {
+	flex: none;
+	height: clamp(16rem, 44vh, 24rem);
+	aspect-ratio: auto;
+}
+
+[data-theme='night'] .art img {
+	width: auto;
+	max-width: none;
+}
+
+/* Music: the big screen, then the tracks */
+[data-theme='night'] .music-grid {
+	grid-template-columns: minmax(0, 1fr);
+	max-width: 70rem;
+}
+
+[data-theme='night'] .music-intro {
+	position: static;
+	text-align: center;
+}
+
+[data-theme='night'] .video {
+	box-shadow: 0 30px 120px rgba(238, 99, 127, 0.28);
+}
+
+/* Contact: the last of the sun */
+[data-theme='night'] .contact {
+	overflow: hidden;
+	background: linear-gradient(#181c26, #4b2149 75%, #a8485b);
+}
+
+[data-theme='night'] .contact .section {
+	position: relative;
+	z-index: 0;
+	padding-top: clamp(9rem, 17vw, 17rem);
+	text-align: center;
+}
+
+[data-theme='night'] .contact .section::before {
+	content: '';
+	position: absolute;
+	top: clamp(3rem, 6vw, 6rem);
+	left: 50%;
+	z-index: -1;
+	width: max(100vw, 60rem);
+	aspect-ratio: 1;
+	border-radius: 50%;
+	background: linear-gradient(#ffd08a, #ff955a 45%);
+	transform: translateX(-50%);
+}
+
+[data-theme='night'] .contact-email,
+[data-theme='night'] .contact-phone {
+	margin-left: auto;
+	margin-right: auto;
+}
+
+[data-theme='night'] .social {
+	justify-content: center;
+}
+
+@media (min-width: 901px) {
+	[data-theme='night'] {
+		--h0: 17%;
+		--h1: 30%;
+		--h2: 22%;
+		--h3: 27%;
+		--h4: 13%;
+		--h5: 10%;
+		--h6: 19%;
+		--h7: 33%;
+		--h8: 24%;
+		--h9: 29%;
+	}
+
+	[data-theme='night'] .hero h1 {
+		font-size: clamp(4rem, min(13vw, 21vh), 13rem);
+	}
+
+	[data-theme='night'] .hero h1 span {
+		display: inline;
+	}
+
+	[data-theme='night'] .bar:nth-child(3n + 1) {
+		flex: 1.3;
+	}
+
+	[data-theme='night'] .bar:nth-child(3n) {
+		flex: 0.8;
+	}
+
+	[data-theme='night'] .tracks {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+@media (min-width: 901px) and (max-height: 760px) {
+	[data-theme='night'] .hero::before {
+		width: 32vh;
+	}
+}
+
+@media (max-width: 900px) {
+	[data-theme='night'] {
+		--h0: 52%;
+		--h1: 84%;
+		--h2: 62%;
+		--h3: 74%;
+		--h4: 40%;
+		--h5: 34%;
+		--h6: 56%;
+		--h7: 92%;
+		--h8: 66%;
+		--h9: 80%;
+	}
+
+	[data-theme='night'] .hero::before {
+		bottom: 6%;
+		width: 62vw;
+	}
+
+	[data-theme='night'] .bars {
+		max-height: 17rem;
+	}
+
+	[data-theme='night'] .rows li .project-row {
+		gap: 0 1.25rem;
+	}
+
+	[data-theme='night'] .skills {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 1.5rem;
+	}
+
+	[data-theme='night'] .skills > div {
+		gap: 1.25rem;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+	}
+}

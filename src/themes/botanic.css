@@ -1,0 +1,484 @@
+/* Botanic: a garden, arched windows and a postcard */
+
+[data-theme='botanic'] {
+	--ground: #113a2d;
+	--paper: #1a4a3a;
+	--ink: #fbe6e1;
+	--ink-soft: #c5d3c4;
+	--line: #35604f;
+	--accent: #f5b0a1;
+	--accent-hover: #e8c468;
+	--on-accent: #113a2d;
+	--nav-solid: #113a2d;
+
+	--c0: #f9d5cf;
+	--c1: #f6c2b8;
+	--c2: #f0a294;
+	--c3: #ea8d76;
+	--c4: #efb06a;
+	--c5: #e8c468;
+	--c6: #f6dc9a;
+	--c7: #f7ece0;
+	--c8: #e58f7b;
+	--c9: #f2b8c6;
+	--bar-ink: #113a2d;
+	--hit: brightness(1.18) saturate(1.3);
+
+	--t1: #f0a294;
+	--t2: #1f5a46;
+	--t3: #1f5a46;
+	--t4: #e8c468;
+	--t1-ink: #113a2d;
+	--t2-ink: #fbe6e1;
+	--t3-ink: #fbe6e1;
+	--t4-ink: #113a2d;
+
+	--music: #0b2a20;
+	--music-ink: var(--ink);
+	--music-well: #061b14;
+	--contact: #f9d5cf;
+	--contact-ink: #113a2d;
+
+	--display: 'Young Serif', Georgia, serif;
+	--body: 'Karla', 'Segoe UI', system-ui, sans-serif;
+	--heavy: 400;
+	--tracking: -0.02em;
+	--radius: 28px;
+	color-scheme: dark;
+}
+
+/* A garden: the tall flowers stand at the sides, the name in the clearing */
+[data-theme='botanic'] .hero-text {
+	width: auto;
+	max-width: 46rem;
+	margin: 0 auto;
+	padding: clamp(1.5rem, 8vh, 5.5rem) var(--gutter) 0;
+	text-align: center;
+}
+
+[data-theme='botanic'] .hero h1 {
+	margin-left: 0;
+	line-height: 0.95;
+	letter-spacing: -0.03em;
+}
+
+[data-theme='botanic'] .hero-intro {
+	margin-left: auto;
+	margin-right: auto;
+}
+
+[data-theme='botanic'] .actions {
+	justify-content: center;
+}
+
+[data-theme='botanic'] .button {
+	border-radius: 999px;
+}
+
+[data-theme='botanic'] .bars {
+	--size: clamp(4.25rem, 8.6vw, 8.5rem);
+}
+
+/* the stem */
+[data-theme='botanic'] .bar::before {
+	content: '';
+	position: absolute;
+	top: 1rem;
+	bottom: 0;
+	left: calc(50% - 2px);
+	width: 4px;
+	background: #6fae78;
+}
+
+/* a pair of leaves */
+[data-theme='botanic'] .bar::after {
+	content: '';
+	position: absolute;
+	bottom: 14%;
+	left: 50%;
+	width: calc(var(--size) * 0.62);
+	height: calc(var(--size) * 0.3);
+	background: radial-gradient(
+				100% 100% at 0 100%,
+				#6fae78 99%,
+				transparent
+			)
+			left / 50% 100% no-repeat,
+		radial-gradient(100% 100% at 100% 100%, #4f8f62 99%, transparent) right /
+			50% 100% no-repeat;
+	border-radius: 0 100% 0 100%;
+	transform: translateX(-50%);
+}
+
+/* the flower: six petals drawn as circles round the middle */
+[data-theme='botanic'] .bar-fill {
+	--petal: radial-gradient(circle closest-side, var(--color) 97%, transparent);
+	z-index: 1;
+	top: 0;
+	right: auto;
+	bottom: auto;
+	left: 50%;
+	width: var(--size);
+	height: var(--size);
+	margin-left: calc(var(--size) / -2);
+	background: radial-gradient(
+			circle closest-side,
+			#113a2d 33%,
+			transparent 34%
+		),
+		var(--petal) 50% 0 / 44% 44% no-repeat,
+		var(--petal) 98% 25% / 44% 44% no-repeat,
+		var(--petal) 98% 75% / 44% 44% no-repeat,
+		var(--petal) 50% 100% / 44% 44% no-repeat,
+		var(--petal) 2% 75% / 44% 44% no-repeat,
+		var(--petal) 2% 25% / 44% 44% no-repeat;
+	transform-origin: center;
+	animation-name: bloom;
+}
+
+/* some are daisies, some are tulips */
+[data-theme='botanic'] .bar:nth-child(3n + 2) .bar-fill {
+	border-radius: 50%;
+	background: radial-gradient(
+			circle closest-side,
+			#113a2d 34%,
+			transparent 35%
+		),
+		repeating-conic-gradient(
+			var(--color) 0 20deg,
+			color-mix(in srgb, var(--color) 62%, #113a2d) 20deg 30deg
+		);
+}
+
+[data-theme='botanic'] .bar:nth-child(5n + 4) .bar-fill {
+	width: calc(var(--size) * 0.72);
+	height: calc(var(--size) * 0.86);
+	margin-left: calc(var(--size) * -0.36);
+	border-radius: 12% 12% 50% 50% / 8% 8% 70% 70%;
+	background: var(--color);
+	clip-path: polygon(
+		0 0,
+		26% 24%,
+		50% 0,
+		74% 24%,
+		100% 0,
+		100% 100%,
+		0 100%
+	);
+}
+
+[data-theme='botanic'] .bar.is-hit .bar-fill {
+	animation-name: sway, glow;
+}
+
+[data-theme='botanic'] .bar-note {
+	z-index: 2;
+	top: calc(var(--size) / 2);
+	bottom: auto;
+	color: #fbe6e1;
+	transform: translateY(-50%);
+	pointer-events: none;
+}
+
+[data-theme='botanic'] .bar:nth-child(5n + 4) .bar-note {
+	color: #113a2d;
+}
+
+@keyframes bloom {
+	from {
+		transform: scale(0) rotate(-120deg);
+	}
+}
+
+@keyframes sway {
+	25% {
+		transform: scale(1.18) rotate(28deg);
+	}
+}
+
+[data-theme='botanic'] h2 {
+	text-align: center;
+}
+
+/* Projects: four arched windows */
+[data-theme='botanic'] .tiles {
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 1rem;
+}
+
+[data-theme='botanic'] .tiles li:nth-child(n) {
+	grid-column: auto;
+}
+
+[data-theme='botanic'] .tile {
+	justify-content: flex-end;
+	gap: 1rem;
+	min-height: clamp(27rem, 40vw, 36rem);
+	padding: 40% 1.5rem 2.25rem;
+	border-radius: 999px 999px 20px 20px;
+	text-align: center;
+}
+
+[data-theme='botanic'] .tile h3 {
+	flex-direction: column-reverse;
+	align-items: center;
+	font-size: clamp(1.5rem, 2.2vw, 2rem);
+	line-height: 1.15;
+}
+
+[data-theme='botanic'] .tile .tech {
+	opacity: 1;
+}
+
+[data-theme='botanic'] .list-title {
+	text-align: center;
+}
+
+/* The rest in two columns, like the index of a field guide */
+[data-theme='botanic'] .rows {
+	columns: 2;
+	column-gap: clamp(2rem, 5vw, 5rem);
+}
+
+[data-theme='botanic'] .rows li {
+	break-inside: avoid;
+}
+
+[data-theme='botanic'] .rows li .project-row {
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: 0.125rem 1rem;
+	border-top: 0;
+	border-bottom: 1px dotted #7fa38f;
+}
+
+[data-theme='botanic'] .project-row h4 {
+	font-family: var(--display);
+	font-weight: 400;
+	font-size: 1.1875rem;
+}
+
+[data-theme='botanic'] .project-row p {
+	grid-area: 2 / 1 / 3 / 3;
+}
+
+[data-theme='botanic'] .project-row .tech {
+	grid-area: 1 / 2;
+}
+
+[data-theme='botanic'] .project-row svg {
+	display: none;
+}
+
+/* Skills: plant labels */
+[data-theme='botanic'] .skills {
+	gap: 0;
+	overflow: hidden;
+}
+
+[data-theme='botanic'] .skills > div {
+	margin: 0 -1px -1px 0;
+	padding: 2rem 1rem;
+	border: solid var(--line);
+	border-width: 0 1px 1px 0;
+	text-align: center;
+}
+
+/* Graphics: whole designs mounted on paper, like pressed plants */
+[data-theme='botanic'] .set-title {
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+}
+
+[data-theme='botanic'] .sheet {
+	--per-row: 4;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 1rem;
+}
+
+[data-theme='botanic'] .sheet-prakarsh {
+	--per-row: 5;
+}
+
+[data-theme='botanic'] .sheet .art:nth-child(n) {
+	width: calc((100% - (var(--per-row) - 1) * 1rem) / var(--per-row));
+	aspect-ratio: 4 / 5;
+	padding: 1rem;
+	border-radius: 6px;
+	background: #fdf6ee;
+}
+
+[data-theme='botanic'] .sheet .art img {
+	object-fit: contain;
+	object-position: center;
+}
+
+[data-theme='botanic'] .music h2,
+[data-theme='botanic'] .music-intro > p {
+	text-align: left;
+}
+
+/* Contact: a postcard */
+[data-theme='botanic'] .contact {
+	padding: clamp(2.5rem, 7vw, 6rem) var(--gutter);
+	background: var(--ground);
+}
+
+[data-theme='botanic'] .contact .section {
+	display: grid;
+	grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+	grid-template-rows: 1fr auto auto auto 1fr;
+	column-gap: clamp(2rem, 6vw, 5.5rem);
+	max-width: 66rem;
+	padding: clamp(1.5rem, 4vw, 3.5rem);
+	border-radius: 12px;
+	background: linear-gradient(#e6bdb5, #e6bdb5) 45.5% 50% / 1px 78%
+			no-repeat,
+		#f9d5cf;
+	color: #113a2d;
+}
+
+[data-theme='botanic'] .contact h2 {
+	grid-area: 1 / 1 / 5 / 2;
+	margin: 0;
+	text-align: left;
+}
+
+[data-theme='botanic'] .contact .section > :not(h2) {
+	grid-column: 2;
+}
+
+[data-theme='botanic'] .contact-email {
+	grid-row: 2;
+	font-size: clamp(1.125rem, 2.4vw, 1.875rem);
+	font-weight: 400;
+}
+
+[data-theme='botanic'] .contact-phone {
+	grid-row: 3;
+	margin-top: 0.5rem;
+	font-size: 1.1875rem;
+}
+
+[data-theme='botanic'] .social {
+	grid-row: 4;
+	display: block;
+	margin-top: 1.5rem;
+}
+
+[data-theme='botanic'] .contact .section > .copyright {
+	grid-area: 5 / 1;
+	align-self: end;
+	margin: 0;
+}
+
+@media (min-width: 901px) {
+	[data-theme='botanic'] {
+		--h0: 84%;
+		--h1: 58%;
+		--h2: 69%;
+		--h3: 29%;
+		--h4: 19%;
+		--h5: 23%;
+		--h6: 31%;
+		--h7: 62%;
+		--h8: 50%;
+		--h9: 88%;
+	}
+
+	[data-theme='botanic'] .hero {
+		min-height: 43rem;
+	}
+
+	/* the clearing between the third and eighth flower */
+	[data-theme='botanic'] .hero-text {
+		max-width: none;
+		width: 41vw;
+		padding: clamp(1.5rem, 6vh, 5rem) 0 0;
+	}
+
+	[data-theme='botanic'] .hero h1 {
+		font-size: clamp(3.25rem, min(8.4vw, 15vh), 8.5rem);
+	}
+}
+
+@media (min-width: 901px) and (max-width: 1250px) {
+	[data-theme='botanic'] .hero-text {
+		width: 35vw;
+	}
+}
+
+@media (max-width: 900px) {
+	[data-theme='botanic'] {
+		--h0: 96%;
+		--h1: 70%;
+		--h2: 84%;
+		--h3: 56%;
+		--h4: 72%;
+		--h5: 52%;
+		--h6: 80%;
+		--h7: 62%;
+		--h8: 90%;
+		--h9: 74%;
+	}
+
+	[data-theme='botanic'] .hero h1 {
+		font-size: clamp(3.5rem, 20vw, 9rem);
+	}
+
+	[data-theme='botanic'] .bars {
+		--size: clamp(2.5rem, 11.6vw, 6rem);
+	}
+
+	[data-theme='botanic'] .bar-note {
+		font-size: 0.75rem;
+	}
+
+	[data-theme='botanic'] .tiles {
+		grid-template-columns: minmax(0, 1fr);
+		max-width: 26rem;
+		margin: 0 auto;
+	}
+
+	[data-theme='botanic'] .tile {
+		min-height: 25rem;
+		padding-top: 30%;
+	}
+
+	[data-theme='botanic'] .rows {
+		columns: 1;
+	}
+
+	[data-theme='botanic'] .skills > div {
+		padding: 1.5rem 0.5rem;
+	}
+
+	[data-theme='botanic'] .sheet {
+		--per-row: 2;
+		gap: 0.75rem;
+	}
+
+	[data-theme='botanic'] .sheet .art:nth-child(n) {
+		width: calc((100% - 0.75rem) / 2);
+		padding: 0.625rem;
+	}
+
+	[data-theme='botanic'] .contact {
+		padding: 2.5rem 1rem;
+	}
+
+	[data-theme='botanic'] .contact .section {
+		display: block;
+		background: #f9d5cf;
+	}
+
+	[data-theme='botanic'] .contact h2 {
+		margin-bottom: 1.5rem;
+	}
+
+	[data-theme='botanic'] .contact .section > .copyright {
+		margin-top: 2rem;
+	}
+}
