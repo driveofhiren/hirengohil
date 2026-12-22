@@ -209,7 +209,7 @@ const resumeData = {
 			name: 'Judgement',
 			description:
 				'A card game where you predict how many rounds you will win. Accurate predictions score points, and a Master Suit makes it harder.',
-			url: 'http://judgementhiren.s3-website.us-east-2.amazonaws.com/',
+			url: 'https://cardgame-alpha-inky.vercel.app/',
 			live: true,
 		},
 		{
