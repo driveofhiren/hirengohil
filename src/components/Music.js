@@ -1,74 +1,57 @@
-import React, { Component } from 'react'
+import React from 'react'
 
-import { Spotify } from 'react-spotify-embed'
+// https://open.spotify.com/track/ID?si=... -> https://open.spotify.com/embed/track/ID
+const embedUrl = (url) =>
+	url.split('?')[0].replace('spotify.com/', 'spotify.com/embed/')
 
-export default class Music extends Component {
-	render() {
-		let resumeData = this.props.resumeData
-		return (
-			<section id="productions">
-				<div>
-					<h1>
-						<span>Music</span>
-					</h1>
-					<div className="portfolio-item">
-						{resumeData.music &&
-							resumeData.music.map((item) => {
-								return (
-									<div className="" key={item.id}>
-										<Spotify wide link={item.imgurl} />
-										{/* <div className="overlay ">
-                                                        <div className="music-item-meta center-block">
-                                                            <h6>{item.name}</h6>
-                                                        </div>
-                                                    </div> */}
-									</div>
-								)
-							})}
-					</div>
-
-					<h1>
-						<span>Videos</span>
-					</h1>
-					<div className="player-container">
+const Music = ({ resumeData }) => (
+	<section id="productions" className="music">
+		<div className="section music-grid">
+			<div className="music-intro">
+				<h2>Music</h2>
+				<p>
+					I produce as Spirit Toy. Listen here, or on{' '}
+					<a
+						href={`https://open.spotify.com/artist/${resumeData.spotifyId}`}
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						Spotify
+					</a>{' '}
+					and{' '}
+					<a
+						href={`https://soundcloud.com/${resumeData.soundcloudId}`}
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						SoundCloud
+					</a>
+					.
+				</p>
+				<iframe
+					className="video"
+					src="https://www.youtube.com/embed/videoseries?list=PL1t6M0BZsk-SQUiaJHuA74pafr0Szq2NZ"
+					title="Spirit Toy videos on YouTube"
+					loading="lazy"
+					allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+					allowFullScreen
+				/>
+			</div>
+			<ul className="tracks">
+				{resumeData.music.map((track) => (
+					<li key={track.id}>
 						<iframe
-							width="70%"
-							height="504px"
-							src="https://www.youtube.com/embed/videoseries?si=jh1EqnRja0KYdLbh&list=PL1t6M0BZsk-SQUiaJHuA74pafr0Szq2NZ"
-							title="Spirit Toy Music"
-							frameBorder=""
-							allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-							allowFullScreen
-							style={{
-								borderRadius: '5px',
-							}}
-						></iframe>
-					</div>
-					{/* <h1>
-						<span>Discography</span>
-					</h1>
-					<div className="player-container">
-						<iframe
-							width="70%"
-							height="450px"
-							scrolling="no"
-							frameBorder="no"
-							allow="autoplay"
-							src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/1653131743&color=%23040460&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true"
-						></iframe>
-						<div>
-							<a
-								href="https://soundcloud.com/spirittoy"
-								target="_blank"
-							></a>
-							<a
-								href="https://soundcloud.com/spirittoy/sets/spirit-toy-hir-n"
-								target="_blank"
-							></a>
-						</div>
-					</div> */}
-				</div>
-			</section>
-		)
-	}
-}
+							src={embedUrl(track.url)}
+							title={`${track.name} on Spotify`}
+							height="80"
+							loading="lazy"
+							allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+						/>
+					</li>
+				))}
+			</ul>
+		</div>
+	</section>
+)
+
+export default Music

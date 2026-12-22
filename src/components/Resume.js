@@ -1,48 +1,21 @@
-import React, { Component } from 'react'
+import React from 'react'
 
-export default class Resume extends Component {
-	render() {
-		let resumeData = this.props.resumeData
-		return (
-			<>
-				<section id="skills">
-					<div className="col-md-3">
-						<h1>
-							<span>Skills</span>
-						</h1>
-					</div>
+const Resume = ({ resumeData }) => (
+	<section id="skills" className="section">
+		<h2>Skills</h2>
+		<div className="skills">
+			{resumeData.skills.map((s) => (
+				<div key={s.group}>
+					<h3>{s.group}</h3>
+					<ul>
+						{s.items.map((item) => (
+							<li key={item}>{item}</li>
+						))}
+					</ul>
+				</div>
+			))}
+		</div>
+	</section>
+)
 
-					<section id="skill" style={{ backgroundColor: '#1B3A4B' }}>
-						<div className="container">
-							<div className="row skill">
-								<div className="skills-container">
-									{resumeData.skills.map((item) => (
-										<div
-											key={item.skillname}
-											className="col-lg-3"
-										>
-											<div className="skill-item fright">
-												{item.skillname}
-												{/* <div className="progress">
-<div
-className="progress-bar"
-style={{
-width: `${item.level}%`,
-backgroundColor: this.getBackgroundColor(item.level),
-}}
->
-.
-</div>
-</div> */}
-											</div>
-										</div>
-									))}
-								</div>
-							</div>
-						</div>
-					</section>
-				</section>
-			</>
-		)
-	}
-}
+export default Resume

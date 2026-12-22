@@ -1,33 +1,42 @@
 import React from 'react'
+import { FaGithub, FaInstagram, FaLinkedin, FaYoutube } from 'react-icons/fa6'
+
+const ICONS = {
+	github: FaGithub,
+	instagram: FaInstagram,
+	linkedin: FaLinkedin,
+	youtube: FaYoutube,
+}
 
 const Footer = ({ resumeData }) => (
-	<footer style={{ backgroundColor: '#1B3A4B', padding: '20px 0px 5px 0px' }}>
-		<div style={{ textAlign: 'center', color: '#ffffff' }}>
-			<p>&copy; 2024 {resumeData.name}. All rights reserved.</p>
-			<div>
-				<ul
-					className="social"
-					style={{ listStyle: 'none', padding: 0 }}
-				>
-					{resumeData.socialLinks &&
-						resumeData.socialLinks.map((item) => (
-							<li
-								key={item.name}
-								style={{ display: 'inline', margin: '0 10px' }}
-							>
-								<a href={item.url}>
-									<i
-										className={item.className}
-										style={{
-											fontSize: '20px',
-											color: '#ffffff',
-										}}
-									/>
-								</a>
-							</li>
-						))}
-				</ul>
-			</div>
+	<footer id="contact" className="contact">
+		<div className="section">
+			<h2>Contact</h2>
+			<a className="contact-email" href={`mailto:${resumeData.email}`}>
+				{resumeData.email}
+			</a>
+			<a
+				className="contact-phone"
+				href={`tel:${resumeData.phone.replace(/[^+\d]/g, '')}`}
+			>
+				{resumeData.phone}
+			</a>
+			<ul className="social">
+				{resumeData.socialLinks.map(({ icon, label, url }) => {
+					const Icon = ICONS[icon]
+					return (
+						<li key={url}>
+							<a href={url} target="_blank" rel="noopener noreferrer">
+								<Icon aria-hidden="true" />
+								{label}
+							</a>
+						</li>
+					)
+				})}
+			</ul>
+			<p className="copyright">
+				&copy; {new Date().getFullYear()} {resumeData.name}
+			</p>
 		</div>
 	</footer>
 )

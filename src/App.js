@@ -1,23 +1,23 @@
-import React, { Component } from 'react'
+import React from 'react'
 import Header from './components/Header'
-import Resume from './components/Resume'
 import Portfolio from './components/Portfolio'
+import Resume from './components/Resume'
+import Graphics from './components/Graphics'
+import Music from './components/Music'
 import Footer from './components/Footer'
 import resumeData from './resumeData'
-import Graphics from './components/Graphics'
 
-class App extends Component {
-	render() {
-		return (
-			<div className="App">
-				<Header resumeData={resumeData} />
-				<Resume resumeData={resumeData} />
-				<Portfolio resumeData={resumeData} />
-				<Graphics resumeData={resumeData} />
-				<Footer resumeData={resumeData} />
-			</div>
-		)
-	}
-}
+const App = () => (
+	<>
+		<Header resumeData={resumeData} />
+		<main>
+			<Portfolio resumeData={resumeData} />
+			<Resume resumeData={resumeData} />
+			<Graphics resumeData={resumeData} />
+			<Music resumeData={resumeData} />
+		</main>
+		<Footer resumeData={resumeData} />
+	</>
+)
 
 export default App
