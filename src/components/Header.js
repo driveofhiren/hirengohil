@@ -1,122 +1,71 @@
-import React from 'react'
-import Button from 'react-bootstrap/Button'
+import React, { useState } from 'react'
+import Bars from './Bars'
 
-const Header = ({ resumeData }) => (
-	<>
-		<header id="home">
-			<nav id="nav-wrap">
-				<a
-					className="mobile-btn"
-					href="#nav-wrap"
-					title="Show navigation"
+const LINKS = [
+	['#projects', 'Projects'],
+	['#skills', 'Skills'],
+	['#graphics', 'Graphics'],
+	['#productions', 'Music'],
+	['#contact', 'Contact'],
+]
+
+const Header = ({ resumeData }) => {
+	const [open, setOpen] = useState(false)
+
+	return (
+		<>
+			<nav className="nav" aria-label="Main">
+				<a className="nav-name" href="#home">
+					{resumeData.name}
+				</a>
+				<button
+					type="button"
+					className="nav-toggle"
+					aria-expanded={open}
+					aria-controls="nav-links"
+					onClick={() => setOpen(!open)}
 				>
-					Show navigation
-				</a>
-				<a className="mobile-btn" href="#1" title="Hide navigation">
-					Hide navigation
-				</a>
-				<ul id="nav" className="nav">
-					<li className="current">
-						<a className="smoothscroll " href="#home">
-							Home
-						</a>
-					</li>
-					<li>
-						<a className="smoothscroll" href="#skills">
-							Skills
-						</a>
-					</li>
-					<li>
-						<a className="smoothscroll w" href="#projects">
-							Projects
-						</a>
-					</li>
-					<li>
-						<a className="smoothscroll g" href="#graphics">
-							Graphics
-						</a>
-					</li>
-					{/* <li>
-						<a className="smoothscroll m" href="#productions">
-							Productions
-						</a>
-					</li> */}
+					{open ? 'Close' : 'Menu'}
+				</button>
+				<ul id="nav-links" className={open ? 'nav-links is-open' : 'nav-links'}>
+					{LINKS.map(([href, label]) => (
+						<li key={href}>
+							<a href={href} onClick={() => setOpen(false)}>
+								{label}
+							</a>
+						</li>
+					))}
 				</ul>
 			</nav>
 
-			<div className="row banner">
-				<div className="banner-text">
-					<h1 className="responsive-headline">
-						I am {resumeData.name}
+			<header id="home" className="hero">
+				<div className="hero-text">
+					<h1>
+						{resumeData.name.split(' ').map((word) => (
+							<span key={word}>{word} </span>
+						))}
 					</h1>
-					<h3>{resumeData.roleDescription}</h3>
-					<div className="text-center mt-4">
-						<Button
-							style={{
-								background: '#4D194D',
-								color: '#ffffff',
-								marginRight: '10px',
-							}}
+					<p className="hero-role">{resumeData.role}</p>
+					<p className="hero-intro">{resumeData.intro}</p>
+					<div className="actions">
+						<a className="button" href={`mailto:${resumeData.email}`}>
+							Email me
+						</a>
+						<a
+							className="button button-quiet"
+							href={resumeData.cv}
+							target="_blank"
+							rel="noopener noreferrer"
 						>
-							<a
-								href={`mailto:${resumeData.email}`}
-								style={{
-									textDecoration: 'none',
-									color: 'inherit',
-								}}
-							>
-								Email
-							</a>
-						</Button>
-						<Button
-							style={{
-								background: '#3E1F47',
-								color: '#0d0325',
-								marginRight: '10px',
-							}}
-						>
-							<a
-								href={`tel:${resumeData.phone}`}
-								style={{
-									textDecoration: 'none',
-									color: 'inherit',
-								}}
-							>
-								Call
-							</a>
-						</Button>
-						<Button
-							style={{
-								backgroundColor: '#1B3A4B',
-								color: '#0d0325',
-								marginRight: '10px',
-							}}
-							onClick={() =>
-								(window.location.href = resumeData.cv)
-							}
-							className="btn btn-outline-info"
-						>
-							My Resume
-						</Button>
+							View resume
+						</a>
 					</div>
-					<hr />
-					<ul className="social">
-						{resumeData.socialLinks &&
-							resumeData.socialLinks.map((item) => (
-								<li key={item.name}>
-									<a href={item.url}>
-										<i
-											className={item.className}
-											style={{ fontSize: '30px' }}
-										/>
-									</a>
-								</li>
-							))}
-					</ul>
+					<p className="hero-hint">Press the bars to play them.</p>
 				</div>
-			</div>
-		</header>
-	</>
-)
+				<Bars />
+			</header>
+		</>
+	)
+}
 
 export default Header

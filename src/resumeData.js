@@ -1,88 +1,39 @@
 const resumeData = {
 	imagebaseurl: 'https://driveofhiren.github.io/',
 	name: 'Hiren Gohil',
-	role: 'Web Developer, Music Producer, Graphic Designer',
+	role: 'Web developer, music producer, graphic designer',
 	cv: 'https://drive.google.com/file/d/1s5KAkCp5Oa4t-nz1BMXVxuhjjgk1nfXF/view?usp=drive_link',
-	roleDescription: (
-		<p style={{ fontSize: '26px' }}>
-			I am a skilled professional, adept in the realms of
-			<span
-				style={{
-					color: '#312244',
-					margin: '0 5px',
-				}}
-			>
-				IT Systems & Infrastructure
-			</span>
-			,
-			<span
-				style={{
-					color: '#312244',
-					margin: '0 5px',
-				}}
-			>
-				{' '}
-				Full Stack Development
-			</span>
-			, and
-			<span
-				style={{
-					color: '#312244',
-					margin: '0 5px',
-				}}
-			>
-				Digital Media Production
-			</span>
-			, seamlessly blending my creative instincts with technical
-			expertise.
-		</p>
-	),
+	intro: 'I work across full stack development, IT systems and infrastructure, and digital media production.',
 	socialLinks: [
 		{
-			name: 'linkedin',
+			icon: 'linkedin',
+			label: 'LinkedIn',
 			url: 'https://www.linkedin.com/in/hiren-gohil-362356142/',
-			className: 'fab fa-linkedin',
 		},
 		{
-			name: 'github',
+			icon: 'github',
+			label: 'GitHub',
 			url: 'https://github.com/driveofhiren',
-			className: 'fab fa-github',
 		},
-		// {
-
-		// 	name: 'twitter',
-		// 	url: 'https://twitter.com/spirit_toy',
-		// 	className: 'fab fa-twitter',
-		// },
 		{
-			name: 'instagram',
+			icon: 'instagram',
+			label: 'Instagram, personal',
 			url: 'https://www.instagram.com/h.gohil/',
-			className: 'fab fa-instagram',
 		},
-		// {
-		// 	name: 'soundcloud',
-		// 	url: 'https://soundcloud.com/spirittoy',
-		// 	className: 'fab fa-soundcloud',
-		// },
 		{
-			name: 'youtube',
-			url: 'https://www.youtube.com/channel/UCRN6zHj_YuzDrH9qTw6FMIQ',
-			className: 'fab fa-youtube',
-		},
-		// {
-		// 	name: 'spotify',
-		// 	url: 'https://open.spotify.com/artist/4G4Ko6bMdUf1hADOhCkd4c',
-		// 	className: 'fab fa-spotify',
-		// },
-		{
-			name: 'instagram',
+			icon: 'instagram',
+			label: 'Instagram, Spirit Toy',
 			url: 'https://www.instagram.com/spirit.toy/',
-			className: 'fab fa-instagram',
+		},
+		{
+			icon: 'youtube',
+			label: 'YouTube',
+			url: 'https://www.youtube.com/channel/UCRN6zHj_YuzDrH9qTw6FMIQ',
 		},
 	],
 
 	aboutme:
-		"I'm Hiren Yogeshbhai Gohil, a tech enthusiast with a Bachelor's in Information & Technology from SVIT, Vasad, India, and currently pursuing Web Development at Conestoga College. I have a diverse background, having worked as a Technician, Graphic Designer, and Music Producer for multiple record labels. Let's innovate together!",
+		"I'm Hiren Yogeshbhai Gohil, a tech enthusiast with a Bachelor's in Information & Technology from SVIT, Vasad, India, and a post-graduate credential in Web Development from Conestoga College. I have a diverse background, having worked as a Technician, Graphic Designer, and Music Producer for multiple record labels. Let's innovate together!",
 
 	email: 'hirengohil7792@gmail.com',
 	phone: '+1-437-799-3689',
@@ -123,289 +74,234 @@ const resumeData = {
 			Achievements: '',
 		},
 	],
-	skillsDescription: 'Your skills here',
 	skills: [
-		// Front-End Development
 		{
-			skillname: 'HTML5, CSS, Tailwind CSS',
+			group: 'Front end',
+			items: [
+				'HTML5, CSS',
+				'Tailwind CSS',
+				'JavaScript',
+				'React.js, Next.js',
+				'WordPress',
+			],
 		},
 		{
-			skillname: 'JavaScript, React.js, Next.js',
+			group: 'Back end',
+			items: [
+				'Node.js, Express.js',
+				'Python (Flask, Django)',
+				'PHP',
+				'ASP.NET',
+				'GraphQL, RESTful APIs',
+			],
 		},
 		{
-			skillname: 'Figma, Adobe XD, Photoshop, Illustrator, Canva',
+			group: 'Data and cloud',
+			items: [
+				'SQL',
+				'MongoDB, Firebase',
+				'AWS (EC2, S3, Lambda)',
+				'Docker',
+				'GitHub',
+			],
 		},
 		{
-			skillname: 'WordPress',
-		},
-
-		// Back-End & Full-Stack Development
-		{
-			skillname: 'Node.js, Express.js, PHP, ASP.NET',
-		},
-		{
-			skillname: 'Python (Flask, Django)',
+			group: 'AI and analysis',
+			items: [
+				'Python (Pandas, NumPy)',
+				'Generative AI',
+				'Prompt engineering',
+				'Machine learning basics',
+			],
 		},
 		{
-			skillname: 'GraphQL, RESTful APIs',
-		},
-
-		// Databases
-		{
-			skillname: 'SQL, MongoDB, Firebase',
-		},
-
-		// Cloud & DevOps
-		{
-			skillname: 'AWS (EC2, S3, Lambda), Docker, GitHub',
-		},
-
-		// AI, Data & Machine Learning
-		{
-			skillname:
-				'Python (Pandas, NumPy), Generative AI, Prompt Engineering, ML Basics',
-		},
-
-		// System & IT Administration
-		{
-			skillname:
-				'System Administration, Network Fundamentals, ServiceNow',
+			group: 'IT systems',
+			items: [
+				'System administration',
+				'Network fundamentals',
+				'ServiceNow',
+			],
 		},
 		{
-			skillname:
-				'Hardware/Software Troubleshooting (Windows/macOS/Linux)',
+			group: 'Support',
+			items: [
+				'Hardware and software troubleshooting',
+				'Windows, macOS, Linux',
+				'Word, Excel, PowerPoint',
+			],
 		},
-
-		// Multimedia & Creative Production
 		{
-			skillname:
-				'Adobe Premiere Pro, After Effects, FL Studio, Adobe Audition',
+			group: 'Design',
+			items: ['Figma, Adobe XD', 'Photoshop, Illustrator', 'Canva'],
 		},
-
-		// Productivity Tools
 		{
-			skillname: 'Microsoft Office Suite (Word, Excel, PowerPoint)',
+			group: 'Audio and video',
+			items: [
+				'FL Studio, Adobe Audition',
+				'Premiere Pro',
+				'After Effects',
+			],
 		},
 	],
+
+	// Images live in public/images/graphics. Each one has a full size file
+	// (<file>.webp) and a small one for the grid (<file>-sm.webp).
 	graphics: [
 		{
-			id: 7,
-			name: 'Social Media',
-			embedUrl:
-				'https://drive.google.com/file/d/1-io_4R8CqXJXUQKHfARDnwmoZTUeAiWl/preview',
+			id: 'nullzec',
+			title: 'Nullzec',
+			description: 'Social media posts that explain security threats.',
+			items: [
+				{ file: 'nullzec-grandoreiro', name: 'Grandoreiro banking malware post' },
+				{ file: 'nullzec-locky', name: 'Locky ransomware post' },
+				{ file: 'nullzec-mitm', name: 'Man-in-the-middle attacks post' },
+				{ file: 'nullzec-mamba', name: 'Mamba ransomware post' },
+				{ file: 'nullzec-exploits', name: 'Software vulnerabilities post' },
+				{ file: 'nullzec-hygiene', name: 'Cyber hygiene post' },
+				{ file: 'nullzec-tailgating', name: 'Tailgating post' },
+			],
 		},
 		{
-			id: 1,
-			name: 'T-Shirt',
-			embedUrl:
-				'https://drive.google.com/file/d/1-CCdp-HU7taAHy1J_myxQ0P--D2O6nnv/preview',
-		},
-		{
-			id: 2,
-			name: 'Logo',
-			embedUrl:
-				'https://drive.google.com/file/d/1-DhXbhKMuBvbnjI9l2Xjmk-hxYLrspVz/preview',
-		},
-		{
-			id: 3,
-			name: 'Certificate',
-			embedUrl:
-				'https://drive.google.com/file/d/1-GxC9PHiH8yqqjjindupyH1auUJS8ORb/preview',
-		},
-		{
-			id: 4,
-			name: 'ID Card',
-			embedUrl:
-				'https://drive.google.com/file/d/1-fwGujVPcKlX2mfYl5_ekGqSmX6i4Ppf/preview',
-		},
-		{
-			id: 5,
-			name: 'Certificate',
-			embedUrl:
-				'https://drive.google.com/file/d/1-i_dC_GBulF_SPETmwKzFJIjKbgroj4u/preview',
-		},
-		{
-			id: 6,
-			name: 'Social Media',
-			embedUrl:
-				'https://drive.google.com/file/d/1-sEU3LgQ0zBiS3MzNjRmQAkNl_4gPeN7/preview',
-		},
-
-		{
-			id: 8,
-			name: 'Social Media',
-			embedUrl:
-				'https://drive.google.com/file/d/1-py3ZOOUVQh0uXKG54WUNegH4EV2YKfg/preview',
-		},
-		{
-			id: 9,
-			name: 'Social Media',
-			embedUrl:
-				'https://drive.google.com/file/d/1-kUDar0c7J6IxsN2kXPNukp54LMGV2wo/preview',
-		},
-		{
-			id: 10,
-			name: 'Social Media',
-			embedUrl:
-				'https://drive.google.com/file/d/1-vRaMOBoN17-5LOSHqncUW6Rf8ZbjQMA/preview',
-		},
-		{
-			id: 11,
-			name: 'Social Media',
-			embedUrl:
-				'https://drive.google.com/file/d/1-w7eXfuOttZX73Qy7UsfwLfAg9LDBm1l/preview',
-		},
-		{
-			id: 12,
-			name: 'Welcome Banner',
-			embedUrl:
-				'https://drive.google.com/file/d/1Xtwb8ev4lTZg9HqeG0xQrNLSQ87ItpaM/preview',
-		},
-		{
-			id: 13,
-			name: 'Geo Filter Snapchat',
-			embedUrl:
-				'https://drive.google.com/file/d/109e7-lNB8ZEM8HP8a-l3BROpnkTgJby9/preview',
-		},
-		{
-			id: 14,
-			name: 'Momento Design',
-			embedUrl:
-				'https://drive.google.com/file/d/109lQAx-901hOxSCFIYRsSfqqavIa4Afj/preview',
-		},
-		{
-			id: 15,
-			name: 'Geo Filter Snapchat',
-			embedUrl:
-				'https://drive.google.com/file/d/10E8KB7qKEd7e5gforyDVR2NIkN_Jkau2/preview',
-		},
-		{
-			id: 16,
-			name: 'Geo Filter Snapchat',
-			embedUrl:
-				'https://drive.google.com/file/d/1-zznWj4BAsJfP92Z8K5Ce2aOi-V0qIMv/preview',
-		},
-		{
-			id: 17,
-			name: 'Social Media',
-			embedUrl:
-				'https://drive.google.com/file/d/1X189LCdO8vzsKh2-I59A2xcrrvkvGc5C/preview',
+			id: 'prakarsh',
+			title: 'Prakarsh',
+			description:
+				'Branding for the technical symposium at SVIT, Vasad: logo, shirts, certificates, signs and Snapchat filters.',
+			items: [
+				{ file: 'prakarsh-banner', name: 'Welcome banner' },
+				{ file: 'prakarsh-tshirt', name: 'T-shirt' },
+				{ file: 'prakarsh-logo', name: 'Prakarsh XIII logo' },
+				{ file: 'prakarsh-certificate-xiii', name: 'Prakarsh XIII certificate' },
+				{ file: 'prakarsh-certificate-xiv', name: 'Prakarsh XIV certificate' },
+				{ file: 'prakarsh-id-card', name: 'Prakarsh XIV ID card' },
+				{ file: 'prakarsh-memento', name: 'Winner memento' },
+				{ file: 'prakarsh-filter-feather', name: 'Snapchat filter, feather' },
+				{ file: 'prakarsh-filter-letters', name: 'Snapchat filter, lettering' },
+				{ file: 'svit-filter', name: 'Snapchat filter, SVIT' },
+			],
 		},
 	],
 
+	// Projects with live: true get a large tile. The rest go in the GitHub list.
 	portfolio: [
 		{
 			name: 'Live Video to Music Generator',
 			description:
-				'A real-time AI-powered application that analyzes live video using YOLO, OpenCV, and Places365 to generate dynamic music. It maps objects, scenes, and lighting to musical prompts using generative AI.',
-			imgurl: 'https://back-493224371746.us-east1.run.app/',
+				'Watches live video and turns it into music as it plays. Objects, scenes and lighting become musical prompts for generative AI.',
+			tech: 'YOLO, OpenCV, Places365, generative AI',
+			url: 'https://back-493224371746.us-east1.run.app/',
+			live: true,
 		},
 		{
 			name: 'YourStars',
 			description:
-				'YourStars is a dynamic platform that connects users through shared astrological influences, fostering community and cosmic conversation. By exploring personalized placements and engaging in meaningful discussions, users can deepen their astrological journey.',
-			imgurl: 'https://yourstars.vercel.app/',
+				'Connects people through shared astrological placements, with a space to explore them and talk.',
+			url: 'https://yourstars.vercel.app/',
+			live: true,
 		},
 		{
-			name: 'ShiftTime(Shift Schedule Application)',
-			description:
-				'Streamline employee scheduling and time management effortlessly with ShiftTime, leveraging the power of React.js, Node.js, and Flutter.',
-			imgurl: 'https://shifttime.vercel.app/',
+			name: 'ShiftTime',
+			description: 'Employee scheduling and time management.',
+			tech: 'React.js, Node.js, Flutter',
+			url: 'https://shifttime.vercel.app/',
+			live: true,
 		},
 		{
-			name: 'Judgment-Card game',
+			name: 'Judgement',
 			description:
-				'Judgement is a strategic card game where players predict how many rounds they will win. Points are earned based on the accuracy of their predictions, with a "Master Suit" adding extra challenge. The player with the most points wins.',
-			imgurl: 'http://judgementhiren.s3-website.us-east-2.amazonaws.com/',
+				'A card game where you predict how many rounds you will win. Accurate predictions score points, and a Master Suit makes it harder.',
+			url: 'http://judgementhiren.s3-website.us-east-2.amazonaws.com/',
+			live: true,
 		},
 		{
 			name: 'TorpoDect',
 			description:
-				'This Python-based project uses face detection to monitor eyes of driver and detect signs of drowsiness. If the system detects the driver falling asleep, it triggers an emergency alarm to prevent accidents.',
-			imgurl: 'https://github.com/driveofhiren/TorpoDect',
+				"Watches a driver's eyes with face detection and sounds an alarm if they start to fall asleep.",
+			tech: 'Python',
+			url: 'https://github.com/driveofhiren/TorpoDect',
 		},
 		{
 			name: 'Employee Management Portal',
-			description:
-				'The Employee Management Portal utilizes React and GraphQL to efficiently manage employee details.',
-			imgurl: 'https://github.com/driveofhiren/ems',
+			description: 'Manages employee details.',
+			tech: 'React, GraphQL',
+			url: 'https://github.com/driveofhiren/ems',
 		},
 		{
 			name: 'E-commerce Store',
-			description:
-				'E-commerce Store is a platform for buying and selling items. It is built on a  foundation of PHP and MySQL, ensuring reliability and flexibility.',
-			imgurl: 'https://github.com/driveofhiren/ecomphp',
+			description: 'A platform for buying and selling items.',
+			tech: 'PHP, MySQL',
+			url: 'https://github.com/driveofhiren/ecomphp',
 		},
 		{
 			name: 'Book Store',
 			description:
-				'ASP.NET-based e-commerce platform for books, featuring User authentication, Product management, and Order processing. ',
-			imgurl: 'https://github.com/driveofhiren/Book-Store',
+				'An online bookshop with user accounts, product management and order processing.',
+			tech: 'ASP.NET',
+			url: 'https://github.com/driveofhiren/Book-Store',
 		},
 		{
 			name: 'Cosmetics Store',
-			description:
-				'The Bakery Store website boasts a sleek HTML and CSS design, combining conciseness with an inviting aesthetic.',
-			imgurl: 'https://github.com/driveofhiren/Cosmeticd',
+			description: 'A website for a cosmetics shop.',
+			tech: 'HTML, CSS',
+			url: 'https://github.com/driveofhiren/Cosmeticd',
 		},
 		{
-			name: 'Bakery Store ',
-			description:
-				'The Bakery Store is designed with HTML and CSS, focusing on simplicity and user-friendly experience.',
-			imgurl: 'https://github.com/driveofhiren/bakery',
+			name: 'Bakery Store',
+			description: 'A simple, easy to use website for a bakery.',
+			tech: 'HTML, CSS',
+			url: 'https://github.com/driveofhiren/bakery',
 		},
 		{
 			name: 'Musical Artist',
-			description:
-				'The Musical Artist website is built using HTML, CSS, and WordPress, ensuring a versatile and visually appealing online presence.',
-			imgurl: 'https://github.com/driveofhiren/Artist-Website',
+			description: 'A website for a musician.',
+			tech: 'HTML, CSS, WordPress',
+			url: 'https://github.com/driveofhiren/Artist-Website',
 		},
 	],
 	music: [
 		{
 			id: 1,
 			name: 'LoopChild',
-			imgurl: 'https://open.spotify.com/track/5q8qBWksVF89iALJPs90Iq?si=ac7c651f89004dd2',
+			url: 'https://open.spotify.com/track/5q8qBWksVF89iALJPs90Iq?si=ac7c651f89004dd2',
 		},
 		{
 			id: 2,
 			name: 'NeuroWeave',
-			imgurl: 'https://open.spotify.com/track/1NYk83B7KjQXyj4PVsW66t',
+			url: 'https://open.spotify.com/track/1NYk83B7KjQXyj4PVsW66t',
 		},
 		{
 			id: 3,
 			name: 'Tanha',
-			imgurl: 'https://open.spotify.com/track/2ksraD1lL76YJyGGuhyBmk?si=e73781686b5a4090',
+			url: 'https://open.spotify.com/track/2ksraD1lL76YJyGGuhyBmk?si=e73781686b5a4090',
 		},
 		{
 			id: 4,
 			name: 'Mahiya',
-			imgurl: 'https://open.spotify.com/album/3OVfehhI2muqHQIc4r3wae?si=sfi7XUhiRi2k0kPKp_-dpA',
+			url: 'https://open.spotify.com/album/3OVfehhI2muqHQIc4r3wae?si=sfi7XUhiRi2k0kPKp_-dpA',
 		},
 		{
 			id: 5,
 			name: 'Masters',
-			imgurl: 'https://open.spotify.com/track/1YzO9G2ubLqj6tBjWfY2jG?si=a337a283b9fe4298',
+			url: 'https://open.spotify.com/track/1YzO9G2ubLqj6tBjWfY2jG?si=a337a283b9fe4298',
 		},
 		{
 			id: 6,
-			name: 'Masters(Slowed and Reverb)',
-			imgurl: 'https://open.spotify.com/track/49XBPjiXJqMNTtPhZIclwR?si=623fedc5d7524d9e',
+			name: 'Masters (Slowed and Reverb)',
+			url: 'https://open.spotify.com/track/49XBPjiXJqMNTtPhZIclwR?si=623fedc5d7524d9e',
 		},
 		{
 			id: 7,
 			name: 'Tranquil',
-			imgurl: 'https://open.spotify.com/track/0kY03hvGKov6olyWyg7wey?si=e8457e29a63149ae',
+			url: 'https://open.spotify.com/track/0kY03hvGKov6olyWyg7wey?si=e8457e29a63149ae',
 		},
 		{
 			id: 8,
 			name: 'Ashle',
-			imgurl: 'https://open.spotify.com/track/6ct4xQaoDpwIlJuKtvVcCL',
+			url: 'https://open.spotify.com/track/6ct4xQaoDpwIlJuKtvVcCL',
 		},
 		{
 			id: 9,
 			name: 'Osho Wave',
-			imgurl: 'https://open.spotify.com/album/20j9Vc4dMVlP3cyabv14D1?si=9i59uigKQVazTvNjm3q7jw',
+			url: 'https://open.spotify.com/album/20j9Vc4dMVlP3cyabv14D1?si=9i59uigKQVazTvNjm3q7jw',
 		},
 	],
 }

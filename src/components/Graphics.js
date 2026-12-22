@@ -1,104 +1,86 @@
-import React, { Component } from 'react'
-import Slider from 'react-slick'
-import 'slick-carousel/slick/slick.css'
-import 'slick-carousel/slick/slick-theme.css'
-import { useInView } from 'react-intersection-observer'
+import React, { useEffect, useRef, useState } from 'react'
 
-// LazyLoadIframe Component
-const LazyLoadIframe = ({ src, title }) => {
-	const { ref, inView } = useInView({
-		triggerOnce: true, // load only once
-		threshold: 0.25, // load when 25% of the iframe is in view
-	})
+const src = (file, small) =>
+	`${process.env.PUBLIC_URL}/images/graphics/${file}${small ? '-sm' : ''}.webp`
+
+const Graphics = ({ resumeData }) => {
+	const all = resumeData.graphics.flatMap((set) => set.items)
+	const [index, setIndex] = useState(null)
+	const dialog = useRef(null)
+	const current = index === null ? null : all[index]
+
+	useEffect(() => {
+		if (current && !dialog.current.open) dialog.current.showModal()
+	}, [current])
+
+	const step = (by) => setIndex((index + by + all.length) % all.length)
 
 	return (
-		<div ref={ref} style={{ minHeight: '480px' }}>
-			{inView ? (
-				<iframe
-					src={src}
-					width="100%"
-					height="480"
-					allow="autoplay"
-					title={title}
-					style={{ border: 'none' }}
-				></iframe>
-			) : (
-				<div
-					style={{
-						height: '480px',
-						display: 'flex',
-						alignItems: 'center',
-						justifyContent: 'center',
-					}}
-				>
-					<span>Loading...</span>
+		<section id="graphics" className="section">
+			<h2>Graphics</h2>
+
+			{resumeData.graphics.map((set) => (
+				<div key={set.id} className="set">
+					<div className="set-title">
+						<h3>{set.title}</h3>
+						<p>{set.description}</p>
+					</div>
+					<div className={`sheet sheet-${set.id}`}>
+						{set.items.map((item) => (
+							<button
+								key={item.file}
+								type="button"
+								className={`art art-${item.file}`}
+								aria-label={`View ${item.name}`}
+								onClick={() => setIndex(all.indexOf(item))}
+							>
+								<img src={src(item.file, true)} alt="" loading="lazy" />
+							</button>
+						))}
+					</div>
 				</div>
-			)}
-		</div>
+			))}
+
+			<dialog
+				ref={dialog}
+				className="viewer"
+				aria-label="Graphic viewer"
+				onClose={() => setIndex(null)}
+				onClick={(e) => {
+					if (e.target === dialog.current) dialog.current.close()
+				}}
+				onKeyDown={(e) => {
+					if (e.key === 'ArrowRight') step(1)
+					if (e.key === 'ArrowLeft') step(-1)
+				}}
+			>
+				{current && (
+					<figure>
+						<img
+							key={current.file}
+							src={src(current.file)}
+							alt={current.name}
+						/>
+						<figcaption>
+							<span>{current.name}</span>
+							<button type="button" onClick={() => step(-1)}>
+								Previous
+							</button>
+							<button type="button" onClick={() => step(1)}>
+								Next
+							</button>
+							<button
+								type="button"
+								onClick={() => dialog.current.close()}
+							>
+								Close
+							</button>
+						</figcaption>
+					</figure>
+				)}
+			</dialog>
+		</section>
 	)
 }
 
-export default class Graphics extends Component {
-	render() {
-		const { resumeData } = this.props
-
-		const settings = {
-			dots: true,
-			infinite: true,
-			speed: 500,
-			slidesToShow: 2,
-			slidesToScroll: 1,
-			responsive: [
-				{
-					breakpoint: 1024,
-					settings: {
-						slidesToShow: 2,
-						slidesToScroll: 1,
-						infinite: true,
-						dots: true,
-					},
-				},
-				{
-					breakpoint: 600,
-					settings: {
-						slidesToShow: 1,
-						slidesToScroll: 1,
-					},
-				},
-			],
-		}
-
-		return (
-			<section id="graphics">
-				<div>
-					<h1>
-						<span>Graphics</span>
-					</h1>
-					<div>
-						{resumeData.graphics && (
-							<Slider {...settings}>
-								{resumeData.graphics.map((item) => (
-									<div
-										className=""
-										key={item.id}
-										style={{
-											padding: '',
-										}}
-									>
-										<div className="">
-											<LazyLoadIframe
-												src={item.embedUrl}
-												title={item.name}
-											/>
-											<h5>{item.name}</h5>
-										</div>
-									</div>
-								))}
-							</Slider>
-						)}
-					</div>
-				</div>
-			</section>
-		)
-	}
-}
+export default Graphics
