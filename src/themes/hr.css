@@ -1,0 +1,354 @@
+/* HR mode: a resume with a fixed sidebar */
+
+[data-theme='hr'] {
+	--ground: #ffffff;
+	--paper: #ffffff;
+	--ink: #1c2733;
+	--ink-soft: #4d5b69;
+	--line: #d6dee6;
+	--accent: #1f4e79;
+	--accent-hover: #163a5a;
+	--on-accent: #ffffff;
+	--nav-solid: #ffffff;
+
+	--t1: #ffffff;
+	--t2: #ffffff;
+	--t3: #ffffff;
+	--t4: #ffffff;
+	--t1-ink: var(--ink);
+	--t2-ink: var(--ink);
+	--t3-ink: var(--ink);
+	--t4-ink: var(--ink);
+
+	--music: transparent;
+	--music-ink: var(--ink);
+	--music-well: #dfe6ed;
+	--contact: transparent;
+	--contact-ink: var(--ink);
+
+	--display: 'Source Sans 3', 'Segoe UI', system-ui, sans-serif;
+	--body: 'Source Sans 3', 'Segoe UI', system-ui, sans-serif;
+	--heavy: 700;
+	--tracking: -0.01em;
+	--radius: 4px;
+}
+
+[data-theme='hr'] .nav {
+	border-bottom: 1px solid var(--line);
+}
+
+[data-theme='hr'] .bars,
+[data-theme='hr'] .hero-hint {
+	display: none;
+}
+
+[data-theme='hr'] .hero {
+	height: auto;
+	min-height: 0;
+}
+
+[data-theme='hr'] .hero h1 {
+	margin-left: 0;
+	font-size: 2.5rem;
+	line-height: 1.1;
+	letter-spacing: -0.015em;
+}
+
+[data-theme='hr'] .hero h1 span {
+	display: inline;
+}
+
+[data-theme='hr'] .hero-role {
+	margin-top: 0.5rem;
+	font-size: 1.1875rem;
+	color: var(--accent);
+}
+
+[data-theme='hr'] .hero-contact {
+	display: block;
+	margin-top: 1.25rem;
+}
+
+[data-theme='hr'] .hero-contact a {
+	display: inline-block;
+	padding: 0.125rem 0;
+	text-underline-offset: 0.25em;
+	text-decoration-color: var(--line);
+}
+
+[data-theme='hr'] .hero-contact a:hover {
+	color: var(--accent);
+	text-decoration-color: currentColor;
+}
+
+[data-theme='hr'] .actions {
+	margin-top: 1.25rem;
+}
+
+[data-theme='hr'] .button {
+	padding: 0.5rem 1.125rem;
+}
+
+[data-theme='hr'] h2 {
+	margin-bottom: 1.25rem;
+	font-size: 1.75rem;
+	color: var(--accent);
+}
+
+/* Projects as entries on a resume, not tiles */
+[data-theme='hr'] .tiles {
+	display: block;
+}
+
+[data-theme='hr'] .tiles li:nth-child(n) .tile {
+	display: block;
+	min-height: 0;
+	padding: 1.125rem 0;
+	border-top: 1px solid var(--line);
+	border-radius: 0;
+	background: none;
+	color: var(--ink);
+}
+
+[data-theme='hr'] .tile h3 {
+	margin-bottom: 0.25rem;
+	font-size: 1.25rem;
+	line-height: 1.3;
+	letter-spacing: 0;
+}
+
+[data-theme='hr'] .tile:hover h3 {
+	color: var(--accent);
+}
+
+[data-theme='hr'] .tile p {
+	max-width: 42rem;
+}
+
+[data-theme='hr'] .tile .tech {
+	margin-top: 0.25rem;
+	opacity: 1;
+	color: var(--ink-soft);
+}
+
+[data-theme='hr'] .list-title {
+	margin: 1.75rem 0 0.75rem;
+	font-size: 1.25rem;
+}
+
+[data-theme='hr'] .project-row {
+	padding: 0.625rem 0;
+}
+
+/* Skills as a table: the group, then its items on one line */
+[data-theme='hr'] .skills {
+	display: block;
+}
+
+[data-theme='hr'] .skills > div {
+	display: grid;
+	grid-template-columns: 9.5rem minmax(0, 1fr);
+	gap: 1.5rem;
+	padding: 0.625rem 0;
+	border-top: 1px solid var(--line);
+}
+
+[data-theme='hr'] .skills h3 {
+	margin: 0;
+	font-size: 1.0625rem;
+	line-height: 1.6;
+	color: var(--ink);
+}
+
+[data-theme='hr'] .skills li {
+	display: inline;
+}
+
+[data-theme='hr'] .skills li:not(:last-child)::after {
+	content: ', ';
+}
+
+[data-theme='hr'] .art {
+	box-shadow: 0 0 0 1px var(--line);
+}
+
+[data-theme='hr'] .set + .set {
+	margin-top: 2rem;
+}
+
+[data-theme='hr'] .set-title {
+	margin-bottom: 0.75rem;
+}
+
+[data-theme='hr'] .set-title h3 {
+	font-size: 1.25rem;
+}
+
+[data-theme='hr'] .music-intro p {
+	font-size: 1.0625rem;
+}
+
+[data-theme='hr'] .contact-email {
+	font-size: 1.25rem;
+}
+
+[data-theme='hr'] .contact-phone {
+	margin-top: 0.25rem;
+	font-size: 1.0625rem;
+}
+
+[data-theme='hr'] .social {
+	margin-top: 1rem;
+}
+
+[data-theme='hr'] .copyright {
+	margin-top: 1.5rem;
+}
+
+@media (min-width: 901px) {
+	[data-theme='hr'] #root {
+		display: grid;
+		grid-template-columns: 19rem minmax(0, 1fr);
+		column-gap: clamp(3rem, 7vw, 7rem);
+		max-width: 80rem;
+		margin: 0 auto;
+		padding: 0 var(--gutter);
+	}
+
+	/* The sidebar keeps the name, contact details and links in view. */
+	[data-theme='hr'] .masthead {
+		position: sticky;
+		top: 0;
+		/* above the page, so the open theme picker is too */
+		z-index: 10;
+		display: flex;
+		flex-direction: column;
+		grid-row: 1 / span 2;
+		align-self: start;
+		height: 100vh;
+		padding: clamp(1.25rem, 6vh, 4rem) 0;
+	}
+
+	[data-theme='hr'] .hero {
+		flex: none;
+		overflow: visible;
+	}
+
+	[data-theme='hr'] .hero-text {
+		width: auto;
+		padding: 0;
+	}
+
+	[data-theme='hr'] .nav {
+		position: relative;
+		order: 1;
+		display: block;
+		height: auto;
+		margin-top: clamp(1.25rem, 5vh, 3rem);
+		padding: 0;
+		border: 0;
+	}
+
+	[data-theme='hr'] .nav-name {
+		display: none;
+	}
+
+	[data-theme='hr'] .nav-links {
+		display: block;
+	}
+
+	[data-theme='hr'] .nav-links a {
+		padding: 0.25rem 0 0.25rem 1rem;
+		border-left: 2px solid var(--line);
+		color: var(--ink-soft);
+	}
+
+	[data-theme='hr'] .nav-links a:hover,
+	[data-theme='hr'] .nav-links a[aria-current] {
+		border-color: var(--accent);
+		color: var(--accent);
+		text-decoration: none;
+	}
+
+	[data-theme='hr'] .nav-links a[aria-current] {
+		font-weight: 700;
+	}
+
+	[data-theme='hr'] .themes {
+		margin-top: 0.75rem;
+	}
+
+	[data-theme='hr'] .theme-toggle {
+		margin: 0 0 0 0.375rem;
+	}
+
+	[data-theme='hr'] .theme-panel {
+		top: auto;
+		right: auto;
+		bottom: 0;
+		left: 4rem;
+	}
+
+	[data-theme='hr'] .section,
+	[data-theme='hr'] #skills,
+	[data-theme='hr'] #graphics {
+		max-width: none;
+		padding: clamp(1.25rem, 6vh, 4rem) 0 0;
+	}
+
+	[data-theme='hr'] .contact .section {
+		padding-bottom: 2rem;
+	}
+
+	[data-theme='hr'] .sheet-prakarsh {
+		grid-template-rows: repeat(2, 11.5rem);
+	}
+
+	[data-theme='hr'] .music-grid {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		gap: 2rem;
+	}
+
+	[data-theme='hr'] .music-intro {
+		position: static;
+	}
+
+	[data-theme='hr'] .video {
+		margin-top: 1.25rem;
+	}
+}
+
+/* short laptop screens: keep the whole sidebar on screen */
+@media (min-width: 901px) and (max-height: 720px) {
+	[data-theme='hr'] .masthead {
+		padding: 1.25rem 0 0.5rem;
+	}
+
+	[data-theme='hr'] .nav {
+		margin-top: 1rem;
+	}
+
+	[data-theme='hr'] .nav-links {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 0 1rem;
+	}
+
+	[data-theme='hr'] .themes {
+		margin-top: 0.25rem;
+	}
+}
+
+@media (max-width: 900px) {
+	[data-theme='hr'] .section,
+	[data-theme='hr'] #skills,
+	[data-theme='hr'] #graphics {
+		padding-top: 1.5rem;
+		padding-bottom: 1.5rem;
+	}
+
+	[data-theme='hr'] .skills > div {
+		grid-template-columns: 7.5rem minmax(0, 1fr);
+		gap: 1rem;
+	}
+}
