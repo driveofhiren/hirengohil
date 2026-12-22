@@ -9,7 +9,7 @@ const LINKS = [
 	['#contact', 'Contact'],
 ]
 
-const Header = ({ resumeData }) => {
+const Header = ({ resumeData, theme }) => {
 	const [open, setOpen] = useState(false)
 
 	return (
@@ -47,6 +47,26 @@ const Header = ({ resumeData }) => {
 					</h1>
 					<p className="hero-role">{resumeData.role}</p>
 					<p className="hero-intro">{resumeData.intro}</p>
+					{/* shown in HR mode only */}
+					<ul className="hero-contact">
+						<li>
+							<a href={`mailto:${resumeData.email}`}>{resumeData.email}</a>
+						</li>
+						<li>
+							<a href={`tel:${resumeData.phone.replace(/[^+\d]/g, '')}`}>
+								{resumeData.phone}
+							</a>
+						</li>
+						<li>
+							<a
+								href={resumeData.socialLinks[0].url}
+								target="_blank"
+								rel="noopener noreferrer"
+							>
+								{resumeData.socialLinks[0].label}
+							</a>
+						</li>
+					</ul>
 					<div className="actions">
 						<a className="button" href={`mailto:${resumeData.email}`}>
 							Email me
@@ -62,7 +82,8 @@ const Header = ({ resumeData }) => {
 					</div>
 					<p className="hero-hint">Press the bars to play them.</p>
 				</div>
-				<Bars />
+				{/* the key makes the bars rise again when the theme changes */}
+				<Bars key={theme} />
 			</header>
 		</>
 	)
