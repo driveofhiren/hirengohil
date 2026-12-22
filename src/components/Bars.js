@@ -3,18 +3,19 @@ import React, { useRef } from 'react'
 // Ten bars, ten notes of a C minor pentatonic scale, low to high.
 // "tall" is the height on wide screens, where the first five bars sit under
 // the hero text. "short" is the height on phones, where the bars get their
-// own row.
+// own row. Colours come from the theme: --c0 to --c9 for the bars and --k0 to
+// --k9 for the note names.
 const BARS = [
-	{ note: 'C', octave: 3, freq: 130.81, color: '#006466', tall: 9, short: 34 },
-	{ note: 'E♭', octave: 3, freq: 155.56, color: '#065A60', tall: 15, short: 48 },
-	{ note: 'F', octave: 3, freq: 174.61, color: '#0B525B', tall: 11, short: 40 },
-	{ note: 'G', octave: 3, freq: 196.0, color: '#144552', tall: 18, short: 62 },
-	{ note: 'B♭', octave: 3, freq: 233.08, color: '#1B3A4B', tall: 14, short: 52 },
-	{ note: 'C', octave: 4, freq: 261.63, color: '#212F45', tall: 40, short: 74 },
-	{ note: 'E♭', octave: 4, freq: 311.13, color: '#272640', tall: 57, short: 66 },
-	{ note: 'F', octave: 4, freq: 349.23, color: '#312244', tall: 49, short: 86 },
-	{ note: 'G', octave: 4, freq: 392.0, color: '#3E1F47', tall: 76, short: 78 },
-	{ note: 'B♭', octave: 4, freq: 466.16, color: '#4D194D', tall: 92, short: 100 },
+	{ note: 'C', octave: 3, freq: 130.81, tall: 9, short: 34 },
+	{ note: 'E♭', octave: 3, freq: 155.56, tall: 15, short: 48 },
+	{ note: 'F', octave: 3, freq: 174.61, tall: 11, short: 40 },
+	{ note: 'G', octave: 3, freq: 196.0, tall: 18, short: 62 },
+	{ note: 'B♭', octave: 3, freq: 233.08, tall: 14, short: 52 },
+	{ note: 'C', octave: 4, freq: 261.63, tall: 40, short: 74 },
+	{ note: 'E♭', octave: 4, freq: 311.13, tall: 57, short: 66 },
+	{ note: 'F', octave: 4, freq: 349.23, tall: 49, short: 86 },
+	{ note: 'G', octave: 4, freq: 392.0, tall: 76, short: 78 },
+	{ note: 'B♭', octave: 4, freq: 466.16, tall: 92, short: 100 },
 ]
 
 let audio
@@ -95,7 +96,8 @@ const Bars = () => {
 					style={{
 						'--tall': `${bar.tall}%`,
 						'--short': `${bar.short}%`,
-						'--color': bar.color,
+						'--color': `var(--c${i})`,
+						'--key': `var(--k${i}, var(--bar-ink))`,
 						'--i': i,
 					}}
 					onPointerDown={(e) => {
