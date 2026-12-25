@@ -956,7 +956,7 @@ a.tile:hover svg,
 
 .track-names {
 	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
+	grid-template-columns: repeat(2, minmax(0, 1fr));
 	gap: 0 1.5rem;
 }
 
@@ -1339,10 +1339,6 @@ input:focus-visible + .theme-thumb {
 
 	.skills li {
 		overflow-wrap: break-word;
-	}
-
-	.track-names {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 }
 

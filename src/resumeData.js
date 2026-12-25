@@ -559,51 +559,57 @@ const resumeData = {
 			url: 'https://github.com/driveofhiren/Artist-Website',
 		},
 	],
+	// Every release on the Spotify artist page, newest first.
 	music: [
 		{
 			id: 1,
-			name: 'LoopChild',
-			url: 'https://open.spotify.com/track/5q8qBWksVF89iALJPs90Iq?si=ac7c651f89004dd2',
+			name: 'Bluehour',
+			url: 'https://open.spotify.com/track/4esWXXqw4qOJfPJHyb6b8B',
 		},
 		{
 			id: 2,
-			name: 'NeuroWeave',
-			url: 'https://open.spotify.com/track/1NYk83B7KjQXyj4PVsW66t',
+			name: 'Loopchild',
+			url: 'https://open.spotify.com/track/5q8qBWksVF89iALJPs90Iq',
 		},
 		{
 			id: 3,
-			name: 'Tanha',
-			url: 'https://open.spotify.com/track/2ksraD1lL76YJyGGuhyBmk?si=e73781686b5a4090',
+			name: 'NeuroWeave',
+			url: 'https://open.spotify.com/track/3lRcMdHsLOCc9ErTCbsUrL',
 		},
 		{
 			id: 4,
-			name: 'Mahiya',
-			url: 'https://open.spotify.com/album/3OVfehhI2muqHQIc4r3wae?si=sfi7XUhiRi2k0kPKp_-dpA',
+			name: 'Tanha',
+			url: 'https://open.spotify.com/track/2ksraD1lL76YJyGGuhyBmk',
 		},
 		{
 			id: 5,
-			name: 'Masters',
-			url: 'https://open.spotify.com/track/1YzO9G2ubLqj6tBjWfY2jG?si=a337a283b9fe4298',
+			name: 'Mahiya',
+			url: 'https://open.spotify.com/track/0DtsHxErYCIiAfkRjZenDO',
 		},
 		{
 			id: 6,
-			name: 'Masters (Slowed and Reverb)',
-			url: 'https://open.spotify.com/track/49XBPjiXJqMNTtPhZIclwR?si=623fedc5d7524d9e',
+			name: 'Masters',
+			url: 'https://open.spotify.com/track/1YzO9G2ubLqj6tBjWfY2jG',
 		},
 		{
 			id: 7,
-			name: 'Tranquil',
-			url: 'https://open.spotify.com/track/0kY03hvGKov6olyWyg7wey?si=e8457e29a63149ae',
+			name: 'Masters (Slowed & Keyshift)',
+			url: 'https://open.spotify.com/track/49XBPjiXJqMNTtPhZIclwR',
 		},
 		{
 			id: 8,
+			name: 'Tranquil',
+			url: 'https://open.spotify.com/track/0kY03hvGKov6olyWyg7wey',
+		},
+		{
+			id: 9,
 			name: 'Ashle',
 			url: 'https://open.spotify.com/track/6ct4xQaoDpwIlJuKtvVcCL',
 		},
 		{
-			id: 9,
+			id: 10,
 			name: 'Osho Wave',
-			url: 'https://open.spotify.com/album/20j9Vc4dMVlP3cyabv14D1?si=9i59uigKQVazTvNjm3q7jw',
+			url: 'https://open.spotify.com/track/5hir7ObuJfhJsRfUk14FvR',
 		},
 	],
 }
