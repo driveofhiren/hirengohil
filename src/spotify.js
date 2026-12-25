@@ -6,6 +6,9 @@ export const embedUrl = (url) =>
 export const trackUri = (url) =>
 	`spotify:track:${url.split('?')[0].split('/').pop()}`
 
+export const coverUrl = ({ cover }) =>
+	`${process.env.PUBLIC_URL}/images/covers/${cover}.webp`
+
 let api = null
 
 // Spotify's own script, which lets our buttons work its player. It is fetched

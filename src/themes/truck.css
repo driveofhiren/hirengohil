@@ -60,7 +60,7 @@
 		.skills h3,
 		.certs-title,
 		.list-title,
-		.videos h3,
+		.media h3,
 		.set-title h3
 	) {
 	font-family: var(--body);

@@ -656,11 +656,7 @@
 }
 
 /* Music: the player's red */
-[data-theme='iphone'] .track-names button {
-	border-bottom: 1px solid var(--line);
-}
-
-[data-theme='iphone'] .track-names svg {
+[data-theme='iphone'] .media-row svg {
 	color: #d11a3a;
 }
 

@@ -474,7 +474,7 @@
 		radial-gradient(circle 5px, transparent 97%, #000) 0 0 / 15px 15px round;
 }
 
-[data-theme='voyage'] .track-names button {
+[data-theme='voyage'] .media-row {
 	font-family: var(--mono);
 }
 

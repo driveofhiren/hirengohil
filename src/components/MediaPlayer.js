@@ -13,7 +13,7 @@ import {
 	FaStop,
 } from 'react-icons/fa6'
 import Visualizer, { MODES } from './Visualizer'
-import { embedUrl, loadSpotify, trackUri } from '../spotify'
+import { coverUrl, embedUrl, loadSpotify, trackUri } from '../spotify'
 
 // The seven strokes of a digit on an old display, from the top, clockwise, with
 // the one in the middle last.
@@ -298,6 +298,7 @@ const MediaPlayer = ({ tracks, artist }) => {
 				/>
 				<Led seconds={position} />
 				<p className="wmp-title">
+					<img src={coverUrl(track)} alt="" />
 					<span>
 						<span className="wmp-artist">{artist}</span> {track.name}
 					</span>

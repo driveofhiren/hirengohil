@@ -465,10 +465,6 @@
 	margin-right: auto;
 }
 
-[data-theme='botanic'] .music .expand {
-	margin-left: 0;
-}
-
 /* Graphics: whole designs mounted on paper, like pressed plants */
 [data-theme='botanic'] .set-title {
 	flex-direction: column;

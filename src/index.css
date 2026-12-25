@@ -893,9 +893,17 @@ a.tile:hover svg,
 
 .music-grid {
 	display: grid;
-	grid-template-columns: 5fr 7fr;
-	gap: clamp(2.5rem, 4vw, 3.5rem) clamp(2rem, 5vw, 5rem);
+	/* two across at most, one when they would get narrow */
+	grid-template-columns: repeat(
+		auto-fit,
+		minmax(max(min(20rem, 100%), 40%), 1fr)
+	);
+	gap: clamp(2rem, 3vw, 2.75rem) clamp(2rem, 5vw, 5rem);
 	align-items: start;
+}
+
+.music-intro {
+	grid-column: 1 / -1;
 }
 
 .music h2 {
@@ -923,19 +931,6 @@ a.tile:hover svg,
 	outline-color: currentColor;
 }
 
-.tracks {
-	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
-	gap: 0.625rem;
-}
-
-.tracks iframe {
-	width: 100%;
-	height: 80px;
-	border-radius: 12px;
-	background: var(--music-well);
-}
-
 .music .expand {
 	border-color: currentColor;
 	color: inherit;
@@ -947,166 +942,135 @@ a.tile:hover svg,
 	color: var(--on-music-ink, var(--music));
 }
 
-.track-names {
-	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: 0 1.5rem;
+/* Songs and videos: two short lists side by side, rows of one height, and the
+   player opens under the row that is picked */
+.media {
+	min-width: 0;
+	scroll-margin-top: 5rem;
 }
 
-.track-names button {
-	display: flex;
-	align-items: baseline;
-	gap: 0.625rem;
-	width: 100%;
-	padding: 0.625rem 0;
-	border: 0;
-	background: none;
-	font-weight: 500;
-	text-align: left;
-}
-
-.track-names svg {
-	flex: none;
-	width: 0.8em;
-	height: 0.8em;
-}
-
-.track-names button:hover {
-	text-decoration: underline;
-	text-underline-offset: 0.3em;
-}
-
-.track-names [aria-pressed='true'] {
-	font-weight: 700;
-}
-
-.track-names [aria-pressed='true'] svg {
-	fill: currentColor;
-}
-
-.track-names + .tracks:not(:empty) {
-	margin-top: 1rem;
-}
-
-/* Videos: small pictures of all of them, and the player for the one picked */
-.videos {
-	grid-column: 1 / -1;
-}
-
-.videos h3 {
-	margin-bottom: 1rem;
+.media h3 {
+	margin-bottom: 0.75rem;
 	font-family: var(--display);
 	font-weight: var(--heavy);
 	font-size: 1.5rem;
 	line-height: 1.2;
 }
 
-.video {
-	display: block;
-	width: min(100%, 112vh);
-	height: auto;
-	margin-bottom: 1.75rem;
-	aspect-ratio: 16 / 9;
-	border-radius: var(--radius);
-	background: var(--music-well);
+.media li {
+	border-top: 1px solid rgba(128, 128, 128, 0.35);
+	scroll-margin: 5rem 0 1rem;
 }
 
-.clips {
-	display: grid;
-	grid-template-columns: repeat(6, minmax(0, 1fr));
-	gap: 1.25rem 1rem;
-}
-
-.clip {
-	display: block;
+.media-row {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
 	width: 100%;
-	padding: 0;
+	padding: 0.5rem 0.25rem 0.5rem 0;
 	border: 0;
 	background: none;
 	color: inherit;
 	text-align: left;
-	text-decoration: none;
 }
 
-.clip-shot {
-	position: relative;
-	display: grid;
-	place-items: center;
-	aspect-ratio: 16 / 9;
-	margin-bottom: 0.5rem;
-	border-radius: min(var(--radius), 12px);
+.media-row img {
+	flex: none;
+	width: 3.25rem;
+	height: 3.25rem;
+	border-radius: min(var(--radius), 6px);
 	background: var(--music-well);
-	overflow: hidden;
-}
-
-/* YouTube's picture is 4 by 3, with bars that this crops off */
-.clip-shot img {
-	position: absolute;
-	inset: 0;
-	width: 100%;
-	height: 100%;
 	object-fit: cover;
-	transition: transform 0.3s;
 }
 
-.clip-shot svg {
-	position: relative;
-	width: 2.25rem;
-	height: 2.25rem;
-	padding: 0.5625rem 0.5rem 0.5625rem 0.625rem;
-	border-radius: 50%;
-	background: rgba(0, 0, 0, 0.72);
-	color: #ffffff;
-	fill: #ffffff;
-	transition: background-color 0.15s;
+.media-videos .media-row img {
+	width: 5.75rem;
 }
 
-.clip-more .clip-shot svg {
-	width: 2.5rem;
-	height: 2.5rem;
-	padding: 0;
-	background: none;
-	color: var(--on-well, #ffffff);
-	fill: currentColor;
-}
-
-.clip:hover .clip-shot img {
-	transform: scale(1.06);
-}
-
-.clip:not(.clip-more):hover .clip-shot svg {
-	background-color: #000000;
-}
-
-.clip[aria-pressed='true'] .clip-shot {
-	outline: 3px solid currentColor;
-	outline-offset: 3px;
-}
-
-.clip-name,
-.clip-by {
-	display: block;
-}
-
-.clip-name {
-	font-weight: 600;
+.media-text {
+	flex: 1;
+	min-width: 0;
 	line-height: 1.3;
 }
 
-.clip-name svg {
-	width: 0.85em;
-	height: 0.85em;
-	vertical-align: -0.05em;
+.media-name,
+.media-by {
+	display: block;
 }
 
-.clip-by {
+.media-name {
+	font-weight: 600;
+}
+
+.media-by,
+.media-time {
 	font-size: 0.875rem;
-	line-height: 1.35;
+	font-variant-numeric: tabular-nums;
 }
 
-.clip:hover .clip-name {
+.media-row svg {
+	flex: none;
+	width: 1rem;
+	height: 1rem;
+}
+
+.media-row:hover .media-name {
 	text-decoration: underline;
 	text-underline-offset: 0.25em;
+}
+
+.media-row:hover svg {
+	fill: currentColor;
+}
+
+.media iframe {
+	display: block;
+	width: 100%;
+	height: 80px;
+	margin: 0.25rem 0 0.75rem;
+	border-radius: min(var(--radius), 12px);
+	background: var(--music-well);
+}
+
+.media iframe.video {
+	height: auto;
+	aspect-ratio: 16 / 9;
+}
+
+.media-foot {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.75rem 1.5rem;
+	padding-top: 1.25rem;
+	border-top: 1px solid rgba(128, 128, 128, 0.35);
+}
+
+.music .media-foot .expand {
+	margin: 0;
+}
+
+.media-foot a svg {
+	vertical-align: -0.125em;
+}
+
+/* on their own, under a media player, the videos go three across */
+.wmp + .media {
+	grid-column: 1 / -1;
+}
+
+.wmp + .media ul {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
+	column-gap: 2rem;
+}
+
+.wmp + .media li:has(iframe) {
+	grid-column: 1 / -1;
+}
+
+.wmp + .media iframe.video {
+	width: min(100%, 112vh);
 }
 
 /* Contact */
@@ -1124,6 +1088,8 @@ a.tile:hover svg,
 .contact-phone {
 	display: block;
 	width: fit-content;
+	max-width: 100%;
+	overflow-wrap: anywhere;
 }
 
 .contact-email {
@@ -1409,14 +1375,6 @@ input:focus-visible + .theme-thumb {
 	.art-prakarsh-banner img {
 		object-position: top;
 	}
-
-	.music-grid {
-		grid-template-columns: minmax(0, 1fr);
-	}
-
-	.clips {
-		grid-template-columns: repeat(4, minmax(0, 1fr));
-	}
 }
 
 @media (max-width: 760px) {
@@ -1493,19 +1451,6 @@ input:focus-visible + .theme-thumb {
 	.skills li {
 		overflow-wrap: break-word;
 	}
-
-	.clips {
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 1rem 0.75rem;
-	}
-
-	.clip-name {
-		font-size: 0.9375rem;
-	}
-
-	.clip-by {
-		font-size: 0.8125rem;
-	}
 }
 
 @media (max-width: 350px) {
@@ -1535,11 +1480,5 @@ input:focus-visible + .theme-thumb {
 	.tile svg,
 	.project-row svg {
 		transition: none;
-	}
-}
-
-@media (max-width: 370px) {
-	.clips {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 }
