@@ -3,7 +3,12 @@ import React, { useEffect, useRef } from 'react'
 const BANDS = 32
 const BEAT = 0.5 // seconds
 
-export const MODES = ['Swirl', 'Bars', 'Scope']
+// the three pictures of the full player; a skin has a look of its own
+export const LOOKS = [
+	{ mode: 'Swirl' },
+	{ mode: 'Bars', bars: ['#0a5fd8', '#27b7e8', '#b8f56a'] },
+	{ mode: 'Scope' },
+]
 
 // Spotify keeps the sound to itself, so this dances to a beat of its own while
 // a song plays, and lies down when it stops. Before the first song it hums.
@@ -36,27 +41,25 @@ const wave = (levels, x, t) =>
 	levels[9] * 0.4 * Math.sin(x * 19 - t * 8) +
 	levels[20] * 0.35 * Math.sin(x * 43 + t * 13)
 
-const drawBars = (g, w, h, { levels, peaks }, dt, mini) => {
-	g.fillStyle = '#000'
+const drawBars = (g, w, h, { levels, peaks }, dt, look) => {
+	const { bars, paper = '#000', light = Math.max(5, h / 34) } = look
+	g.fillStyle = paper
 	g.fillRect(0, 0, w, h)
 	const step = w / BANDS
 	const paint = g.createLinearGradient(0, h, 0, 0)
-	paint.addColorStop(0, mini ? '#18a818' : '#0a5fd8')
-	paint.addColorStop(0.55, mini ? '#e0d020' : '#27b7e8')
-	paint.addColorStop(1, mini ? '#e03018' : '#b8f56a')
+	bars.forEach((color, i) => paint.addColorStop([0, 0.55, 1][i], color))
 	for (let i = 0; i < BANDS; i += 1) {
 		const level = levels[i]
 		peaks[i] = Math.max(level, (peaks[i] || 0) - dt * 0.45)
 		g.fillStyle = paint
 		g.fillRect(i * step + 1, h * (1 - level * 0.94), step - 2, h)
-		g.fillStyle = mini ? '#c8c8d0' : '#ffffff'
+		g.fillStyle = look.paper ? bars[0] : '#ffffff'
 		if (peaks[i] > 0.01) {
 			g.fillRect(i * step + 1, h * (1 - peaks[i] * 0.94) - 2, step - 2, 2)
 		}
 	}
 	// cut into lights, like the front of a hi-fi
-	g.fillStyle = '#000'
-	const light = mini ? 3 : Math.max(5, h / 34)
+	g.fillStyle = paper
 	for (let y = h; y > 0; y -= light) g.fillRect(0, y - 1, w, 1)
 }
 
@@ -77,46 +80,53 @@ const drawScope = (g, w, h, { levels, t }) => {
 
 // Each picture is drawn again a little larger and turned a little, so the ring
 // in the middle leaves a tunnel of colour behind it.
-const drawSwirl = (g, w, h, { levels, t, kick, frames }, dt) => {
+const drawSwirl = (g, w, h, state, dt, look) => {
+	const { levels, t, kick, frames } = state
 	const { canvas } = g
-	g.save()
-	g.translate(w / 2, h / 2)
-	g.rotate(Math.sin(t * 0.23) * dt * 0.9)
-	const grow = 1 + dt * (1.1 + kick * 1.4)
-	g.scale(grow, grow)
-	g.globalAlpha = 0.965
-	g.drawImage(canvas, -w / 2, -h / 2, w, h)
-	g.restore()
-	// a little at a time would never get all the way back to black
-	if (frames % 6 === 0) {
-		g.fillStyle = 'rgba(0, 0, 0, 0.2)'
-		g.fillRect(0, 0, w, h)
-	}
+	// a pair of eyes gets one each
+	const pane = look.pair ? w / 2 : w
 	const hue = (t * 26) % 360
-	const size = Math.min(w, h)
-	g.save()
-	g.translate(w / 2, h / 2)
-	g.globalCompositeOperation = 'lighter'
-	for (let ring = 0; ring < 2; ring += 1) {
-		g.strokeStyle = `hsla(${hue + ring * 140}, 95%, 58%, ${0.25 + levels[2] * 0.6})`
-		g.lineWidth = 1.5 + kick * size * 0.012
+	const size = Math.min(pane, h)
+	const grow = 1 + dt * (1.1 + kick * 1.4)
+	for (let left = 0; left < w; left += pane) {
+		g.save()
 		g.beginPath()
-		for (let i = 0; i <= 120; i += 1) {
-			const a = (i / 120) * Math.PI * 2
-			const r =
-				size *
-				(0.1 + ring * 0.07 + levels[2] * 0.09) *
-				(1 + 0.55 * wave(levels, (a / Math.PI) * (ring + 1), t))
-			g.lineTo(Math.cos(a + t * 0.4) * r * 1.5, Math.sin(a + t * 0.4) * r)
+		g.rect(left, 0, pane, h)
+		g.clip()
+		g.translate(left + pane / 2, h / 2)
+		g.save()
+		g.rotate(Math.sin(t * 0.23) * dt * 0.9)
+		g.scale(grow, grow)
+		g.globalAlpha = 0.965
+		g.drawImage(canvas, left, 0, pane, h, -pane / 2, -h / 2, pane, h)
+		g.restore()
+		// a little at a time would never get all the way back to black
+		if (frames % 6 === 0) {
+			g.fillStyle = 'rgba(0, 0, 0, 0.2)'
+			g.fillRect(-pane / 2, -h / 2, pane, h)
 		}
-		g.stroke()
+		g.globalCompositeOperation = 'lighter'
+		for (let ring = 0; ring < 2; ring += 1) {
+			g.strokeStyle = `hsla(${hue + ring * 140}, 95%, 58%, ${0.25 + levels[2] * 0.6})`
+			g.lineWidth = 1.5 + kick * size * 0.012
+			g.beginPath()
+			for (let i = 0; i <= 120; i += 1) {
+				const a = (i / 120) * Math.PI * 2
+				const r =
+					size *
+					(0.1 + ring * 0.07 + levels[2] * 0.09) *
+					(1 + 0.55 * wave(levels, (a / Math.PI) * (ring + 1), t))
+				g.lineTo(Math.cos(a + t * 0.4) * r * 1.5, Math.sin(a + t * 0.4) * r)
+			}
+			g.stroke()
+		}
+		g.restore()
 	}
-	g.restore()
 }
 
 const DRAW = { Bars: drawBars, Scope: drawScope, Swirl: drawSwirl }
 
-const Visualizer = ({ mode, mini, playing, idle }) => {
+const Visualizer = ({ look, playing, idle, style }) => {
 	const ref = useRef(null)
 	const state = useRef({
 		levels: new Float32Array(BANDS),
@@ -151,7 +161,7 @@ const Visualizer = ({ mode, mini, playing, idle }) => {
 			s.t += dt
 			s.frames += 1
 			s.kick = hear(s.levels, s.t, dt, playing, idle)
-			DRAW[mini ? 'Bars' : mode](g, canvas.width, canvas.height, s, dt, mini)
+			DRAW[look.mode](g, canvas.width, canvas.height, s, dt, look)
 		}
 
 		const loop = (now) => {
@@ -170,7 +180,7 @@ const Visualizer = ({ mode, mini, playing, idle }) => {
 			for (let i = 0; i < 40; i += 1) draw(0.03)
 			return undefined
 		}
-		g.fillStyle = '#000'
+		g.fillStyle = look.paper || '#000'
 		g.fillRect(0, 0, canvas.width, canvas.height)
 		frame = requestAnimationFrame(loop)
 		if (!window.IntersectionObserver) return () => cancelAnimationFrame(frame)
@@ -185,9 +195,9 @@ const Visualizer = ({ mode, mini, playing, idle }) => {
 			watch.disconnect()
 			cancelAnimationFrame(frame)
 		}
-	}, [mode, mini, playing, idle])
+	}, [look, playing, idle])
 
-	return <canvas ref={ref} aria-hidden="true" />
+	return <canvas ref={ref} style={style} aria-hidden="true" />
 }
 
 export default Visualizer
