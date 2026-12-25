@@ -116,6 +116,40 @@
 	}
 }
 
+/* Journey: the years, as large as they will go, turning red one by one */
+[data-theme='swiss'] .stops {
+	border-bottom: 4px solid #0a0a0a;
+}
+
+[data-theme='swiss'] .stop {
+	display: grid;
+	grid-template-columns: minmax(0, 7fr) minmax(0, 6fr);
+	gap: 2rem;
+	padding: 1rem 0 1.5rem;
+	border-top: 4px solid #0a0a0a;
+}
+
+[data-theme='swiss'] .stop-year {
+	position: sticky;
+	top: calc(var(--nav) + 1rem);
+	align-self: start;
+	margin-left: -0.05em;
+	font-size: clamp(6rem, 19vw, 17.5rem);
+	line-height: 0.76;
+	letter-spacing: -0.075em;
+	transition: color 0.4s;
+}
+
+[data-theme='swiss'] [data-reached] .stop-year {
+	color: #e4002b;
+}
+
+[data-theme='swiss'] .stop h3 {
+	font-size: 1.625rem;
+	line-height: 1.1;
+	letter-spacing: -0.03em;
+}
+
 /* Projects: an index of names, as large as they will go */
 [data-theme='swiss'] .tiles {
 	display: block;
@@ -153,7 +187,7 @@
 	font-weight: 600;
 }
 
-[data-theme='swiss'] .tiles li:nth-child(n) .tile:hover {
+[data-theme='swiss'] .tiles li:nth-child(n) a.tile:hover {
 	background: #e4002b;
 	box-shadow: -1.25rem 0 0 #e4002b, 1.25rem 0 0 #e4002b;
 	color: #ffffff;
@@ -282,6 +316,11 @@
 	}
 
 	/* Section titles stand on end down the left margin */
+	[data-theme='swiss'] .journey h2 {
+		font-size: clamp(5.5rem, 11vw, 10.5rem);
+		line-height: 0.85;
+	}
+
 	[data-theme='swiss'] :is(#projects, #skills, #graphics) {
 		display: grid;
 		grid-template-columns: clamp(5rem, 10vw, 9.5rem) minmax(0, 1fr);
@@ -297,7 +336,7 @@
 		position: sticky;
 		top: calc(var(--nav) + 1.5rem);
 		grid-column: 1;
-		grid-row: 1 / span 4;
+		grid-row: 1 / span 5;
 		margin: 0;
 		font-size: clamp(5.5rem, 11vw, 10.5rem);
 		line-height: 0.8;
@@ -348,6 +387,16 @@
 		letter-spacing: -0.065em;
 	}
 
+	[data-theme='swiss'] .stop {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 1rem;
+	}
+
+	[data-theme='swiss'] .stop-year {
+		position: static;
+		font-size: 38vw;
+	}
+
 	[data-theme='swiss'] .tiles li:nth-child(n) .tile {
 		grid-template-columns: minmax(0, 1fr);
 		gap: 1rem;
@@ -364,4 +413,34 @@
 	[data-theme='swiss'] .sheet {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
+}
+
+[data-theme='swiss'] .certs-list {
+	padding-top: 0.75rem;
+	border-top: 4px solid #0a0a0a;
+}
+
+[data-theme='swiss'] .peek {
+	gap: 1px;
+	padding: 1px;
+	background: #c4c4c4;
+}
+
+[data-theme='swiss'] #graphics .expand {
+	justify-self: start;
+	border-color: #0a0a0a;
+	color: #0a0a0a;
+}
+
+[data-theme='swiss'] #graphics .expand:hover {
+	background: #0a0a0a;
+	color: #ffffff;
+}
+
+[data-theme='swiss'] .music .expand {
+	border-color: #ffffff;
+}
+
+[data-theme='swiss'] .journey-head h2 {
+	margin-bottom: 2.25rem;
 }

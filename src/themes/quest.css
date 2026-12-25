@@ -1,0 +1,884 @@
+/* Quest: a side-scrolling game. The journey is ten levels, and scrolling walks
+   the little computer through them. */
+
+[data-theme='quest'] {
+	--ground: #231a45;
+	--paper: #fff3d6;
+	--ink: #fff3d6;
+	--ink-soft: #cfc4ea;
+	--line: #4a3d7a;
+	--accent: #ffc845;
+	--accent-hover: #ff8a7a;
+	--on-accent: #1b1436;
+	--night: #1b1436;
+	--sky: #8fe3ee;
+	--nav-bg: var(--night);
+	--nav-solid: #1b1436;
+	--hero: var(--sky);
+	--hero-ink: #1b1436;
+	--hero-soft: #1b1436;
+	--bar-ink: #1b1436;
+	--hit: brightness(1.2);
+
+	--c0: #ffc845;
+	--c1: #ffc845;
+	--c2: #ffc845;
+	--c3: #ffc845;
+	--c4: #ffc845;
+	--c5: #ffc845;
+	--c6: #ffc845;
+	--c7: #ffc845;
+	--c8: #ffc845;
+	--c9: #ff7a6b;
+
+	--t1: #fff3d6;
+	--t2: #fff3d6;
+	--t3: #fff3d6;
+	--t4: #fff3d6;
+	--t1-ink: #1b1436;
+	--t2-ink: #1b1436;
+	--t3-ink: #1b1436;
+	--t4-ink: #1b1436;
+
+	--music: #2c6b52;
+	--music-ink: #fff3d6;
+	--music-well: #173a2c;
+	--contact: #ffc845;
+	--contact-ink: #1b1436;
+
+	--display: 'Jersey 10', 'Trebuchet MS', sans-serif;
+	--body: 'Atkinson Hyperlegible', 'Segoe UI', sans-serif;
+	--heavy: 400;
+	--tracking: 0;
+	font-synthesis: none;
+
+	/* the outline of a box */
+	--edge: #1b1436;
+
+	/* one square of the art, the height of the grass and the walker */
+	--px: 4px;
+	--earth: 5.5rem;
+	--tall: calc(15 * var(--px) * 1.25);
+}
+
+/* A box with its corners knocked off, drawn with four shadows */
+[data-theme='quest']
+	:is(
+		.button,
+		.tile,
+		.stop-card,
+		.skills > div,
+		.rows,
+		.peek .art,
+		.sheet .art,
+		.theme-panel,
+		.certs-list > li,
+		.video
+	) {
+	border: 0;
+	border-radius: 0;
+	box-shadow: 0 calc(-1 * var(--px)) 0 var(--edge), 0 var(--px) 0 var(--edge),
+		calc(-1 * var(--px)) 0 0 var(--edge), var(--px) 0 0 var(--edge);
+}
+
+[data-theme='quest'] .hero .button {
+	background: #1b1436;
+	color: #ffffff;
+}
+
+[data-theme='quest'] .hero .button-quiet {
+	background: #ffffff;
+	color: #1b1436;
+}
+
+[data-theme='quest'] .hero .button:hover {
+	background: #ffc845;
+	color: #1b1436;
+}
+
+[data-theme='quest'] .hero :focus-visible {
+	outline-color: #1b1436;
+}
+
+[data-theme='quest'] .theme-panel {
+	--ink: #1b1436;
+	--ink-soft: #4a4166;
+	--accent: #7a3fd0;
+}
+
+[data-theme='quest'] .actions {
+	gap: 1rem;
+	padding-left: var(--px);
+}
+
+/* The world: clouds, two rows of hills, the grass */
+[data-theme='quest'] .hero,
+[data-theme='quest'] .journey-view {
+	--walk: 0px;
+	background: url('./art/ground.svg') var(--walk) 100% / auto var(--earth)
+			repeat-x,
+		url('./art/hills-near.svg') calc(var(--walk) * 0.35) calc(100% - var(--earth) + 2px) /
+			calc(104 * var(--px)) auto repeat-x,
+		url('./art/hills-far.svg') calc(var(--walk) * 0.14) calc(100% - var(--earth) + 2px) /
+			calc(120 * var(--px) * 1.5) auto repeat-x,
+		url('./art/clouds.svg') calc(var(--walk) * 0.06) 3rem /
+			calc(160 * var(--px)) auto repeat-x,
+		linear-gradient(#6fd3e6, #c3f3ee 75%);
+	image-rendering: pixelated;
+}
+
+[data-theme='quest'] .hero h1 {
+	line-height: 0.74;
+	letter-spacing: 0;
+}
+
+[data-theme='quest'] .hero h1 span {
+	color: #ffffff;
+	text-shadow: 0.05em 0.05em 0 #1b1436, -0.022em 0 0 #1b1436,
+		0 -0.022em 0 #1b1436, 0.05em 0 0 #1b1436, 0 0.05em 0 #1b1436;
+}
+
+/* Ten blocks to jump at */
+[data-theme='quest'] .bar {
+	--size: clamp(3.25rem, 5vw, 5rem);
+	position: absolute;
+	bottom: var(--h);
+	left: calc((var(--i) + 0.5) * 10% - var(--size) / 2);
+	width: var(--size);
+	height: var(--size);
+}
+
+[data-theme='quest'] .bar-fill {
+	right: 0;
+	background: linear-gradient(#1b1436, #1b1436) var(--px) var(--px) / var(--px)
+			var(--px) no-repeat,
+		linear-gradient(#1b1436, #1b1436) calc(100% - var(--px)) var(--px) /
+			var(--px) var(--px) no-repeat,
+		linear-gradient(#1b1436, #1b1436) var(--px) calc(100% - var(--px)) /
+			var(--px) var(--px) no-repeat,
+		linear-gradient(#1b1436, #1b1436) calc(100% - var(--px))
+			calc(100% - var(--px)) / var(--px) var(--px) no-repeat,
+		var(--color);
+	box-shadow: 0 calc(-1 * var(--px)) 0 #1b1436, 0 var(--px) 0 #1b1436,
+		calc(-1 * var(--px)) 0 0 #1b1436, var(--px) 0 0 #1b1436,
+		inset 0 calc(-1 * var(--px)) 0 rgba(150, 70, 0, 0.45),
+		inset 0 var(--px) 0 rgba(255, 255, 255, 0.55);
+	animation-name: pop-in;
+}
+
+[data-theme='quest'] .bar.is-hit .bar-fill {
+	animation: bump 0.35s 0.16s steps(6);
+}
+
+[data-theme='quest'] .bar-note {
+	top: 50%;
+	bottom: auto;
+	font-family: var(--display);
+	font-size: var(--bar-size, clamp(1.5rem, 2.3vw, 2.25rem));
+	font-weight: var(--heavy);
+	transform: translateY(-50%);
+	pointer-events: none;
+}
+
+/* the coin that jumps out */
+[data-theme='quest'] .bar::before {
+	content: '';
+	position: absolute;
+	left: calc(50% - 0.625rem);
+	bottom: 100%;
+	width: 1.25rem;
+	height: 1.75rem;
+	border: var(--px) solid #1b1436;
+	border-radius: 40%;
+	background: #ffe57a;
+	opacity: 0;
+}
+
+[data-theme='quest'] .bar.is-hit::before {
+	animation: coin 0.6s 0.2s steps(9);
+}
+
+[data-theme='quest'] .bar:focus-visible {
+	outline-offset: 7px;
+}
+
+@keyframes pop-in {
+	from {
+		transform: scale(0);
+	}
+}
+
+@keyframes bump {
+	40% {
+		transform: translateY(-1.25rem);
+	}
+}
+
+@keyframes coin {
+	0% {
+		opacity: 1;
+		transform: none;
+	}
+	60% {
+		opacity: 1;
+		transform: translateY(-3.5rem);
+	}
+	100% {
+		opacity: 1;
+		transform: translateY(-2.5rem);
+	}
+}
+
+[data-theme='quest'] .scenery-hero {
+	position: absolute;
+	inset: 0;
+}
+
+[data-theme='quest'] .scenery-hero .walker {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: clamp(
+		var(--tall) / 2,
+		(var(--at) + 0.5) * 10%,
+		100% - var(--tall) / 2
+	);
+	transition: left 0.22s linear;
+}
+
+[data-theme='quest'] .walker svg {
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+}
+
+[data-theme='quest'] .jump,
+[data-theme='quest'] .scenery-journey .walker {
+	position: absolute;
+	bottom: calc(var(--earth) - 2px);
+	width: calc(var(--tall) * 14 / 15);
+	height: var(--tall);
+}
+
+[data-theme='quest'] .jump {
+	margin-left: calc(var(--tall) * -7 / 15);
+}
+
+[data-theme='quest'] .walk-b {
+	opacity: 0;
+}
+
+[data-theme='quest'] .is-jumping {
+	animation: jump 0.55s cubic-bezier(0.3, 0, 0.7, 1);
+}
+
+@keyframes jump {
+	40% {
+		bottom: calc(var(--at-h) - var(--tall));
+		animation-timing-function: cubic-bezier(0.4, 0, 0.8, 0.6);
+	}
+}
+
+/* Journey: the view sticks to the screen while the page scrolls, and the levels
+   slide past the walker. useProgress.js sets --p. */
+[data-theme='quest'] .journey {
+	--card: clamp(21rem, 30vw, 27rem);
+	--gap: 5rem;
+	--lead: 50vw;
+	--tail: calc(65vw - var(--card));
+	--all: calc(var(--lead) + 10 * var(--card) + 9 * var(--gap) + var(--tail));
+	max-width: none;
+	height: calc(100vh + 10 * (var(--card) + var(--gap)));
+	padding: 0;
+	color: #1b1436;
+}
+
+[data-theme='quest'] .journey-view {
+	--walk: calc(var(--p, 0) * (100vw - var(--all)));
+	position: sticky;
+	top: 0;
+	height: 100vh;
+	height: 100svh;
+	min-height: 32rem;
+	overflow: clip;
+}
+
+[data-theme='quest'] .journey-head {
+	margin: 0;
+	padding: calc(var(--nav) + clamp(1rem, 4vh, 2.5rem)) var(--gutter) 0;
+}
+
+[data-theme='quest'] .journey h2 {
+	margin-bottom: 0.75rem;
+}
+
+[data-theme='quest'] .journey-head p {
+	max-width: 34rem;
+	font-size: 1.0625rem;
+}
+
+/* one coin for each level that is done */
+[data-theme='quest'] .journey-head::after {
+	content: '';
+	position: absolute;
+	top: calc(var(--nav) + clamp(1.5rem, 5vh, 3rem));
+	right: var(--gutter);
+	width: 17.5rem;
+	height: 1.5rem;
+	background: linear-gradient(
+				90deg,
+				transparent calc(var(--p) * 100%),
+				rgba(255, 255, 255, 0.75) 0
+			),
+		#ffc845;
+	-webkit-mask: linear-gradient(90deg, #000 1.125rem, transparent 0) 0 0 / 1.75rem
+		100%;
+	mask: linear-gradient(90deg, #000 1.125rem, transparent 0) 0 0 / 1.75rem 100%;
+}
+
+[data-theme='quest'] .stops {
+	position: absolute;
+	bottom: calc(var(--earth) + var(--tall) + 1.5rem);
+	left: 0;
+	display: flex;
+	align-items: flex-end;
+	gap: var(--gap);
+	width: var(--all);
+	padding: 0 var(--tail) 0 var(--lead);
+	counter-reset: level;
+	transform: translateX(var(--walk));
+	pointer-events: none;
+}
+
+[data-theme='quest'] .stop {
+	flex: none;
+	width: var(--card);
+	counter-increment: level;
+	pointer-events: auto;
+}
+
+/* the post the sign stands on */
+[data-theme='quest'] .stop::after {
+	content: '';
+	position: absolute;
+	top: 100%;
+	left: 2.5rem;
+	z-index: -1;
+	width: 1rem;
+	height: calc(var(--tall) + 1.5rem);
+	background: linear-gradient(90deg, #1b1436 4px, #a5512f 0 calc(100% - 4px), #1b1436 0);
+}
+
+[data-theme='quest'] .stop-year {
+	position: relative;
+	z-index: 1;
+	width: fit-content;
+	margin: 0 0 0.25rem 1.25rem;
+	padding: 0.25rem 0.75rem 0.3125rem;
+	background: #ffffff;
+	box-shadow: 0 -4px 0 #1b1436, -4px 0 0 #1b1436, 4px 0 0 #1b1436;
+	font-size: 1.625rem;
+	line-height: 1;
+	transition: background-color 0.2s;
+}
+
+[data-theme='quest'] .stop-year::before {
+	content: 'Level ' counter(level) ', ';
+}
+
+[data-theme='quest'] [data-reached] .stop-year {
+	background: #ffc845;
+}
+
+[data-theme='quest'] .stop-card {
+	--accent: #7a3fd0;
+	--ink-soft: #4a4166;
+	max-height: calc(
+		100svh - var(--nav) - var(--earth) - var(--tall) - 5.5rem
+	);
+	padding: 1rem 1.25rem 0.625rem;
+	background: #fff3d6;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+}
+
+[data-theme='quest'] .stop h3 {
+	font-size: 1.8125rem;
+	line-height: 0.95;
+}
+
+[data-theme='quest'] .stop-line {
+	padding-bottom: 0.375rem;
+}
+
+[data-theme='quest'] .stop :focus-visible {
+	outline-color: #7a3fd0;
+}
+
+[data-theme='quest'] .scenery-journey .walker {
+	left: 42vw;
+	z-index: 1;
+}
+
+[data-theme='quest'] [data-moving] .walk-a {
+	animation: step 0.28s steps(1) infinite reverse;
+}
+
+[data-theme='quest'] [data-moving] .walk-b {
+	animation: step 0.28s steps(1) infinite;
+}
+
+@keyframes step {
+	0% {
+		opacity: 0;
+	}
+	50% {
+		opacity: 1;
+	}
+}
+
+/* Projects: things found on the way */
+[data-theme='quest'] .tiles {
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 1.5rem;
+	padding: 0 var(--px);
+}
+
+[data-theme='quest'] .tiles li:nth-child(n) {
+	grid-column: auto;
+}
+
+[data-theme='quest'] .tile {
+	--edge: #ffc845;
+	justify-content: flex-start;
+	gap: 0.75rem;
+	min-height: 0;
+	padding: 0 1.25rem 1.25rem;
+}
+
+/* the item, on a tiled floor */
+[data-theme='quest'] .tile::before {
+	content: '';
+	margin: 0 -1.25rem 0.5rem;
+	height: 12rem;
+	background: var(--item) 50% 50% / 7.5rem 7.5rem no-repeat,
+		conic-gradient(
+				#b9a6ff 25%,
+				#a48df5 0 50%,
+				#b9a6ff 0 75%,
+				#a48df5 0
+			)
+			50% 0 / 3rem 3rem;
+	image-rendering: pixelated;
+}
+
+[data-theme='quest'] a.tile:hover::before {
+	animation: hop 0.5s steps(4) infinite alternate;
+}
+
+@keyframes hop {
+	to {
+		background-position: 50% calc(50% - 0.75rem), 50% 0;
+	}
+}
+
+[data-theme='quest'] .tiles li:nth-child(1) {
+	--item: url('./art/quest-floorpilot.svg');
+}
+[data-theme='quest'] .tiles li:nth-child(2) {
+	--item: url('./art/quest-musicai.svg');
+}
+[data-theme='quest'] .tiles li:nth-child(3) {
+	--item: url('./art/quest-judgement.svg');
+}
+[data-theme='quest'] .tiles li:nth-child(4) {
+	--item: url('./art/quest-yourstars.svg');
+}
+
+[data-theme='quest'] .tile h3 {
+	font-size: 2.5rem;
+	line-height: 0.9;
+}
+
+[data-theme='quest'] .tile .tech {
+	opacity: 1;
+	color: #4a4166;
+}
+
+[data-theme='quest'] .tile:focus-visible {
+	outline: 4px solid #ffffff;
+	outline-offset: 8px;
+}
+
+/* a menu, with a pointer that follows the mouse */
+[data-theme='quest'] .rows {
+	--edge: #fff3d6;
+	columns: 2;
+	column-gap: 2rem;
+	margin: 0 var(--px);
+	padding: 1rem 1.25rem;
+	background: #1b1436;
+}
+
+[data-theme='quest'] .rows li {
+	break-inside: avoid;
+}
+
+[data-theme='quest'] .rows li .project-row {
+	position: relative;
+	display: block;
+	padding: 0.625rem 0 0.625rem 1.75rem;
+	border: 0;
+}
+
+[data-theme='quest'] .project-row svg {
+	display: none;
+}
+
+[data-theme='quest'] .project-row::before {
+	content: '';
+	position: absolute;
+	top: 1rem;
+	left: 0.25rem;
+	border: solid transparent;
+	border-width: 0.5rem 0 0.5rem 0.75rem;
+	border-left-color: #ffc845;
+	opacity: 0;
+}
+
+[data-theme='quest'] .project-row:is(:hover, :focus-visible)::before {
+	opacity: 1;
+}
+
+[data-theme='quest'] .project-row h4 {
+	font-family: var(--display);
+	font-weight: var(--heavy);
+	font-size: 1.6875rem;
+	line-height: 1.1;
+}
+
+[data-theme='quest'] .project-row .tech {
+	color: #7cf2c8;
+}
+
+/* the letters are small for their size */
+[data-theme='quest'] h2 {
+	font-size: clamp(4rem, 9vw, 7rem);
+	line-height: 0.8;
+}
+
+[data-theme='quest'] .skills h3,
+[data-theme='quest'] .certs-title,
+[data-theme='quest'] .list-title,
+[data-theme='quest'] .set h3 {
+	font-size: 1.75rem;
+	line-height: 1;
+}
+
+[data-theme='quest'] .contact-email {
+	font-size: clamp(1.75rem, 8.5vw, 6.5rem);
+	letter-spacing: 0;
+}
+
+/* Skills: the inventory */
+[data-theme='quest'] .skills {
+	gap: 1.5rem;
+	padding: 0 var(--px);
+}
+
+[data-theme='quest'] .skills > div {
+	--edge: #6b5aa8;
+	padding: 1rem 1.25rem 1.125rem;
+	background: #32265f;
+}
+
+[data-theme='quest'] .skills li::before {
+	content: '+';
+	margin-right: 0.5rem;
+	font-family: var(--display);
+	font-weight: var(--heavy);
+	color: #7cf2c8;
+}
+
+[data-theme='quest'] .skills li {
+	padding-left: 1.25rem;
+	text-indent: -1.25rem;
+}
+
+[data-theme='quest'] .certs-list {
+	gap: 1.5rem;
+	padding: 0 var(--px);
+}
+
+[data-theme='quest'] .certs-list > li {
+	--edge: #ffc845;
+	padding: 1rem 1.25rem;
+}
+
+[data-theme='quest'] .peek {
+	gap: 1.25rem;
+	padding: 0 var(--px);
+}
+
+[data-theme='quest'] .sheet {
+	gap: 1rem;
+}
+
+[data-theme='quest'] :is(.peek, .sheet) .art {
+	--edge: #fff3d6;
+}
+
+[data-theme='quest'] .expand {
+	--edge: #ffc845;
+	margin-left: var(--px);
+}
+
+[data-theme='quest'] .music .expand {
+	--edge: #fff3d6;
+}
+
+[data-theme='quest'] .contact {
+	border-top: 1.5rem solid #1b1436;
+}
+
+@media (min-width: 901px) {
+	[data-theme='quest'] {
+		/* the first blocks hang just over the walker, below the words */
+		--reach: calc(var(--earth) + var(--tall));
+		--h0: calc(var(--reach) + 1rem);
+		--h1: calc(var(--reach) + 1.75rem);
+		--h2: calc(var(--reach) + 1rem);
+		--h3: calc(var(--reach) + 1.75rem);
+		--h4: calc(var(--reach) + 1rem);
+		--h5: 34%;
+		--h6: 44%;
+		--h7: 36%;
+		--h8: 52%;
+		--h9: 64%;
+	}
+
+	/* the last of the eleven is double width, so they fill 4 by 3 */
+	[data-theme='quest'] .skills > div:last-child {
+		grid-column: span 2;
+	}
+}
+
+@media (min-width: 901px) {
+	[data-theme='quest'] .hero h1 {
+		font-size: clamp(4rem, min(11vw, 16vh), 11rem);
+	}
+
+	[data-theme='quest'] .hero .actions {
+		margin-top: clamp(1rem, 2.4vh, 2rem);
+	}
+}
+
+@media (min-width: 901px) and (max-width: 1150px) {
+	[data-theme='quest'] .tiles {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+/* short laptop screens: the levels need the room */
+@media (min-width: 901px) and (max-height: 800px) {
+	[data-theme='quest'] {
+		--px: 3px;
+		--earth: 4rem;
+	}
+
+	[data-theme='quest'] .hero h1 {
+		font-size: 15vh;
+	}
+
+	[data-theme='quest'] .hero-text {
+		width: 58%;
+		padding-top: 1.5rem;
+	}
+
+	[data-theme='quest'] .hero-intro {
+		max-width: 44rem;
+	}
+
+	[data-theme='quest'] .hero-role {
+		margin-top: 1rem;
+	}
+
+	[data-theme='quest'] .hero-hint {
+		display: flex;
+		align-items: baseline;
+		gap: 1.25rem;
+	}
+
+	[data-theme='quest'] .bar {
+		--size: 3.25rem;
+		--bar-size: 1.5rem;
+	}
+
+	[data-theme='quest'] .journey h2 {
+		font-size: 3rem;
+	}
+
+	[data-theme='quest'] .stop h3 {
+		font-size: 1.5625rem;
+	}
+}
+
+@media (max-width: 900px) {
+	[data-theme='quest'] {
+		--earth: 4.5rem;
+		--h0: 9.75rem;
+		--h1: 11.25rem;
+		--h2: 9.75rem;
+		--h3: 11.25rem;
+		--h4: 9.75rem;
+		--h5: 11.25rem;
+		--h6: 9.75rem;
+		--h7: 11.25rem;
+		--h8: 9.75rem;
+		--h9: 11.25rem;
+	}
+
+	[data-theme='quest'] .bars {
+		min-height: 15.5rem;
+	}
+
+	[data-theme='quest'] .bar {
+		--size: min(8vw, 4rem);
+		--px: 3px;
+	}
+
+	[data-theme='quest'] .bar-century {
+		display: none;
+	}
+
+	[data-theme='quest'] .journey {
+		--card: min(80vw, 27rem);
+		--gap: 2.5rem;
+		--lead: 10vw;
+		--tail: calc(90vw - var(--card));
+	}
+
+	[data-theme='quest'] .journey-head::after {
+		position: static;
+		display: block;
+		margin-top: 1rem;
+	}
+
+	[data-theme='quest'] .scenery-journey .walker {
+		left: 34vw;
+	}
+
+	[data-theme='quest'] .stop-card {
+		max-height: calc(
+			100svh - var(--nav) - var(--earth) - var(--tall) - 5rem
+		);
+	}
+
+	[data-theme='quest'] .tiles {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	[data-theme='quest'] .rows {
+		columns: 1;
+	}
+}
+
+@media (max-width: 560px) {
+	[data-theme='quest'] .tiles,
+	[data-theme='quest'] .skills {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	[data-theme='quest'] .tile::before {
+		height: 9rem;
+		background-size: 6rem 6rem, 3rem 3rem;
+	}
+
+	[data-theme='quest'] .journey-head p {
+		font-size: 1rem;
+	}
+
+	[data-theme='quest'] .contact-email {
+		font-size: 9.4vw;
+	}
+}
+
+/* short phones: the levels get the room */
+@media (max-width: 900px) and (max-height: 740px) {
+	[data-theme='quest'] .journey-view {
+		--px: 3px;
+		--earth: 3rem;
+		--tall: 3.5rem;
+	}
+
+	[data-theme='quest'] .journey h2 {
+		margin-bottom: 0.25rem;
+		font-size: 3rem;
+	}
+
+	[data-theme='quest'] .journey-head {
+		padding-top: calc(var(--nav) + 0.75rem);
+	}
+
+	[data-theme='quest'] .journey-head p {
+		font-size: 0.9375rem;
+		line-height: 1.4;
+	}
+
+	[data-theme='quest'] .journey-head::after {
+		content: none;
+	}
+
+	[data-theme='quest'] .stop h3 {
+		font-size: 1.5rem;
+	}
+
+	[data-theme='quest'] .stop-card {
+		padding-top: 0.75rem;
+		font-size: 0.9375rem;
+		line-height: 1.4;
+	}
+}
+
+/* No sliding: the levels stand still on the grass */
+@media (prefers-reduced-motion: reduce) {
+	[data-theme='quest'] .journey,
+	[data-theme='quest'] .journey-view {
+		position: static;
+		height: auto;
+	}
+
+	[data-theme='quest'] .journey-view {
+		--walk: 0px;
+		padding-bottom: calc(var(--earth) + 4rem);
+	}
+
+	[data-theme='quest'] .stops {
+		position: static;
+		flex-wrap: wrap;
+		width: auto;
+		gap: 2.5rem;
+		padding: 2.5rem var(--gutter) 0;
+	}
+
+	[data-theme='quest'] .stop {
+		max-width: 100%;
+	}
+
+	[data-theme='quest'] .stop-card {
+		max-height: none;
+	}
+
+	[data-theme='quest'] .stop::after,
+	[data-theme='quest'] .scenery-journey {
+		display: none;
+	}
+
+	[data-theme='quest'] .is-jumping,
+	[data-theme='quest'] .bar.is-hit :is(::before, .bar-fill),
+	[data-theme='quest'] a.tile:hover::before {
+		animation: none;
+	}
+}

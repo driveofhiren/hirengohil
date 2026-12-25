@@ -93,12 +93,14 @@ h3,
 h4,
 p,
 ul,
+ol,
 figure {
 	margin: 0;
 	padding: 0;
 }
 
-ul {
+ul,
+ol {
 	list-style: none;
 }
 
@@ -182,7 +184,7 @@ h4 {
 
 .nav-links {
 	display: flex;
-	gap: 2rem;
+	gap: clamp(1rem, 2.2vw, 2rem);
 }
 
 .nav-links a {
@@ -225,8 +227,14 @@ h4 {
 	pointer-events: none;
 }
 
-.hero-text > * {
+.hero-text > *,
+.hero-hint :is(a, button) {
 	pointer-events: auto;
+}
+
+/* its empty side would cover the bars */
+.hero-text > .hero-hint {
+	pointer-events: none;
 }
 
 .hero h1 {
@@ -291,9 +299,44 @@ h4 {
 }
 
 .hero-hint {
-	margin-top: clamp(0.875rem, 2vh, 1.5rem);
+	margin-top: clamp(0.625rem, 1.6vh, 1.25rem);
 	font-size: 0.9375rem;
 	color: var(--hero-soft);
+}
+
+.play {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.375rem 0;
+	border: 0;
+	background: none;
+	color: var(--hero-ink);
+	font-weight: 600;
+}
+
+.play:hover {
+	text-decoration: underline;
+	text-underline-offset: 0.3em;
+}
+
+.play svg {
+	width: 1em;
+	height: 1em;
+	fill: currentColor;
+}
+
+.hero-caption {
+	min-height: 1.6em;
+}
+
+.hero-caption a {
+	text-underline-offset: 0.25em;
+	text-decoration-thickness: 1px;
+}
+
+.scenery {
+	pointer-events: none;
 }
 
 /* Bars */
@@ -358,6 +401,12 @@ h4 {
 	text-align: center;
 }
 
+/* only some themes have room for these two */
+.bar-name,
+.bar-brief {
+	display: none;
+}
+
 @keyframes rise {
 	from {
 		transform: scaleY(0);
@@ -374,6 +423,103 @@ h4 {
 	from {
 		filter: var(--hit);
 	}
+}
+
+/* Journey: the parts every theme shares. Each one lays the stops out itself. */
+
+.journey h2 {
+	margin-bottom: 1rem;
+}
+
+.journey-head {
+	margin-bottom: clamp(2rem, 4.5vw, 4rem);
+}
+
+.journey-head p {
+	max-width: 42rem;
+	font-size: 1.1875rem;
+}
+
+.journey-head button {
+	display: inline;
+	padding: 0;
+	border: 0;
+	background: none;
+	text-align: inherit;
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.25em;
+}
+
+.journey-head button:hover {
+	text-decoration-thickness: 3px;
+}
+
+.stop {
+	position: relative;
+	scroll-margin-top: 1.5rem;
+}
+
+.stop-mark,
+.stop-code {
+	display: none;
+}
+
+.stop-year {
+	font-family: var(--display);
+	font-weight: var(--heavy);
+	line-height: 1;
+}
+
+.stop h3 {
+	font-weight: var(--heavy);
+	font-size: 1.375rem;
+	line-height: 1.2;
+	letter-spacing: -0.01em;
+}
+
+.stop-where {
+	margin-top: 0.375rem;
+}
+
+.stop-where strong {
+	font-weight: 600;
+}
+
+.stop-place::before {
+	content: ', ';
+}
+
+.stop-when {
+	color: var(--ink-soft);
+}
+
+.stop-line {
+	max-width: 36rem;
+	margin-top: 0.5rem;
+}
+
+.stop-more summary {
+	width: fit-content;
+	padding: 0.5rem 0;
+	color: var(--accent);
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.stop-more summary:hover {
+	text-decoration: underline;
+	text-underline-offset: 0.3em;
+}
+
+.stop-more ul {
+	max-width: 42rem;
+	padding: 0.25rem 0 0.5rem 1.125rem;
+	list-style: disc;
+}
+
+.stop-more li + li {
+	margin-top: 0.375rem;
 }
 
 /* Projects */
@@ -439,7 +585,7 @@ h4 {
 	transition: transform 0.2s;
 }
 
-.tile:hover svg,
+a.tile:hover svg,
 .project-row:hover svg {
 	transform: translate(3px, -3px);
 }
@@ -460,6 +606,10 @@ h4 {
 
 .tech {
 	font-size: 0.9375rem;
+}
+
+.tile-when {
+	display: block;
 }
 
 .list-title {
@@ -506,7 +656,7 @@ h4 {
 
 .skills {
 	display: grid;
-	grid-template-columns: repeat(4, 1fr);
+	grid-template-columns: repeat(4, minmax(0, 1fr));
 	gap: 3rem 2rem;
 }
 
@@ -522,7 +672,59 @@ h4 {
 	padding: 0.2rem 0;
 }
 
+/* Certifications */
+
+.certs {
+	margin-top: clamp(3rem, 6vw, 5rem);
+}
+
+.certs-title {
+	margin-bottom: 1.25rem;
+	font-weight: var(--heavy);
+	font-size: 1.5rem;
+}
+
+.certs-list {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 2rem;
+}
+
+.certs h4 {
+	margin-bottom: 0.375rem;
+}
+
+.certs li li {
+	padding: 0.25rem 0;
+}
+
+.certs a {
+	text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.25em;
+}
+
+.certs a:hover {
+	text-decoration-color: currentColor;
+	text-decoration-thickness: 2px;
+}
+
 /* Graphics */
+
+/* one row until the section is expanded */
+.peek {
+	display: grid;
+	grid-template-columns: repeat(6, minmax(0, 1fr));
+	gap: 0.5rem;
+}
+
+.peek .art {
+	aspect-ratio: 1;
+}
+
+.expand {
+	margin-top: 1.5rem;
+}
 
 #graphics {
 	padding-top: 0;
@@ -727,6 +929,70 @@ h4 {
 	height: 80px;
 	border-radius: 12px;
 	background: var(--music-well);
+}
+
+.music .expand {
+	grid-column: 1 / -1;
+	justify-self: start;
+	border-color: currentColor;
+	color: inherit;
+}
+
+.music .expand:hover {
+	border-color: var(--music-ink);
+	background: var(--music-ink);
+	color: var(--on-music-ink, var(--music));
+}
+
+/* before it is expanded: the names, and the one player that was asked for */
+.is-compact {
+	grid-template-columns: 5fr 7fr;
+	row-gap: 0.5rem;
+}
+
+.is-compact .music-intro {
+	position: static;
+}
+
+.track-names {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 0 1.5rem;
+}
+
+.track-names button {
+	display: flex;
+	align-items: baseline;
+	gap: 0.625rem;
+	width: 100%;
+	padding: 0.625rem 0;
+	border: 0;
+	background: none;
+	font-weight: 500;
+	text-align: left;
+}
+
+.track-names svg {
+	flex: none;
+	width: 0.8em;
+	height: 0.8em;
+}
+
+.track-names button:hover {
+	text-decoration: underline;
+	text-underline-offset: 0.3em;
+}
+
+.track-names [aria-pressed='true'] {
+	font-weight: 700;
+}
+
+.track-names [aria-pressed='true'] svg {
+	fill: currentColor;
+}
+
+.is-compact .tracks:not(:empty) {
+	margin-top: 1rem;
 }
 
 /* Contact */
@@ -967,8 +1233,16 @@ input:focus-visible + .theme-thumb {
 	}
 
 	.skills {
-		grid-template-columns: repeat(2, 1fr);
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 2.25rem 1.5rem;
+	}
+
+	.certs-list {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.peek {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
 	}
 
 	.sheet-nullzec {
@@ -998,7 +1272,7 @@ input:focus-visible + .theme-thumb {
 	}
 }
 
-@media (max-width: 700px) {
+@media (max-width: 760px) {
 	.nav {
 		gap: 1.25rem;
 	}
@@ -1050,9 +1324,35 @@ input:focus-visible + .theme-thumb {
 	}
 }
 
+@media (max-width: 480px) {
+	.bar-note {
+		font-size: 0.8125rem;
+	}
+
+	/* long words in narrow columns */
+	.skills h3,
+	.stop h3 {
+		font-size: 1.1875rem;
+		overflow-wrap: break-word;
+		hyphens: auto;
+	}
+
+	.skills li {
+		overflow-wrap: break-word;
+	}
+
+	.track-names {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
 @media (max-width: 350px) {
 	.skills {
-		grid-template-columns: 1fr;
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.bar-century {
+		display: none;
 	}
 }
 

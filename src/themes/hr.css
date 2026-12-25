@@ -21,6 +21,7 @@
 	--t4-ink: var(--ink);
 
 	--music: transparent;
+	--on-music-ink: #ffffff;
 	--music-ink: var(--ink);
 	--music-well: #dfe6ed;
 	--contact: transparent;
@@ -95,6 +96,51 @@
 	color: var(--accent);
 }
 
+/* Every stop open, grouped the way a resume is */
+[data-theme='hr'] .stop-group + .stop-group {
+	margin-top: 2.25rem;
+}
+
+[data-theme='hr'] .stop {
+	padding: 1rem 0 1.125rem;
+	border-top: 1px solid var(--line);
+}
+
+[data-theme='hr'] .stop-year,
+[data-theme='hr'] .stop-more summary {
+	display: none;
+}
+
+[data-theme='hr'] .stop-card {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: 0 1.5rem;
+}
+
+[data-theme='hr'] .stop h3 {
+	font-size: 1.25rem;
+	line-height: 1.3;
+}
+
+[data-theme='hr'] .stop-when {
+	grid-area: 1 / 2;
+	line-height: 1.625rem;
+}
+
+[data-theme='hr'] :is(.stop-where, .stop-line, .stop-more) {
+	grid-column: 1 / -1;
+	margin-top: 0;
+}
+
+[data-theme='hr'] .stop-more ul {
+	max-width: 46rem;
+	padding: 0.5rem 0 0 1.125rem;
+}
+
+[data-theme='hr'] .stop-more li + li {
+	margin-top: 0.1875rem;
+}
+
 /* Projects as entries on a resume, not tiles */
 [data-theme='hr'] .tiles {
 	display: block;
@@ -117,7 +163,7 @@
 	letter-spacing: 0;
 }
 
-[data-theme='hr'] .tile:hover h3 {
+[data-theme='hr'] a.tile:hover h3 {
 	color: var(--accent);
 }
 
@@ -166,6 +212,15 @@
 
 [data-theme='hr'] .skills li:not(:last-child)::after {
 	content: ', ';
+}
+
+[data-theme='hr'] .certs {
+	margin-top: 1.75rem;
+}
+
+[data-theme='hr'] .certs-title {
+	margin-bottom: 0.75rem;
+	font-size: 1.25rem;
 }
 
 [data-theme='hr'] .art {
@@ -304,13 +359,21 @@
 		grid-template-rows: repeat(2, 11.5rem);
 	}
 
-	[data-theme='hr'] .music-grid {
+	[data-theme='hr'] .music-grid:not(.is-compact) {
 		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 		gap: 2rem;
 	}
 
+	[data-theme='hr'] .is-compact {
+		display: block;
+	}
+
 	[data-theme='hr'] .music-intro {
 		position: static;
+	}
+
+	[data-theme='hr'] .music-peek {
+		margin-top: 0.75rem;
 	}
 
 	[data-theme='hr'] .video {
@@ -350,5 +413,9 @@
 	[data-theme='hr'] .skills > div {
 		grid-template-columns: 7.5rem minmax(0, 1fr);
 		gap: 1rem;
+	}
+
+	[data-theme='hr'] .stop-card {
+		display: block;
 	}
 }

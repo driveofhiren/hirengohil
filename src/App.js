@@ -1,5 +1,6 @@
-import React, { useLayoutEffect, useState } from 'react'
+import React, { useLayoutEffect, useRef, useState } from 'react'
 import Header from './components/Header'
+import Journey from './components/Journey'
 import Portfolio from './components/Portfolio'
 import Resume from './components/Resume'
 import Graphics from './components/Graphics'
@@ -41,6 +42,7 @@ const currentSection = () => {
 
 const App = () => {
 	const [theme, setTheme] = useState(firstTheme)
+	const kept = useRef(null)
 
 	useLayoutEffect(() => {
 		document.documentElement.dataset.theme = theme.id
@@ -54,11 +56,18 @@ const App = () => {
 	}, [theme])
 
 	const choose = (id) => {
-		const section = currentSection()
+		// Near the end of a page a section can't scroll all the way up, so while
+		// nobody scrolls, it stays the one that was kept for the last theme.
+		const last = kept.current
+		const section =
+			last && Math.abs(window.scrollY - last.y) < 80
+				? last.section
+				: currentSection()
 		setTheme(find(id))
 		requestAnimationFrame(() => {
 			if (section) section.scrollIntoView({ behavior: 'instant' })
 			else window.scrollTo({ top: 0, behavior: 'instant' })
+			kept.current = { section, y: window.scrollY }
 		})
 		try {
 			localStorage.setItem('theme', id)
@@ -77,6 +86,7 @@ const App = () => {
 		<>
 			<Header resumeData={resumeData} theme={theme} onTheme={choose} />
 			<main>
+				<Journey resumeData={resumeData} theme={theme} onTheme={choose} />
 				<Portfolio resumeData={resumeData} />
 				<Resume resumeData={resumeData} />
 				<Graphics resumeData={resumeData} />

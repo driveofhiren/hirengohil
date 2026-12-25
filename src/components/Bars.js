@@ -1,20 +1,19 @@
-import React, { useRef } from 'react'
+import React, {
+	forwardRef,
+	useEffect,
+	useImperativeHandle,
+	useRef,
+} from 'react'
 
-// Ten bars, ten notes of a C minor pentatonic scale, low to high.
-// Everything visual comes from the theme's css: --h0 to --h9 for the heights,
-// --c0 to --c9 for the colours and --k0 to --k9 for the note names.
-const BARS = [
-	{ note: 'C', octave: 3, freq: 130.81 },
-	{ note: 'E♭', octave: 3, freq: 155.56 },
-	{ note: 'F', octave: 3, freq: 174.61 },
-	{ note: 'G', octave: 3, freq: 196.0 },
-	{ note: 'B♭', octave: 3, freq: 233.08 },
-	{ note: 'C', octave: 4, freq: 261.63 },
-	{ note: 'E♭', octave: 4, freq: 311.13 },
-	{ note: 'F', octave: 4, freq: 349.23 },
-	{ note: 'G', octave: 4, freq: 392.0 },
-	{ note: 'B♭', octave: 4, freq: 466.16 },
+// Ten bars, one for each stop on the journey, playing ten notes of a C minor
+// pentatonic scale, low to high. Everything visual comes from the theme's css:
+// --h0 to --h9 for the heights, --c0 to --c9 for the colours and --k0 to --k9
+// for the years.
+const NOTES = [
+	130.81, 155.56, 174.61, 196.0, 233.08, 261.63, 311.13, 349.23, 392.0, 466.16,
 ]
+
+const NEXT = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }
 
 let audio
 
@@ -68,29 +67,47 @@ function flash(el) {
 	el.classList.add('is-hit')
 }
 
-const Bars = () => {
+const Bars = forwardRef(({ stops, label, onHit }, ref) => {
 	const dragging = useRef(false)
+	const root = useRef(null)
 
-	const hit = (el, bar) => {
-		flash(el)
-		playNote(bar.freq)
+	const hit = (i) => {
+		flash(root.current.children[i])
+		playNote(NOTES[i])
+		onHit(i)
 	}
+
+	useImperativeHandle(ref, () => ({ hit }))
+
+	// A press can end anywhere on the page.
+	useEffect(() => {
+		const stop = () => (dragging.current = false)
+		window.addEventListener('pointerup', stop)
+		return () => window.removeEventListener('pointerup', stop)
+	}, [])
 
 	return (
 		<div
+			ref={root}
 			className="bars"
 			role="group"
-			aria-label="Playable notes"
+			aria-label={label}
 			onPointerLeave={() => (dragging.current = false)}
-			onPointerUp={() => (dragging.current = false)}
 			onPointerCancel={() => (dragging.current = false)}
+			onKeyDown={(e) => {
+				const next = e.target.parentNode.children
+				const i = [...next].indexOf(e.target) + NEXT[e.key]
+				if (!next[i]) return
+				e.preventDefault()
+				next[i].focus()
+			}}
 		>
-			{BARS.map((bar, i) => (
+			{stops.map((stop, i) => (
 				<button
-					key={bar.freq}
+					key={stop.id}
 					type="button"
-					className="bar"
-					aria-label={`Play ${bar.note.replace('♭', ' flat')} ${bar.octave}`}
+					className={`bar bar-${stop.kind}`}
+					aria-label={`${stop.year}: ${stop.org}, ${stop.brief}`}
 					style={{
 						'--h': `var(--h${i})`,
 						'--color': `var(--c${i})`,
@@ -104,24 +121,28 @@ const Bars = () => {
 							e.target.releasePointerCapture(e.pointerId)
 						}
 						dragging.current = true
-						hit(e.currentTarget, bar)
+						hit(i)
 					}}
-					onPointerEnter={(e) => {
-						if (dragging.current) hit(e.currentTarget, bar)
+					onPointerEnter={() => {
+						if (dragging.current) hit(i)
 					}}
 					onClick={(e) => {
 						// detail is 0 when the click came from the keyboard
-						if (e.detail === 0) hit(e.currentTarget, bar)
+						if (e.detail === 0) hit(i)
 					}}
 				>
 					<span className="bar-fill" />
-					<span className="bar-note" aria-hidden="true">
-						{bar.note}
+					<span className="bar-note">
+						<span className="bar-century">{String(stop.year).slice(0, 2)}</span>
+						{String(stop.year).slice(2)}
 					</span>
+					{/* shown only by the themes with room for it */}
+					<span className="bar-name">{stop.short || stop.org}</span>
+					<span className="bar-brief">{stop.brief}</span>
 				</button>
 			))}
 		</div>
 	)
-}
+})
 
 export default Bars

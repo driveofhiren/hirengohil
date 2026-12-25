@@ -102,6 +102,56 @@ const DRAWINGS = {
 			{rects('#ff5c1a', [[11, 44, 13, 7]], 1)}
 		</>
 	),
+	voyage: (
+		<>
+			<rect width="96" height="60" fill="#e4e8ea" />
+			{rects('#0d2b45', [[7, 7, 34, 6]])}
+			{['#1b2357', '#7a4a8c', '#f09a74', '#ffcf8a', '#9ed8f4', '#57b4ec'].map((c, i) => (
+				<rect key={c} x={7 + i * 14} y="22" width="11" height="18" rx="5" fill={c} stroke="#fff" strokeWidth="1.5" />
+			))}
+			{rects('#0d2b45', [[0, 49, 96, 11]])}
+			{rects('#ffc72c', [[7, 53, 20, 3]])}
+		</>
+	),
+	metro: (
+		<>
+			<rect width="96" height="60" fill="#fff" />
+			<g fill="none" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round">
+				<path stroke="#0a5cc0" d="M16 53H48" />
+				<path stroke="#00853f" d="M58 47H66L72 41H82" />
+				<path stroke="#e8a200" d="M40 36L52 24H64L78 10H90" />
+				<path stroke="#d3222a" d="M6 46H42L54 34H66L88 14" />
+			</g>
+			<g fill="#fff" stroke="#111" strokeWidth="1.5">
+				{[[8, 46], [28, 46], [47, 53], [59, 34], [84, 18]].map(([cx, cy]) => (
+					<circle key={cx} cx={cx} cy={cy} r="2.8" />
+				))}
+			</g>
+			{rects('#111', [[7, 8, 30, 5], [7, 16, 20, 5]])}
+		</>
+	),
+	quest: (
+		<>
+			<rect width="96" height="60" fill="#8fe3ee" />
+			{rects('#fff', [[58, 8, 16, 4], [54, 12, 24, 4]])}
+			{rects('#3fa66b', [[0, 38, 28, 12], [6, 32, 16, 6], [60, 40, 36, 10], [68, 34, 20, 6]])}
+			{rects('#ffc845', [[30, 24, 8, 8], [44, 18, 8, 8], [58, 24, 8, 8], [78, 16, 8, 8]])}
+			{rects('#4cb944', [[0, 48, 96, 4]])}
+			{rects('#a5512f', [[0, 52, 96, 8]])}
+			{rects('#1b1436', [[42, 36, 12, 9], [43, 45, 3, 3], [50, 45, 3, 3]])}
+			{rects('#7cf2c8', [[47, 39, 1.5, 2], [51, 39, 1.5, 2]])}
+		</>
+	),
+	boot: (
+		<>
+			<rect width="96" height="60" fill="#0000a8" />
+			{rects('#a8a8a8', [[0, 0, 96, 5], [58, 12, 32, 40]])}
+			<path d="M6.5 12.500h46v39h-46z" fill="none" stroke="#fff" strokeWidth="1.5" />
+			{rects('#fff', [[11, 18, 26, 2], [11, 23, 30, 2], [11, 36, 24, 2], [11, 41, 31, 2], [11, 46, 20, 2]])}
+			{rects('#ffff54', [[9, 27, 41, 6]])}
+			{rects('#0000a8', [[11, 29, 28, 2], [62, 17, 22, 3], [62, 24, 24, 2], [62, 29, 20, 2]])}
+		</>
+	),
 }
 
 const ThemeThumb = ({ id }) => (

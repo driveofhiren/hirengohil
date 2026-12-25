@@ -15,7 +15,36 @@ const Resume = ({ resumeData }) => (
 				</div>
 			))}
 		</div>
+
+		<div className="certs">
+			<h3 className="certs-title">Certifications</h3>
+			<ul className="certs-list">
+				{resumeData.certifications.map((c) => (
+					<li key={c.name}>
+						<h4>
+							<Certificate {...c} />
+						</h4>
+						<ul>
+							{c.courses.map((course) => (
+								<li key={course.name}>
+									<Certificate {...course} />
+								</li>
+							))}
+						</ul>
+					</li>
+				))}
+			</ul>
+		</div>
 	</section>
 )
+
+const Certificate = ({ name, url }) =>
+	url ? (
+		<a href={url} target="_blank" rel="noopener noreferrer">
+			{name}
+		</a>
+	) : (
+		name
+	)
 
 export default Resume

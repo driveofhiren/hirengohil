@@ -1,0 +1,652 @@
+/* Voyage: a flight from India to Canada. Ten cabin windows on one long view,
+   boarding passes along the flight path, and a departures board of projects. */
+
+[data-theme='voyage'] {
+	--ground: #e4e8ea;
+	--paper: #ffffff;
+	--ink: #0d2b45;
+	--ink-soft: #40576b;
+	--line: #bcc7cf;
+	--accent: #0d2b45;
+	--accent-hover: #c8102e;
+	--on-accent: #ffffff;
+	--nav-solid: #e4e8ea;
+	--sign: #ffc72c;
+	--bar-ink: #0d2b45;
+	--hit: brightness(1.25);
+
+	--c0: #1b2357;
+	--c1: #2f2f73;
+	--c2: #5b3f86;
+	--c3: #a0527f;
+	--c4: #d96f6c;
+	--c5: #e88b5f;
+	--c6: #e0a04c;
+	--c7: #4f9fc4;
+	--c8: #2f8fcb;
+	--c9: #1276b8;
+
+	--music: #0d2b45;
+	--music-ink: #ffffff;
+	--music-well: #06182a;
+	--contact: var(--sign);
+	--contact-ink: #111111;
+
+	--display: 'B612', 'Segoe UI', sans-serif;
+	--body: 'B612', 'Segoe UI', sans-serif;
+	--mono: 'B612 Mono', Consolas, monospace;
+	--heavy: 700;
+	--tracking: -0.04em;
+	--radius: 14px;
+	font-size: 95%;
+}
+
+[data-theme='voyage'] .section {
+	max-width: 95rem;
+}
+
+/* The cabin wall */
+[data-theme='voyage'] .hero {
+	background: linear-gradient(#e4e8ea 40%, #f4f6f7 62%, #d3dade);
+}
+
+[data-theme='voyage'] .hero h1 {
+	letter-spacing: -0.055em;
+	line-height: 0.95;
+}
+
+[data-theme='voyage'] .button {
+	border-radius: 999px;
+}
+
+[data-theme='voyage'] .bar-fill {
+	inset: 0;
+	border: clamp(5px, 0.7vw, 11px) solid #ffffff;
+	border-radius: 42% / 28%;
+	background: url('./art/window-view.svg') calc(var(--i) * 100% / 9) 0 / 1000%
+		100%;
+	box-shadow: 0 0 0 1px #c3ccd2, 0 6px 14px rgba(13, 43, 69, 0.18),
+		inset 0 4px 10px rgba(6, 24, 42, 0.45);
+	overflow: hidden;
+	animation: none;
+}
+
+/* the blind, pulled down and let up again when the window is pressed */
+[data-theme='voyage'] .bar-fill::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(transparent 88%, #b9c3ca 88% 90%, transparent 90%),
+		linear-gradient(#f7f9fa, #dfe5e9);
+	box-shadow: 0 2px 6px rgba(6, 24, 42, 0.4);
+	transform: translateY(calc(-100% + 14%));
+	animation: open-blind 0.9s cubic-bezier(0.3, 0.8, 0.3, 1) backwards;
+	animation-delay: calc(0.2s + var(--i) * 70ms);
+}
+
+[data-theme='voyage'] .bar:hover .bar-fill {
+	filter: none;
+}
+
+[data-theme='voyage'] .bar.is-hit .bar-fill {
+	animation: none;
+}
+
+[data-theme='voyage'] .bar.is-hit .bar-fill::before {
+	animation: pull-blind 0.75s cubic-bezier(0.3, 0.8, 0.3, 1);
+}
+
+@keyframes open-blind {
+	from {
+		transform: none;
+	}
+}
+
+@keyframes pull-blind {
+	35%,
+	45% {
+		transform: none;
+	}
+}
+
+[data-theme='voyage'] .bar:focus-visible {
+	outline: 3px solid #0d2b45;
+	outline-offset: 5px;
+	border-radius: 42% / 28%;
+}
+
+[data-theme='voyage'] .bar-note {
+	bottom: -1.75rem;
+	font-family: var(--mono);
+	font-weight: 700;
+}
+
+/* Journey: the flight path down the side, and a boarding pass for every stop */
+[data-theme='voyage'] .journey {
+	max-width: none;
+	background: linear-gradient(
+		#10183d,
+		#2a2f6e 18%,
+		#7a4a8c 34%,
+		#c8655f 48%,
+		#e59a5c 60%,
+		#7fb8d8 76%,
+		#3f9ad4
+	);
+	color: #ffffff;
+}
+
+[data-theme='voyage'] .journey-view {
+	position: relative;
+	max-width: calc(95rem - 2 * var(--gutter));
+	margin: 0 auto;
+}
+
+[data-theme='voyage'] .journey-view > .scenery {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: 0;
+	width: var(--path);
+}
+
+[data-theme='voyage'] .flight-path {
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+}
+
+[data-theme='voyage'] .flight-path path {
+	stroke: rgba(255, 255, 255, 0.75);
+	stroke-width: 3;
+	stroke-dasharray: 2 12;
+	stroke-linecap: round;
+}
+
+/* the same sine as wave() in Scenery.js */
+[data-theme='voyage'] .plane {
+	--turn: calc(var(--p) * 900deg);
+	position: absolute;
+	top: calc(var(--p) * 100%);
+	left: calc(50% + 48% * sin(var(--turn)));
+	width: 4.5rem;
+	height: 4.5rem;
+	margin: -2.25rem 0 0 -2.25rem;
+	fill: #ffffff;
+	filter: drop-shadow(0 10px 8px rgba(6, 24, 42, 0.35));
+	transform: rotate(calc(180deg - cos(var(--turn)) * 28deg));
+}
+
+[data-theme='voyage'] .stops {
+	display: grid;
+	gap: 1.5rem;
+}
+
+[data-theme='voyage'] .stop-year {
+	display: none;
+}
+
+/* the pass: a main part, a tear line and a stub */
+[data-theme='voyage'] .stop-card {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 11rem;
+	grid-template-rows: auto auto 1fr auto;
+	column-gap: 2.75rem;
+	padding: 0 1.5rem 0.75rem 1.75rem;
+	border-radius: 18px;
+	background: radial-gradient(
+				circle at calc(100% - 13.875rem) 0,
+				transparent 0.75rem,
+				transparent 0
+			),
+		linear-gradient(var(--sign), var(--sign)) 0 0 / 100% 2.75rem no-repeat,
+		#ffffff;
+	color: var(--ink);
+	-webkit-mask: radial-gradient(
+				circle 0.75rem at calc(100% - 13.875rem) 0,
+				transparent 98%,
+				#000
+			)
+			0 0 / 100% 51% no-repeat,
+		radial-gradient(
+				circle 0.75rem at calc(100% - 13.875rem) 100%,
+				transparent 98%,
+				#000
+			)
+			0 100% / 100% 50% no-repeat;
+	mask: radial-gradient(
+				circle 0.75rem at calc(100% - 13.875rem) 0,
+				transparent 98%,
+				#000
+			)
+			0 0 / 100% 51% no-repeat,
+		radial-gradient(
+				circle 0.75rem at calc(100% - 13.875rem) 100%,
+				transparent 98%,
+				#000
+			)
+			0 100% / 100% 50% no-repeat;
+}
+
+[data-theme='voyage'] .stop-card > * {
+	grid-column: 1;
+}
+
+[data-theme='voyage'] .stop-when {
+	grid-area: 1 / 1;
+	font-family: var(--mono);
+	font-size: 0.9375rem;
+	line-height: 2.75rem;
+	color: var(--ink);
+}
+
+[data-theme='voyage'] .stop h3 {
+	grid-row: 2;
+	margin-top: 1.125rem;
+	letter-spacing: -0.03em;
+}
+
+[data-theme='voyage'] .stop-where {
+	display: contents;
+}
+
+[data-theme='voyage'] .stop-where strong {
+	grid-area: 1 / 1;
+	justify-self: end;
+	font-weight: 700;
+	line-height: 2.75rem;
+}
+
+/* the stub: where to, in three letters */
+[data-theme='voyage'] .stop-place {
+	grid-area: 3 / 2;
+	font-size: 0.9375rem;
+	line-height: 1.4;
+}
+
+[data-theme='voyage'] .stop-place::before {
+	content: none;
+}
+
+[data-theme='voyage'] .stop-code {
+	grid-area: 2 / 2;
+	display: block;
+	margin: 1rem 0 0.25rem;
+	font-family: var(--mono);
+	font-weight: 700;
+	font-size: 3.5rem;
+	line-height: 1;
+	letter-spacing: -0.06em;
+}
+
+[data-theme='voyage'] .stop-card::before {
+	content: '';
+	grid-area: 2 / 1 / 5 / 2;
+	justify-self: end;
+	width: 0;
+	margin: 0.75rem -1.375rem 0.25rem 0;
+	border-left: 3px dotted #aebbc4;
+}
+
+[data-theme='voyage'] .stop-line {
+	grid-row: 3;
+	padding-bottom: 0.625rem;
+}
+
+[data-theme='voyage'] .stop-more {
+	grid-row: 4;
+}
+
+[data-theme='voyage'] .stop :focus-visible {
+	outline-color: #c8102e;
+}
+
+/* Projects: the departures board */
+[data-theme='voyage'] #projects {
+	max-width: none;
+	background: #14181b;
+	color: #ffffff;
+}
+
+[data-theme='voyage'] #projects > * {
+	max-width: calc(95rem - 2 * var(--gutter));
+	margin-left: auto;
+	margin-right: auto;
+}
+
+[data-theme='voyage'] .tiles,
+[data-theme='voyage'] .rows {
+	display: block;
+	font-family: var(--mono);
+}
+
+[data-theme='voyage'] .tiles li {
+	border-top: 2px solid #3a4248;
+}
+
+[data-theme='voyage'] .tiles li:last-child {
+	border-bottom: 2px solid #3a4248;
+}
+
+[data-theme='voyage'] .tiles li:nth-child(n) .tile {
+	display: grid;
+	grid-template-columns: minmax(0, 6fr) minmax(0, 7fr);
+	gap: 0.75rem 2.5rem;
+	align-items: start;
+	min-height: 0;
+	padding: 1.5rem 0;
+	border-radius: 0;
+	background: none;
+	color: #ffffff;
+}
+
+/* letters on flaps, each split across the middle */
+[data-theme='voyage'] .tile h3 {
+	align-items: center;
+	justify-content: flex-start;
+	font-family: var(--mono);
+	font-size: clamp(1.75rem, 3.4vw, 3rem);
+	line-height: 1.25;
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+	color: var(--sign);
+	background: linear-gradient(
+			transparent 49%,
+			#14181b 49% 52%,
+			transparent 52%
+		),
+		repeating-linear-gradient(
+			90deg,
+			#262d32 0 calc(0.62em - 2px),
+			#14181b calc(0.62em - 2px) 0.62em
+		);
+	background-size: 100% 100%, 100% 100%;
+	padding: 0 0.1em;
+	border-radius: 4px;
+	overflow: hidden;
+}
+
+[data-theme='voyage'] a.tile:hover h3 {
+	color: #ffffff;
+}
+
+[data-theme='voyage'] .tile .tech {
+	opacity: 1;
+	color: #b9c4cb;
+}
+
+[data-theme='voyage'] .tile-when {
+	color: #7be0a4;
+}
+
+[data-theme='voyage'] .rows li .project-row {
+	padding: 0.875rem 0;
+	border-color: #3a4248;
+}
+
+[data-theme='voyage'] .project-row h4 {
+	color: var(--sign);
+	font-weight: 700;
+	text-transform: uppercase;
+}
+
+[data-theme='voyage'] .project-row p {
+	color: #d5dce0;
+}
+
+[data-theme='voyage'] .project-row:hover :is(h4, svg) {
+	color: #ffffff;
+}
+
+[data-theme='voyage'] #projects :focus-visible {
+	outline-color: #ffffff;
+}
+
+/* Skills: luggage tags */
+[data-theme='voyage'] #skills {
+	padding-top: clamp(4rem, 9vw, 8rem);
+}
+
+[data-theme='voyage'] .skills {
+	gap: 2.5rem 1.25rem;
+}
+
+[data-theme='voyage'] .skills > div {
+	position: relative;
+	padding: 3.25rem 1.375rem 1.5rem;
+	border-radius: 34px 34px 10px 10px;
+	background: radial-gradient(
+				circle at 50% 1.625rem,
+				var(--ground) 0.5rem,
+				var(--tag) 0.5625rem 0.9375rem,
+				transparent 1rem
+			)
+			no-repeat,
+		linear-gradient(var(--tag), var(--tag)) 0 100% / 100% 0.5rem no-repeat,
+		#ffffff;
+	box-shadow: 0 8px 20px rgba(13, 43, 69, 0.12);
+}
+
+/* the strap */
+[data-theme='voyage'] .skills > div::before {
+	content: '';
+	position: absolute;
+	bottom: calc(100% - 1.75rem);
+	left: calc(50% - 0.1875rem);
+	width: 0.375rem;
+	height: 3rem;
+	border-radius: 0.1875rem;
+	background: #0d2b45;
+}
+
+[data-theme='voyage'] .skills > :nth-child(4n + 1) {
+	--tag: #c8102e;
+}
+[data-theme='voyage'] .skills > :nth-child(4n + 2) {
+	--tag: #1276b8;
+}
+[data-theme='voyage'] .skills > :nth-child(4n + 3) {
+	--tag: #ffc72c;
+}
+[data-theme='voyage'] .skills > :nth-child(4n) {
+	--tag: #0d2b45;
+}
+
+[data-theme='voyage'] .skills h3 {
+	font-size: 1.1875rem;
+	letter-spacing: -0.03em;
+}
+
+/* Graphics: a row of stamps */
+[data-theme='voyage'] .peek {
+	gap: 1rem;
+}
+
+[data-theme='voyage'] :is(.peek, .sheet) .art {
+	padding: 0.875rem;
+	border-radius: 0;
+	background: #ffffff;
+	-webkit-mask: conic-gradient(#000 0 0) 50% / calc(100% - 10px)
+			calc(100% - 10px) no-repeat,
+		radial-gradient(circle 5px, transparent 97%, #000) 0 0 / 15px 15px round;
+	mask: conic-gradient(#000 0 0) 50% / calc(100% - 10px) calc(100% - 10px)
+			no-repeat,
+		radial-gradient(circle 5px, transparent 97%, #000) 0 0 / 15px 15px round;
+}
+
+[data-theme='voyage'] .track-names button {
+	font-family: var(--mono);
+}
+
+/* Contact: the sign over the exit */
+[data-theme='voyage'] .contact h2 {
+	display: flex;
+	align-items: center;
+	gap: 0.35em;
+}
+
+[data-theme='voyage'] .contact h2::before {
+	content: '';
+	flex: none;
+	width: 0.9em;
+	height: 0.9em;
+	border-radius: 0.14em;
+	background: linear-gradient(var(--sign), var(--sign)) 46% 50% / 44% 13%
+			no-repeat,
+		conic-gradient(
+				from 225deg at 100% 50%,
+				var(--sign) 90deg,
+				transparent 0
+			)
+			76% 50% / 28% 56% no-repeat,
+		#111111;
+}
+
+[data-theme='voyage'] .contact-email {
+	font-weight: 700;
+	letter-spacing: -0.05em;
+}
+
+@media (min-width: 901px) {
+	[data-theme='voyage'] {
+		--path: 13rem;
+		--h0: 39%;
+		--h1: 39%;
+		--h2: 39%;
+		--h3: 39%;
+		--h4: 39%;
+		--h5: 39%;
+		--h6: 39%;
+		--h7: 39%;
+		--h8: 39%;
+		--h9: 39%;
+	}
+
+	/* the name to the left, the words beside it, the windows below */
+	[data-theme='voyage'] .hero-text {
+		display: grid;
+		grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+		grid-template-rows: auto auto auto 1fr;
+		column-gap: clamp(2rem, 5vw, 5rem);
+		width: auto;
+		max-width: 95rem;
+		margin: 0 auto;
+		padding: clamp(1.25rem, 5vh, 3.75rem) var(--gutter) 0;
+	}
+
+	[data-theme='voyage'] .hero h1 {
+		grid-row: 1 / -1;
+		font-size: clamp(3.5rem, min(10vw, 17vh), 10.5rem);
+	}
+
+	[data-theme='voyage'] .hero-text > :not(h1) {
+		grid-column: 2;
+	}
+
+	[data-theme='voyage'] .hero-role {
+		margin-top: 0.75rem;
+	}
+
+	[data-theme='voyage'] .bars {
+		gap: clamp(0.75rem, 1.6vw, 1.75rem);
+		max-width: 95rem;
+		margin: 0 auto;
+		padding: 0 var(--gutter) clamp(3rem, 6.5vh, 4.25rem);
+	}
+
+	[data-theme='voyage'] .journey-view {
+		padding-left: calc(var(--path) + 5rem);
+	}
+
+	[data-theme='voyage'] .journey-view > .scenery {
+		left: 1rem;
+	}
+}
+
+@media (max-width: 900px) {
+	[data-theme='voyage'] {
+		--path: 1.5rem;
+	}
+
+	/* two rows of five */
+	[data-theme='voyage'] .bars {
+		display: grid;
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+		gap: 2.5rem 0.75rem;
+		max-height: none;
+		padding: 0.25rem var(--gutter) 3rem;
+	}
+
+	[data-theme='voyage'] .bar {
+		position: relative;
+		left: auto;
+		width: auto;
+		height: auto;
+		aspect-ratio: 3 / 4;
+	}
+
+	[data-theme='voyage'] .journey-view > .stops,
+	[data-theme='voyage'] .journey-view > .journey-head {
+		margin-left: calc(var(--path) + 1.75rem);
+	}
+
+	[data-theme='voyage'] .plane {
+		width: 2.75rem;
+		height: 2.75rem;
+		margin: -1.375rem 0 0 -1.375rem;
+	}
+
+	[data-theme='voyage'] .stop-card {
+		display: flex;
+		flex-direction: column;
+		padding: 0 1.125rem 0.5rem;
+		-webkit-mask: none;
+		mask: none;
+	}
+
+	[data-theme='voyage'] .stop-card::before {
+		content: none;
+	}
+
+	[data-theme='voyage'] .stop-when {
+		order: -2;
+	}
+
+	[data-theme='voyage'] .stop-where {
+		display: block;
+		margin: 0.375rem 3.75rem 0 0;
+	}
+
+	[data-theme='voyage'] .stop-where strong {
+		line-height: inherit;
+	}
+
+	[data-theme='voyage'] .stop-place::before {
+		content: ', ';
+	}
+
+	[data-theme='voyage'] .stop-place {
+		font-size: inherit;
+	}
+
+	[data-theme='voyage'] .stop-code {
+		position: absolute;
+		top: 0;
+		right: 1.125rem;
+		margin: 0;
+		font-size: 1.25rem;
+		line-height: 2.75rem;
+		letter-spacing: 0;
+	}
+
+	[data-theme='voyage'] .tiles li:nth-child(n) .tile {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	[data-theme='voyage'] .bar-fill::before,
+	[data-theme='voyage'] .bar.is-hit .bar-fill::before {
+		animation: none;
+	}
+}
