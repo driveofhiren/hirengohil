@@ -45,11 +45,14 @@ const App = () => {
 	const kept = useRef(null)
 
 	useLayoutEffect(() => {
-		document.documentElement.dataset.theme = theme.id
+		const html = document.documentElement
+		html.dataset.theme = theme.id
+		if (theme.desktop) html.dataset.desktop = theme.desktop
+		else delete html.dataset.desktop
 		loadFonts(theme)
 		const bar = document.querySelector('meta[name="theme-color"]')
 		if (bar) {
-			bar.content = getComputedStyle(document.documentElement)
+			bar.content = getComputedStyle(html)
 				.getPropertyValue('--nav-solid')
 				.trim()
 		}

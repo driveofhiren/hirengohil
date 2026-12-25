@@ -526,6 +526,7 @@
 	[data-theme='glass'] .theme-panel {
 		top: auto;
 		bottom: calc(100% + 1.25rem);
+		max-height: calc(100vh - 7rem);
 	}
 
 	[data-theme='glass'] .tiles li:nth-child(1) {

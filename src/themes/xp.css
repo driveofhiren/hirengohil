@@ -1,0 +1,699 @@
+/* Windows XP: the green hill, blue title bars and a real Start menu. The journey
+   is an Explorer window whose copy box fills up as the page scrolls. */
+
+[data-theme='xp'] {
+	--wall: url('./art/xp.webp');
+	--ground: #3f7ddb;
+	--paper: #ffffff;
+	--ink: #111111;
+	--ink-soft: #484f5c;
+	--line: #c9d3e6;
+	--accent: #003399;
+	--accent-hover: #b34a00;
+	--on-accent: #ffffff;
+	--nav-bg: linear-gradient(
+		#3168d5,
+		#4993e6 6%,
+		#2f73ea 12%,
+		#245edc 20%,
+		#2359d6 85%,
+		#1e4fc4 92%,
+		#1941a5
+	);
+	--nav-solid: #245edc;
+
+	--display: 'Franklin Gothic Medium', 'Trebuchet MS', 'Open Sans', sans-serif;
+	--body: Tahoma, Verdana, 'Open Sans', sans-serif;
+	--radius: 8px 8px 0 0;
+	--cap: 2rem;
+	--luna: linear-gradient(
+		#0997ff,
+		#0053ee 8%,
+		#0050ee 40%,
+		#0066ff 88%,
+		#0066ff 93%,
+		#003dd7 96%,
+		#003dd7
+	);
+	--buttons: url('./art/xp-buttons.svg');
+	--frame: 3px solid #0a46e0;
+	--shadow: 4px 6px 16px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme='xp'] body {
+	font-size: 1rem;
+}
+
+/* Title bars */
+[data-theme='xp'] h2,
+[data-theme='xp'] .hero-text::before {
+	top: -3px;
+	right: -3px;
+	left: -3px;
+	border-radius: 7px 7px 0 0;
+	background: var(--luna);
+	color: #ffffff;
+	font-weight: 700;
+	text-shadow: 1px 1px 1px #0f1089;
+}
+
+[data-theme='xp'] .hero-text::before {
+	content: 'Welcome';
+}
+
+[data-theme='xp'] .hero-text::after {
+	top: -3px;
+}
+
+[data-theme='xp'] :is(h2, .hero-text)::after {
+	right: 0.25rem;
+}
+
+[data-theme='xp'] .hero-text::after {
+	right: 0.0625rem;
+}
+
+/* Buttons with the warm edge under the mouse */
+[data-theme='xp'] :is(.button, .theme-surprise) {
+	padding: 0.4375rem 1.25rem;
+	border: 1px solid #003c74;
+	border-radius: 3px;
+	background: linear-gradient(#ffffff, #f4f3ee 80%, #dcd8cb);
+	color: #111111;
+	font-weight: 400;
+}
+
+[data-theme='xp'] :is(.button, .theme-surprise):hover {
+	border-color: #003c74;
+	background: linear-gradient(#ffffff, #f4f3ee 80%, #dcd8cb);
+	box-shadow: inset 0 0 0 2px #f8b636;
+	color: #111111;
+}
+
+/* The desktop: folders down the left, the welcome window beside them */
+[data-theme='xp'] .hero {
+	height: auto;
+	overflow: visible;
+}
+
+[data-theme='xp'] .bar {
+	padding: 0.25rem 0.125rem;
+	font-size: 0.8125rem;
+	text-shadow:
+		1px 1px 2px #000000,
+		0 0 3px #000000;
+}
+
+[data-theme='xp'] .bar-fill {
+	background: url('./art/xp-folder.svg') center / contain no-repeat;
+}
+
+[data-theme='xp'] .bar-icon {
+	padding-top: 0.5rem;
+	color: #1d4fc0;
+	filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.8));
+}
+
+[data-theme='xp'] .bar-icon svg {
+	width: 42%;
+	height: 42%;
+}
+
+/* a little blue behind the words, for when a cloud is there */
+[data-theme='xp'] :is(.bar-name, .bar-note) {
+	padding: 0 0.25rem;
+	background: rgba(8, 46, 130, 0.72);
+	text-shadow: none;
+}
+
+[data-theme='xp'] .bar:is(:hover, :focus) :is(.bar-name, .bar-note) {
+	background: #0b57c0;
+}
+
+[data-theme='xp'] .hero-text {
+	padding: calc(var(--cap) - 3px) 0 0;
+	background: #ece9d8;
+}
+
+/* the blue of the sign-in screen */
+[data-theme='xp'] .hero h1 {
+	margin: 0;
+	padding: clamp(1.25rem, 4vh, 2.25rem) var(--pad) clamp(1rem, 3vh, 1.75rem);
+	background:
+		linear-gradient(90deg, #ffffff00 40%, #003399 100%),
+		radial-gradient(circle at 12% 0%, #6c8fe4, #4a6ed0 45%);
+	border-bottom: 3px solid #f7a03c;
+	color: #ffffff;
+	font-size: clamp(3rem, min(7vw, 13vh), 6.5rem);
+	font-style: italic;
+	font-weight: 400;
+	line-height: 0.92;
+	letter-spacing: -0.03em;
+	text-shadow: 2px 3px 3px rgba(0, 20, 90, 0.55);
+}
+
+[data-theme='xp'] .hero-text > :is(.hero-role, .hero-intro, .actions) {
+	margin-left: var(--pad);
+	margin-right: var(--pad);
+}
+
+[data-theme='xp'] .hero-role {
+	margin-top: 1.25rem;
+	font-size: 1.25rem;
+	font-weight: 700;
+}
+
+[data-theme='xp'] .hero-intro {
+	color: var(--ink);
+}
+
+[data-theme='xp'] .actions {
+	margin-top: 1rem;
+	padding-bottom: 1.25rem;
+}
+
+/* the balloon over the tray */
+[data-theme='xp'] .hero-text > .hero-hint {
+	margin: 0;
+	padding: 0.625rem 1rem 0.75rem;
+	border: 1px solid #111111;
+	border-radius: 8px;
+	background: #ffffe1;
+	color: #111111;
+	font-size: 0.875rem;
+	pointer-events: auto;
+}
+
+[data-theme='xp'] .play {
+	color: #111111;
+}
+
+@media (min-width: 901px) {
+	[data-theme='xp'] .hero {
+		display: grid;
+		grid-template-columns: 13rem minmax(0, 1fr);
+		min-height: calc(100vh - var(--bar));
+		padding: 1rem 1.5rem 1rem 0.75rem;
+	}
+
+	[data-theme='xp'] .bars {
+		position: relative;
+		inset: auto;
+		grid-area: 1 / 1;
+		display: grid;
+		grid-template-rows: repeat(5, minmax(0, 1fr));
+		grid-template-columns: 1fr 1fr;
+		grid-auto-flow: column;
+		max-height: 44rem;
+	}
+
+	[data-theme='xp'] .hero-text {
+		grid-area: 1 / 2;
+		align-self: start;
+		width: min(100%, 47rem);
+		margin: clamp(0rem, 4vh, 3rem) auto 7.5rem;
+	}
+
+	[data-theme='xp'] .hero-text > .hero-hint {
+		position: absolute;
+		right: -0.5rem;
+		bottom: -6.75rem;
+		width: 27rem;
+		max-width: 80%;
+		box-shadow: 2px 3px 6px rgba(0, 0, 0, 0.35);
+	}
+}
+
+@media (max-width: 900px) {
+	[data-theme='xp'] .hero-text > .hero-hint {
+		margin: 0 var(--pad) 1.25rem;
+	}
+
+	[data-theme='xp'] .bar {
+		font-size: 0.75rem;
+	}
+}
+
+/* Taskbar */
+[data-theme='xp'] .nav {
+	--bar: 2.5rem;
+	color: #ffffff;
+}
+
+[data-theme='xp'] .start-button {
+	gap: 0.5rem;
+	padding: 0 1.5rem 0.125rem 0.75rem;
+	border-radius: 0 0.75rem 0.75rem 0;
+	background: linear-gradient(
+		#5eac56,
+		#3c8a35 6%,
+		#3f9a37 14%,
+		#3b8f33 60%,
+		#3f9a37 90%,
+		#2a6a25
+	);
+	box-shadow:
+		inset 0 3px 4px -1px #a4dca0,
+		inset 0 -4px 6px #235f1e,
+		2px 0 5px rgba(0, 0, 0, 0.4);
+	color: #ffffff;
+}
+
+[data-theme='xp'] .start-button::after {
+	content: 'start';
+	font: italic 700 1.375rem/1 var(--display);
+	text-shadow: 1px 2px 2px rgba(0, 0, 0, 0.6);
+}
+
+[data-theme='xp'] .start-button:is(:hover, [aria-expanded='true']) {
+	filter: brightness(1.12);
+}
+
+[data-theme='xp'] .start-flag {
+	width: 1.375rem;
+	height: 1.25rem;
+	transform: perspective(3rem) rotateY(-16deg) rotate(5deg) skewY(-6deg);
+	filter: drop-shadow(1px 1px 1px rgba(0, 0, 0, 0.5));
+}
+
+[data-theme='xp'] .start-flag i:nth-child(1) {
+	border-radius: 40% 10% 20% 10%;
+	background: #f35325;
+}
+[data-theme='xp'] .start-flag i:nth-child(2) {
+	border-radius: 10% 40% 10% 20%;
+	background: #81bc06;
+}
+[data-theme='xp'] .start-flag i:nth-child(3) {
+	border-radius: 20% 10% 20% 40%;
+	background: #3ca3f4;
+}
+[data-theme='xp'] .start-flag i:nth-child(4) {
+	border-radius: 10% 20% 40% 20%;
+	background: #ffba08;
+}
+
+[data-theme='xp'] .nav-links a {
+	flex: 1 1 9rem;
+	max-width: 10rem;
+	height: 2rem;
+	border-radius: 3px;
+	background: linear-gradient(#5e9bfb, #2f6fdc 12%, #2b69d6 85%, #2459bd);
+	box-shadow:
+		inset 1px 1px 1px rgba(255, 255, 255, 0.35),
+		inset -1px -1px 1px rgba(0, 0, 0, 0.25);
+	color: #ffffff;
+	font-size: 0.875rem;
+}
+
+[data-theme='xp'] .nav-links li {
+	flex: 0 1 auto;
+}
+
+[data-theme='xp'] .nav-links a:hover {
+	background: linear-gradient(#7cb0ff, #5493f8);
+	color: #ffffff;
+}
+
+[data-theme='xp'] .nav-links a[aria-current] {
+	background: #1c50bc;
+	box-shadow: inset 1px 2px 4px rgba(0, 0, 0, 0.55);
+}
+
+[data-theme='xp'] .theme-toggle,
+[data-theme='xp'] .clock {
+	background: linear-gradient(
+		#0c59b9,
+		#139ee9 7%,
+		#0f76cc 18%,
+		#0d6cc0 85%,
+		#0b5cab
+	);
+	color: #ffffff;
+}
+
+[data-theme='xp'] .theme-toggle {
+	box-shadow:
+		inset 1px 0 0 #0b3f94,
+		inset 2px 0 1px rgba(255, 255, 255, 0.4);
+}
+
+[data-theme='xp'] .theme-toggle:is(:hover, [aria-expanded='true']) {
+	background: #1941a5;
+	color: #ffffff;
+}
+
+[data-theme='xp'] .clock-date {
+	display: none;
+}
+
+[data-theme='xp'] .nav :focus-visible {
+	outline: 2px dotted #ffffff;
+	outline-offset: -4px;
+}
+
+[data-theme='xp'] .theme-panel {
+	border: 3px solid #0a46e0;
+	border-radius: 8px 8px 0 0;
+	background: #ece9d8;
+	--paper: #ece9d8;
+}
+
+/* The Start menu */
+[data-theme='xp'] .start-menu {
+	border: 2px solid #1b55c9;
+	border-bottom: 0;
+	border-radius: 8px 8px 0 0;
+	background: #ffffff;
+	box-shadow: 3px -2px 8px rgba(0, 0, 0, 0.45);
+	color: #111111;
+}
+
+[data-theme='xp'] .start-menu :focus-visible {
+	outline-color: #111111;
+}
+
+[data-theme='xp'] .start-menu .start-user {
+	padding: 0.625rem 0.75rem;
+	background: linear-gradient(#1b68e0, #2f80ee 45%, #1a5cd4);
+	border-bottom: 2px solid #f7a03c;
+	color: #ffffff;
+	font-size: 1.25rem;
+	font-weight: 700;
+	text-shadow: 1px 1px 2px #06225f;
+}
+
+[data-theme='xp'] .avatar {
+	border: 2px solid #ffffff;
+	border-radius: 4px;
+}
+
+[data-theme='xp'] .start-main {
+	padding: 0.5rem 0;
+}
+
+[data-theme='xp'] .start-main a {
+	font-weight: 700;
+}
+
+[data-theme='xp'] .start-main svg {
+	color: #2360cf;
+}
+
+[data-theme='xp'] .start-side {
+	padding: 0.5rem 0;
+	border-left: 1px solid #95bdee;
+	background: #d3e5fa;
+	color: #00136b;
+}
+
+[data-theme='xp'] .start-menu li a:is(:hover, :focus-visible) {
+	background: #2f71cd;
+	color: #ffffff;
+}
+
+[data-theme='xp'] .start-menu li a:hover svg {
+	color: #ffffff;
+}
+
+[data-theme='xp'] .start-foot {
+	padding: 0.25rem;
+	background: linear-gradient(#2f80ee, #1a5cd4);
+	color: #ffffff;
+}
+
+[data-theme='xp'] .start-foot button:hover {
+	background: rgba(255, 255, 255, 0.2);
+}
+
+[data-theme='xp'] .start-foot svg {
+	padding: 0.25rem;
+	width: 1.625rem;
+	height: 1.625rem;
+	border: 1px solid #ffffff;
+	border-radius: 4px;
+	background: #f0a51e;
+}
+
+[data-theme='xp'] .start-foot button:last-child svg {
+	background: #dc3d17;
+}
+
+/* Journey: Explorer, with the blue pane and the copy box on the left */
+[data-theme='xp'] .journey-view {
+	display: grid;
+	grid-template-columns: 17rem minmax(0, 1fr);
+	padding: calc(var(--cap) - 3px) 0 0;
+}
+
+[data-theme='xp'] .journey-head {
+	grid-column: 1;
+	margin: 0;
+	padding: 1rem;
+	background: linear-gradient(#7ba2e7, #6375d6);
+}
+
+[data-theme='xp'] .journey-head p {
+	padding: 0.875rem;
+	border: 1px solid #ffffff;
+	border-radius: 6px 6px 0 0;
+	background: #d6dff7;
+	color: #16357e;
+	font-size: 0.9375rem;
+}
+
+[data-theme='xp'] .journey-head::after {
+	counter-reset: done var(--pc);
+	content: 'Copying 10 stops from India to Canada\A' counter(done) '% done';
+	position: sticky;
+	top: 1rem;
+	display: block;
+	margin-top: 1rem;
+	padding: 5.25rem 0.875rem 2.75rem;
+	border: 3px solid #0a46e0;
+	border-radius: 7px 7px 0 0;
+	background:
+		linear-gradient(90deg, transparent 0 0.5rem, #ffffff 0.5rem 0.625rem)
+			0.875rem calc(100% - 1.125rem) / 0.625rem 0.875rem space no-repeat,
+		repeating-linear-gradient(
+				90deg,
+				transparent 0 0.5rem,
+				#ffffff 0.5rem 0.625rem
+			)
+			0.875rem calc(100% - 1.125rem) / calc(100% - 1.75rem) 0.875rem no-repeat,
+		linear-gradient(#9be59b, #2dbb2d 50%, #7fdc7f) 0.875rem
+			calc(100% - 1.125rem) / calc((100% - 1.75rem) * var(--p)) 0.875rem
+			no-repeat,
+		linear-gradient(#b8b8b8, #b8b8b8) calc(0.875rem - 1px)
+			calc(100% - 1.125rem + 1px) / calc(100% - 1.75rem + 2px)
+			calc(0.875rem + 2px) no-repeat,
+		url('./art/xp-copy.svg') center 0.75rem / 13rem 4rem no-repeat,
+		#ece9d8;
+	color: #111111;
+	font-size: 0.875rem;
+	line-height: 1.4;
+	white-space: pre-line;
+}
+
+[data-theme='xp'] .stops {
+	padding: 0.75rem 1.5rem 1.5rem;
+}
+
+[data-theme='xp'] .stop {
+	display: grid;
+	grid-template-columns: 4.25rem minmax(0, 1fr);
+	gap: 0 1rem;
+	padding: 1rem 0 0.75rem;
+	border-bottom: 1px solid var(--line);
+}
+
+[data-theme='xp'] .stop:last-child {
+	border: 0;
+}
+
+[data-theme='xp'] .stop-mark {
+	display: block;
+	grid-area: 1 / 1;
+	width: 4rem;
+	height: 4rem;
+	background: url('./art/xp-folder.svg') center / contain no-repeat;
+	filter: grayscale(1) opacity(0.55);
+	transition: filter 0.4s;
+}
+
+[data-theme='xp'] [data-reached] .stop-mark {
+	filter: none;
+}
+
+[data-theme='xp'] .stop-year {
+	grid-area: 1 / 1;
+	z-index: 1;
+	width: 4rem;
+	padding-top: 1.75rem;
+	color: #6b4300;
+	font: 700 1.0625rem/1 var(--body);
+	text-align: center;
+}
+
+[data-theme='xp'] .stop-card {
+	grid-area: 1 / 2;
+}
+
+[data-theme='xp'] .stop-more ul {
+	font-size: 0.9375rem;
+}
+
+/* Projects: icons with a selection that follows the mouse */
+[data-theme='xp'] .tiles {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0.75rem;
+}
+
+[data-theme='xp'] .tiles li:nth-child(n) {
+	grid-column: auto;
+}
+
+[data-theme='xp'] .tile {
+	padding: 1rem 1rem 1rem 5.5rem;
+	border: 1px solid transparent;
+	background: url('./art/xp-folder.svg') 0.875rem 0.75rem / 3.75rem no-repeat;
+	gap: 0.5rem;
+	justify-content: flex-start;
+}
+
+[data-theme='xp'] .tiles li:nth-child(n) .tile {
+	background: url('./art/xp-folder.svg') 0.875rem 0.75rem / 3.75rem no-repeat;
+}
+
+[data-theme='xp'] .tiles li:nth-child(n) a.tile:hover {
+	border: 1px dotted #316ac5;
+	background-color: #dce8fb;
+}
+
+[data-theme='xp'] .tile h3 {
+	justify-content: flex-start;
+	color: #003399;
+	font-family: var(--body);
+}
+
+[data-theme='xp'] .tile:focus-visible {
+	outline: 2px solid #316ac5;
+	outline-offset: 0;
+}
+
+/* the group headings of My Computer: bold, on a fading rule */
+[data-theme='xp']
+	:is(.list-title, .certs-title, .videos h3, .skills h3, .set-title h3) {
+	padding-bottom: 0.25rem;
+	background: linear-gradient(90deg, #70bfff, transparent 24rem) bottom left /
+		100% 2px no-repeat;
+	color: #111111;
+	font-family: var(--body);
+	font-weight: 700;
+}
+
+[data-theme='xp'] .project-row:hover {
+	background: #dce8fb;
+}
+
+[data-theme='xp'] .rows li .project-row {
+	padding: 0.75rem 0.5rem;
+}
+
+[data-theme='xp'] :is(.peek, .sheet) .art {
+	border: 1px solid #b9c6de;
+	padding: 0.375rem;
+}
+
+/* Music: the media player, blue steel */
+[data-theme='xp'] .music-grid {
+	--ink: #ffffff;
+	--ink-soft: #cddcf8;
+	--paper: linear-gradient(165deg, #5673b8, #27407f 45%, #101d44);
+	color: #ffffff;
+}
+
+[data-theme='xp'] .music .expand {
+	background: linear-gradient(#ffffff, #f4f3ee 80%, #dcd8cb);
+	color: #111111;
+}
+
+[data-theme='xp'] .music :is(.videos h3) {
+	color: #ffffff;
+}
+
+[data-theme='xp'] .contact .section {
+	--paper: #ece9d8;
+}
+
+[data-theme='xp'] .contact :is(.contact-email, .contact-phone) {
+	margin-top: 0.5rem;
+	padding: 0.375rem 0.75rem;
+	border: 1px solid #7f9db9;
+	background: #ffffff;
+}
+
+@media (max-width: 900px) {
+	[data-theme='xp'] .journey-view {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	/* the copy box keeps up with the list, over the wallpaper */
+	[data-theme='xp'] .journey-head {
+		display: contents;
+	}
+
+	[data-theme='xp'] .journey-head p {
+		margin: 0.75rem;
+	}
+
+	[data-theme='xp'] .journey-head::after {
+		z-index: 2;
+		top: 0.375rem;
+		margin: 0 0.75rem;
+		padding: 0.5rem 0.75rem 1.875rem;
+		background-position:
+			0 -10rem,
+			0.75rem calc(100% - 0.625rem),
+			0.75rem calc(100% - 0.625rem),
+			calc(0.75rem - 1px) calc(100% - 0.625rem + 1px),
+			0 -10rem,
+			0 0;
+	}
+
+	[data-theme='xp'] .stops {
+		padding: 0.5rem 0.875rem 1rem;
+	}
+
+	[data-theme='xp'] .stop {
+		grid-template-columns: 3.25rem minmax(0, 1fr);
+		gap: 0 0.75rem;
+	}
+
+	[data-theme='xp'] :is(.stop-mark, .stop-year) {
+		width: 3.25rem;
+	}
+
+	[data-theme='xp'] .stop-mark {
+		height: 3.25rem;
+	}
+
+	[data-theme='xp'] .stop-year {
+		padding-top: 1.375rem;
+		font-size: 0.9375rem;
+	}
+
+	[data-theme='xp'] .tiles {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	[data-theme='xp'] .stop {
+		scroll-margin-top: 7rem;
+	}
+}
+
+@media (max-width: 760px) {
+	[data-theme='xp'] .start-menu {
+		width: min(26rem, 100vw);
+	}
+}

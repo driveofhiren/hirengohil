@@ -1,0 +1,627 @@
+/* Truck art: the back of a painted Indian truck, ten horns, and a highway of
+   milestones from Vadodara to Ontario. The letters are Shrikhand, drawn after
+   Gujarati signs, and Hind Vadodara, named after the city. */
+
+[data-theme='truck'] {
+	--ground: #ffc91f;
+	--paper: #fff6d8;
+	--ink: #2a0a12;
+	--ink-soft: #5c2a1c;
+	--line: #b5760f;
+	--accent: #a80d24;
+	--accent-hover: #00604a;
+	--on-accent: #ffffff;
+	--nav-bg: #00604a;
+	--nav-solid: #00604a;
+	--bar-ink: #ffffff;
+	--hit: brightness(1.15);
+
+	--red: #b80f28;
+	--green: #00604a;
+	--blue: #0a4fa8;
+	--pink: #c2185b;
+	--t1: var(--red);
+	--t2: var(--blue);
+	--t3: var(--green);
+	--t4: var(--pink);
+	--t1-ink: #ffffff;
+	--t2-ink: #ffffff;
+	--t3-ink: #ffffff;
+	--t4-ink: #ffffff;
+
+	--music: #a5104f;
+	--music-ink: #ffffff;
+	--music-well: #55062a;
+	--contact: var(--green);
+	--contact-ink: #ffffff;
+
+	--display: 'Shrikhand', 'Cooper Black', Georgia, serif;
+	--body: 'Hind Vadodara', 'Segoe UI', system-ui, sans-serif;
+	--heavy: 400;
+	--tracking: 0;
+	--radius: 14px;
+}
+
+[data-theme='truck'] h2 {
+	margin-bottom: 2rem;
+	color: var(--accent);
+	font-size: clamp(2.75rem, 6.5vw, 5rem);
+	text-shadow: 0.045em 0.045em 0 #ffffff;
+}
+
+[data-theme='truck'] :is(.music, .contact, .journey) h2 {
+	color: #ffc91f;
+	text-shadow: 0.045em 0.045em 0 var(--red);
+}
+
+[data-theme='truck']
+	:is(
+		.stop h3,
+		.skills h3,
+		.certs-title,
+		.list-title,
+		.videos h3,
+		.set-title h3
+	) {
+	font-family: var(--body);
+	font-weight: 700;
+}
+
+[data-theme='truck'] .nav {
+	color: #ffffff;
+	z-index: 12;
+}
+
+/* flags hang from the bar */
+[data-theme='truck'] .nav::after {
+	content: '';
+	position: absolute;
+	top: 100%;
+	right: 0;
+	left: 0;
+	height: 1rem;
+	background: repeating-linear-gradient(90deg, #ffc91f 0 2rem, #ffffff 0 4rem);
+	-webkit-mask: conic-gradient(
+			from -45deg at 50% 100%,
+			#000 90deg,
+			transparent 0
+		)
+		0 0 / 2rem 100%;
+	mask: conic-gradient(from -45deg at 50% 100%, #000 90deg, transparent 0) 0 0 /
+		2rem 100%;
+	transform: scaleY(-1);
+	pointer-events: none;
+}
+
+[data-theme='truck'] .nav-name {
+	color: #ffc91f;
+	font-size: 1.5rem;
+}
+
+[data-theme='truck'] .nav-links a:hover,
+[data-theme='truck'] .nav-links a[aria-current] {
+	color: #ffc91f;
+}
+
+[data-theme='truck'] .theme-toggle:is(:hover, [aria-expanded='true']) {
+	background: #ffc91f;
+	color: var(--ink);
+}
+
+[data-theme='truck'] .nav :focus-visible {
+	outline-color: #ffffff;
+}
+
+[data-theme='truck'] .theme-panel :focus-visible {
+	outline-color: var(--accent);
+}
+
+[data-theme='truck'] .button {
+	border: 3px solid #ffffff;
+	border-radius: 999px;
+	background: var(--green);
+	color: #ffffff;
+	box-shadow: 0 0 0 3px var(--ink);
+	font-weight: 700;
+}
+
+[data-theme='truck'] .button:hover {
+	border-color: #ffffff;
+	background: var(--ink);
+	color: #ffffff;
+}
+
+[data-theme='truck'] .button-quiet {
+	background: #ffc91f;
+	color: var(--ink);
+}
+
+/* The back of the truck */
+[data-theme='truck'] .hero {
+	--hero-ink: #ffffff;
+	--hero-soft: #ffffff;
+	height: auto;
+	overflow: hidden;
+	background:
+		radial-gradient(circle, rgba(255, 201, 31, 0.28) 2px, transparent 2.5px) 0
+			0 / 1.5rem 1.5rem,
+		radial-gradient(60% 80% at 50% 40%, #d41a34, #960a1d);
+}
+
+[data-theme='truck'] .hero-text {
+	width: auto;
+	text-align: center;
+}
+
+[data-theme='truck'] .hero h1 {
+	margin: 0;
+	color: #ffc91f;
+	font-size: clamp(3.75rem, min(9.6vw, 21vh), 11.5rem);
+	line-height: 1.05;
+	letter-spacing: -0.01em;
+	text-shadow:
+		0.02em 0.02em 0 #ffffff,
+		0.035em 0.035em 0 #ffffff,
+		0.055em 0.055em 0 #0a4fa8,
+		0.075em 0.075em 0 #0a4fa8,
+		0.1em 0.11em 0 #2a0a12;
+}
+
+[data-theme='truck'] .hero-role {
+	font-weight: 700;
+}
+
+[data-theme='truck'] .hero-intro {
+	margin-left: auto;
+	margin-right: auto;
+}
+
+[data-theme='truck'] .actions {
+	justify-content: center;
+	gap: 1.25rem;
+}
+
+[data-theme='truck'] .hero :focus-visible {
+	outline-color: #ffffff;
+}
+
+/* the words every truck wears */
+[data-theme='truck'] .hero-text::after {
+	content: 'Horn   OK   Please';
+	display: block;
+	margin-top: clamp(0.75rem, 2.4vh, 1.5rem);
+	color: #ffffff;
+	font: 400 clamp(1.5rem, min(3.6vw, 5.6vh), 3rem) / 1.1 var(--display);
+	text-shadow: 0.05em 0.05em 0 var(--ink);
+	white-space: pre;
+}
+
+/* Ten horns on the bumper */
+[data-theme='truck'] .bars {
+	position: relative;
+	inset: auto;
+	align-items: end;
+	min-height: 0;
+	max-height: none;
+	margin: 0;
+	padding: 0.75rem var(--gutter) 1.75rem;
+	background:
+		repeating-linear-gradient(-45deg, #ffc91f 0 1.25rem, #2a0a12 0 2.5rem) 0
+			100% / 100% 0.875rem no-repeat,
+		linear-gradient(#0d3f8c, #0a2f6b);
+	border-top: 6px solid #ffc91f;
+	pointer-events: auto;
+}
+
+[data-theme='truck'] .bar {
+	position: relative;
+	left: auto;
+	flex: 1;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	justify-items: center;
+	width: auto;
+	height: auto;
+	padding: 0.375rem 0.125rem;
+}
+
+[data-theme='truck'] .bar-fill {
+	position: relative;
+	inset: auto;
+	width: min(100%, 6rem);
+	aspect-ratio: 4 / 3;
+	background: url('./art/horn.svg') center / contain no-repeat;
+	transform-origin: 20% 60%;
+	animation: horn-in 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) backwards;
+	animation-delay: calc(var(--i) * 45ms);
+}
+
+@keyframes horn-in {
+	from {
+		opacity: 0;
+		transform: rotate(-60deg) scale(0.4);
+	}
+}
+
+[data-theme='truck'] .bar:hover .bar-fill {
+	filter: none;
+	transform: rotate(-8deg);
+}
+
+[data-theme='truck'] .bar.is-hit .bar-fill {
+	animation: honk 0.5s linear;
+}
+
+@keyframes honk {
+	0%,
+	100% {
+		transform: none;
+	}
+	15%,
+	45%,
+	75% {
+		transform: rotate(-9deg) scale(1.16);
+	}
+	30%,
+	60% {
+		transform: rotate(5deg) scale(1.08);
+	}
+}
+
+[data-theme='truck'] :is(.bar-name, .bar-note) {
+	position: static;
+	display: block;
+	max-width: 100%;
+	font-size: 0.875rem;
+	font-weight: 600;
+	line-height: 1.2;
+}
+
+[data-theme='truck'] .bar-note {
+	order: 2;
+	color: #ffc91f;
+}
+
+@media (min-width: 901px) {
+	[data-theme='truck'] .hero {
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		min-height: calc(100vh - var(--nav));
+	}
+
+	[data-theme='truck'] .hero h1 span {
+		display: inline;
+	}
+
+	[data-theme='truck'] .hero-text {
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		padding: 1.75rem var(--gutter) 1rem;
+	}
+
+	/* the two painted doors */
+	[data-theme='truck'] .hero-text {
+		--door: url('./art/truck-panel.svg');
+		--side: clamp(1rem, 2.5vw, 2.5rem);
+		background:
+			var(--door) left var(--side) center,
+			var(--door) right var(--side) center;
+		background-size: clamp(8rem, 15vw, 14rem) auto;
+		background-repeat: no-repeat;
+	}
+}
+
+@media (max-width: 900px) {
+	[data-theme='truck'] .hero {
+		min-height: 0;
+	}
+
+	[data-theme='truck'] .hero h1 {
+		font-size: clamp(3.75rem, 20.5vw, 9rem);
+		line-height: 0.98;
+	}
+
+	[data-theme='truck'] .hero-text {
+		padding-top: 2.75rem;
+	}
+
+	[data-theme='truck'] .bars {
+		display: grid;
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+		padding: 0.75rem 0.5rem 1.75rem;
+		align-items: start;
+	}
+
+	[data-theme='truck'] .bar :is(.bar-name, .bar-note) {
+		font-size: 0.75rem;
+	}
+}
+
+/* Journey: the highway */
+[data-theme='truck'] .journey {
+	max-width: none;
+	background:
+		radial-gradient(circle, rgba(255, 255, 255, 0.1) 2px, transparent 2.5px) 0
+			0 / 1.75rem 1.75rem,
+		#2f7a37;
+	color: #ffffff;
+}
+
+[data-theme='truck'] .journey-view {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	max-width: 76rem;
+	margin: 0 auto;
+}
+
+[data-theme='truck'] .journey h2 {
+	margin-bottom: 0.75rem;
+}
+
+[data-theme='truck'] .journey-head {
+	text-align: center;
+}
+
+[data-theme='truck'] .journey-head p {
+	margin: 0 auto;
+}
+
+[data-theme='truck'] :is(.stops, .scenery-journey) {
+	grid-area: 2 / 1;
+}
+
+/* the road, and the truck on it */
+[data-theme='truck'] .scenery-journey {
+	position: relative;
+	justify-self: center;
+	width: var(--road);
+	background:
+		linear-gradient(#ffffff, #ffffff) 0.5rem 0 / 4px 100% no-repeat,
+		linear-gradient(#ffffff, #ffffff) calc(100% - 0.5rem) 0 / 4px 100% no-repeat,
+		repeating-linear-gradient(#ffc91f 0 2.25rem, transparent 0 4.5rem) center /
+			6px 100% no-repeat,
+		#3a3b41;
+}
+
+[data-theme='truck'] {
+	--road: 9rem;
+}
+
+[data-theme='truck'] .truck {
+	position: absolute;
+	top: clamp(0.5rem, var(--p) * 100% - 5rem, 100% - 11rem);
+	left: 50%;
+	width: 4.25rem;
+	filter: drop-shadow(0.375rem 0.5rem 0.375rem rgba(0, 0, 0, 0.45));
+	transform: translateX(-50%);
+}
+
+/* a milestone: yellow on top, white below */
+[data-theme='truck'] .stop {
+	display: grid;
+	align-content: start;
+	padding: 0.5rem 0 1.5rem;
+}
+
+[data-theme='truck'] .stop-year {
+	justify-self: center;
+	z-index: 1;
+	width: min(100%, 17rem);
+	padding: 1.375rem 0 0.625rem;
+	border-radius: 8.5rem 8.5rem 0 0 / 5rem 5rem 0 0;
+	background: #c9c9c4;
+	color: var(--ink);
+	font-size: 2.125rem;
+	text-align: center;
+	transition: background-color 0.4s;
+}
+
+[data-theme='truck'] [data-reached] .stop-year {
+	background: #ffc91f;
+}
+
+[data-theme='truck'] .stop-card {
+	padding: 1.25rem 1.5rem 1rem;
+	border-radius: 14px;
+	background: #ffffff;
+	color: var(--ink);
+	box-shadow: 0 0.5rem 0 #1c4d22;
+}
+
+[data-theme='truck'] .stop-place {
+	color: var(--ink-soft);
+}
+
+@media (min-width: 901px) {
+	[data-theme='truck'] .stops {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		column-gap: calc(var(--road) + 4rem);
+	}
+
+	[data-theme='truck'] .stop {
+		grid-column: 1;
+		grid-row: calc(var(--i) + 1) / span 2;
+	}
+
+	[data-theme='truck'] .stop:nth-child(even) {
+		grid-column: 2;
+	}
+}
+
+@media (max-width: 900px) {
+	[data-theme='truck'] {
+		--road: 3rem;
+	}
+
+	[data-theme='truck'] .journey {
+		padding-left: 0.5rem;
+	}
+
+	[data-theme='truck'] .journey-head {
+		padding-left: calc(var(--gutter) - 0.5rem);
+		text-align: left;
+	}
+
+	[data-theme='truck'] .scenery-journey {
+		justify-self: start;
+		background:
+			linear-gradient(#ffffff, #ffffff) 0.25rem 0 / 2px 100% no-repeat,
+			linear-gradient(#ffffff, #ffffff) calc(100% - 0.25rem) 0 / 2px 100%
+				no-repeat,
+			repeating-linear-gradient(#ffc91f 0 1.5rem, transparent 0 3rem) center /
+				4px 100% no-repeat,
+			#3a3b41;
+	}
+
+	[data-theme='truck'] .truck {
+		top: clamp(0.5rem, var(--p) * 100% - 3rem, 100% - 6rem);
+		width: 2.25rem;
+	}
+
+	[data-theme='truck'] .stops {
+		padding-left: 4rem;
+	}
+
+	[data-theme='truck'] .stop-year {
+		padding: 1rem 0 0.5rem;
+		font-size: 1.75rem;
+	}
+
+	[data-theme='truck'] .stop-card {
+		padding: 1rem 1.125rem 0.75rem;
+	}
+}
+
+/* Projects: painted panels, with a border of dots */
+[data-theme='truck'] .tiles {
+	gap: 1.25rem;
+}
+
+[data-theme='truck'] .tile {
+	position: relative;
+	padding: clamp(2rem, 3vw, 2.75rem);
+	border: 5px solid var(--ink);
+	box-shadow: inset 0 0 0 5px #ffc91f;
+}
+
+[data-theme='truck'] .tile::before {
+	content: '';
+	position: absolute;
+	inset: 0.875rem;
+	border: 5px dotted rgba(255, 255, 255, 0.85);
+	border-radius: 8px;
+	pointer-events: none;
+}
+
+[data-theme='truck'] .tile h3 {
+	color: #ffd65a;
+	text-shadow: 0.05em 0.05em 0 var(--ink);
+}
+
+[data-theme='truck'] .tile .tech {
+	opacity: 1;
+}
+
+[data-theme='truck'] a.tile:hover::before {
+	border-color: #ffc91f;
+}
+
+[data-theme='truck'] .project-row:hover {
+	background: #ffdc6b;
+}
+
+[data-theme='truck'] .skills > div {
+	padding: 1.125rem 1.25rem 1.25rem;
+	border: 3px solid var(--ink);
+	border-top: 0.75rem solid var(--band);
+	border-radius: 10px;
+	background: #fff6d8;
+}
+
+[data-theme='truck'] .skills > div {
+	--band: var(--red);
+}
+[data-theme='truck'] .skills > :nth-child(4n + 2) {
+	--band: var(--blue);
+}
+[data-theme='truck'] .skills > :nth-child(4n + 3) {
+	--band: var(--green);
+}
+[data-theme='truck'] .skills > :nth-child(4n) {
+	--band: var(--pink);
+}
+
+[data-theme='truck'] .skills {
+	gap: 1rem;
+}
+
+[data-theme='truck'] .skills > div:last-child {
+	grid-column: span 2;
+}
+
+[data-theme='truck'] .skills h3 {
+	color: var(--band);
+}
+
+[data-theme='truck'] .art {
+	border: 3px solid var(--ink);
+}
+
+/* the other thing every truck says */
+[data-theme='truck'] .contact .section {
+	text-align: center;
+}
+
+[data-theme='truck'] .contact :is(.contact-email, .contact-phone) {
+	margin-left: auto;
+	margin-right: auto;
+}
+
+[data-theme='truck'] .contact-email {
+	font-family: var(--body);
+	font-weight: 700;
+}
+
+[data-theme='truck'] .social {
+	justify-content: center;
+}
+
+[data-theme='truck'] .contact .section::after {
+	content: 'OK, ta-ta, bye bye';
+	display: block;
+	margin-top: 2rem;
+	color: #ffc91f;
+	font: 400 clamp(1.75rem, 5vw, 3.5rem) / 1.1 var(--display);
+	text-shadow: 0.05em 0.05em 0 var(--red);
+}
+
+@media (max-width: 900px) {
+	[data-theme='truck'] .skills > div:last-child {
+		grid-column: 1 / -1;
+	}
+
+	[data-theme='truck'] .skills > div {
+		padding: 0.875rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	[data-theme='truck'] .bar-fill,
+	[data-theme='truck'] .bar.is-hit .bar-fill {
+		animation: none;
+	}
+}
+
+@media (max-width: 370px) {
+	[data-theme='truck'] .bar .bar-name {
+		max-width: none;
+		font-size: 0.6875rem;
+		letter-spacing: -0.03em;
+		overflow-wrap: normal;
+	}
+}

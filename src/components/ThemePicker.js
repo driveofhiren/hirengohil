@@ -1,30 +1,22 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { LuPalette } from 'react-icons/lu'
+import { FaShuffle } from 'react-icons/fa6'
 import ThemeThumb from './ThemeThumb'
-import themes from '../themes'
+import themes, { GROUPS, surprise } from '../themes'
+import useDismiss from '../useDismiss'
 
 const ThemePicker = ({ theme, onChange }) => {
 	const [open, setOpen] = useState(false)
 	const root = useRef(null)
 	const toggle = useRef(null)
+	useDismiss(open, setOpen, root, toggle)
 
 	useEffect(() => {
-		if (!open) return undefined
-		root.current.querySelector('input:checked').focus({ preventScroll: true })
-		const onKey = (e) => {
-			if (e.key !== 'Escape') return
-			setOpen(false)
-			toggle.current.focus({ preventScroll: true })
-		}
-		const onPress = (e) => {
-			if (!root.current.contains(e.target)) setOpen(false)
-		}
-		document.addEventListener('keydown', onKey)
-		document.addEventListener('pointerdown', onPress)
-		return () => {
-			document.removeEventListener('keydown', onKey)
-			document.removeEventListener('pointerdown', onPress)
-		}
+		if (!open) return
+		const picked = root.current.querySelector('input:checked')
+		const panel = root.current.querySelector('.theme-panel')
+		picked.focus({ preventScroll: true })
+		panel.scrollTop = picked.parentNode.offsetTop - panel.clientHeight / 2
 	}, [open])
 
 	return (
@@ -45,22 +37,41 @@ const ThemePicker = ({ theme, onChange }) => {
 			{open && (
 				<fieldset id="theme-panel" className="theme-panel">
 					<legend className="theme-legend">Theme</legend>
-					<div className="theme-options">
-						{themes.map((t) => (
-							<label key={t.id} className="theme-option">
-								<input
-									type="radio"
-									name="theme"
-									value={t.id}
-									checked={t.id === theme.id}
-									onChange={() => onChange(t.id)}
-								/>
-								<ThemeThumb id={t.id} />
-								<span>{t.name}</span>
-							</label>
-						))}
+					<div className="theme-foot">
+						<p className="theme-note">{theme.note}</p>
+						<button
+							type="button"
+							className="theme-surprise"
+							onClick={() => onChange(surprise(theme.id))}
+						>
+							<FaShuffle aria-hidden="true" />
+							Surprise me
+						</button>
 					</div>
-					<p className="theme-note">{theme.note}</p>
+					{GROUPS.map((group) => (
+						<div key={group} role="group" aria-label={group}>
+							<p className="theme-group" aria-hidden="true">
+								{group}
+							</p>
+							<div className="theme-options">
+								{themes
+									.filter((t) => t.group === group)
+									.map((t) => (
+										<label key={t.id} className="theme-option">
+											<input
+												type="radio"
+												name="theme"
+												value={t.id}
+												checked={t.id === theme.id}
+												onChange={() => onChange(t.id)}
+											/>
+											<ThemeThumb id={t.id} />
+											<span>{t.name}</span>
+										</label>
+									))}
+							</div>
+						</div>
+					))}
 				</fieldset>
 			)}
 		</div>

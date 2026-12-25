@@ -1,0 +1,530 @@
+/* What the computer themes share: sections are windows on a wallpaper, their
+   headings are title bars, and the ten bars are icons. The Windows themes also
+   get a taskbar. Each theme's own file draws the rest. */
+
+[data-desktop] {
+	--cap: 2.25rem; /* the height of a title bar */
+	--pad: clamp(1rem, 2.6vw, 2rem);
+	--icon: 3.25rem;
+	--frame: 1px solid rgba(0, 0, 0, 0.4);
+	--shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.35);
+	--t1: transparent;
+	--t2: transparent;
+	--t3: transparent;
+	--t4: transparent;
+	--t1-ink: var(--ink);
+	--t2-ink: var(--ink);
+	--t3-ink: var(--ink);
+	--t4-ink: var(--ink);
+	--music: transparent;
+	--music-ink: var(--ink);
+	--on-music-ink: var(--paper);
+	--music-well: #14161c;
+	--contact: transparent;
+	--contact-ink: var(--ink);
+	--bar-ink: #ffffff;
+	--hit: brightness(1.2);
+	--heavy: 700;
+	--tracking: -0.02em;
+}
+
+[data-desktop] body::before {
+	content: '';
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	background: var(--wall) center / cover;
+}
+
+/* Windows */
+[data-desktop] :where(.hero-text, .journey-view, .section:not(.journey)) {
+	position: relative;
+	width: min(100% - 2rem, 72rem);
+	max-width: none;
+	margin: 0 auto clamp(2rem, 5vw, 4rem);
+	padding: calc(var(--cap) + var(--pad)) var(--pad) var(--pad);
+	border: var(--frame);
+	border-radius: var(--radius);
+	background: var(--paper);
+	box-shadow: var(--shadow);
+	scroll-margin-top: 1rem;
+}
+
+[data-desktop] :is(#skills, #graphics) {
+	padding-top: calc(var(--cap) + var(--pad));
+}
+
+[data-desktop] .journey {
+	max-width: none;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	box-shadow: none;
+}
+
+[data-desktop] .hero-text {
+	pointer-events: auto;
+}
+
+/* Title bars. The hero's says something of its own. */
+[data-desktop] h2,
+[data-desktop] .hero-text::before {
+	position: absolute;
+	inset: 0 0 auto;
+	display: flex;
+	align-items: center;
+	height: var(--cap);
+	margin: 0;
+	padding: 0 0.75rem;
+	font: 600 1rem/1 var(--body);
+	letter-spacing: 0;
+	pointer-events: none;
+}
+
+/* the three buttons, drawn by the theme */
+[data-desktop] h2::after,
+[data-desktop] .hero-text::after {
+	content: '';
+	position: absolute;
+	top: 0;
+	right: 0;
+	width: var(--buttons-w, 5rem);
+	height: var(--cap);
+	background: var(--buttons) right center / contain no-repeat;
+	pointer-events: none;
+}
+
+/* Desktop icons */
+[data-desktop] .bars {
+	align-items: start;
+	pointer-events: auto;
+}
+
+[data-desktop] .bar {
+	position: relative;
+	left: auto;
+	flex: none;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	justify-items: center;
+	align-content: start;
+	width: auto;
+	height: auto;
+	margin: 0;
+	text-align: center;
+}
+
+[data-desktop] :is(.bar-fill, .bar-icon) {
+	position: relative;
+	inset: auto;
+	grid-area: 1 / 1;
+	width: var(--icon);
+	height: var(--icon);
+}
+
+[data-desktop] .bar-icon {
+	display: grid;
+	place-items: center;
+}
+
+[data-desktop] .bar-icon svg {
+	width: 46%;
+	height: 46%;
+}
+
+[data-desktop] :is(.bar-note, .bar-name) {
+	position: static;
+	display: block;
+	max-width: 100%;
+	font-size: 0.8125rem;
+	line-height: 1.25;
+}
+
+[data-desktop] .bar-name {
+	order: 1;
+	margin-top: 0.25rem;
+	overflow-wrap: break-word;
+}
+
+[data-desktop] .bar-note {
+	order: 2;
+	font-weight: 400;
+}
+
+[data-desktop] .bar.is-hit :is(.bar-fill, .bar-icon) {
+	animation: poke 0.45s cubic-bezier(0.3, 0, 0.3, 1);
+}
+
+/* Inside the windows */
+[data-desktop] .journey-head {
+	margin-bottom: 1.5rem;
+}
+
+[data-desktop] .journey-head p {
+	font-size: 1.0625rem;
+}
+
+[data-desktop] .tile {
+	gap: 1.25rem;
+	min-height: 0;
+	padding: 1.25rem;
+}
+
+[data-desktop] .tile h3 {
+	font-size: clamp(1.25rem, 1.9vw, 1.625rem);
+	line-height: 1.15;
+}
+
+[data-desktop] :is(.list-title, .certs-title, .videos h3, .set-title h3) {
+	font-size: 1.1875rem;
+}
+
+[data-desktop] .list-title {
+	margin: 2.25rem 0 0.75rem;
+}
+
+[data-desktop] .certs {
+	margin-top: 2.25rem;
+}
+
+[data-desktop] .skills {
+	gap: 1.75rem 1.5rem;
+}
+
+[data-desktop] .skills h3 {
+	margin-bottom: 0.375rem;
+	font-size: 1.0625rem;
+}
+
+[data-desktop] :is(.skills, .certs-list) li {
+	font-size: 0.9375rem;
+}
+
+[data-desktop] .stop h3 {
+	font-size: 1.1875rem;
+	overflow-wrap: anywhere;
+	hyphens: manual;
+}
+
+[data-desktop] .contact .section {
+	margin-bottom: clamp(2rem, 8vh, 5rem);
+}
+
+/* the message window: who it is to, and how else to reach them */
+[data-desktop] :is(.contact-email, .contact-phone) {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 1rem;
+	align-items: baseline;
+	width: auto;
+	margin: 0;
+	padding: 0.75rem 0;
+	border-bottom: 1px solid var(--line);
+	font-size: 1.125rem;
+	line-height: 1.4;
+}
+
+[data-desktop] .contact-email {
+	font-family: var(--body);
+	font-size: clamp(1.125rem, 2.6vw, 1.75rem);
+	letter-spacing: 0;
+}
+
+[data-desktop] .contact-email::before {
+	content: 'To:';
+}
+
+[data-desktop] .contact-phone::before {
+	content: 'Or call:';
+}
+
+[data-desktop] :is(.contact-email, .contact-phone)::before {
+	min-width: 4.5rem;
+	font-size: 1rem;
+	font-weight: 400;
+	color: var(--ink-soft);
+}
+
+[data-desktop] .social {
+	margin-top: 1.5rem;
+}
+
+[data-desktop] .copyright {
+	margin-top: 2rem;
+}
+
+/* The taskbar */
+[data-desktop='windows'] {
+	--nav: 0rem;
+	--bar: 2.75rem;
+}
+
+[data-desktop='windows'] body {
+	padding-bottom: var(--bar);
+}
+
+/* the page is as wide as the bar, which is always on top */
+[data-desktop='windows'] .masthead {
+	display: block;
+}
+
+[data-desktop='windows'] .nav {
+	position: fixed;
+	inset: auto 0 0;
+	z-index: 30;
+	gap: 0;
+	height: var(--bar);
+	padding: 0;
+	font-size: 0.9375rem;
+}
+
+[data-desktop='windows'] :is(.nav-name, .nav-toggle) {
+	display: none;
+}
+
+[data-desktop='windows'] .nav-links {
+	flex: 1;
+	align-items: center;
+	gap: 0.25rem;
+	min-width: 0;
+	height: 100%;
+	padding: 0 0.5rem;
+}
+
+[data-desktop='windows'] .nav-links a {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	height: 2.125rem;
+	padding: 0 0.75rem;
+	font-size: 0.9375rem;
+	font-weight: 400;
+	white-space: nowrap;
+}
+
+[data-desktop='windows'] .nav-links a:hover {
+	color: inherit;
+	text-decoration: none;
+}
+
+[data-desktop='windows'] .nav-icon {
+	display: block;
+	flex: none;
+	width: 1.0625rem;
+	height: 1.0625rem;
+}
+
+[data-desktop='windows'] .themes {
+	align-self: stretch;
+	display: grid;
+}
+
+[data-desktop='windows'] .theme-toggle {
+	width: 2.75rem;
+	height: 100%;
+	margin: 0;
+	border-radius: 0;
+}
+
+[data-desktop='windows'] .theme-toggle svg {
+	width: 1.25rem;
+	height: 1.25rem;
+}
+
+[data-desktop='windows'] .theme-panel {
+	top: auto;
+	right: 0.5rem;
+	bottom: calc(100% + 0.5rem);
+	max-height: calc(100vh - var(--bar) - 1.5rem);
+}
+
+[data-desktop='windows'] .themes {
+	position: static;
+}
+
+[data-desktop='windows'] .clock {
+	display: grid;
+	align-content: center;
+	justify-items: center;
+	align-self: stretch;
+	padding: 0 0.875rem;
+	font-size: 0.8125rem;
+	line-height: 1.3;
+	white-space: nowrap;
+}
+
+/* Start */
+.clock-day {
+	display: none;
+}
+
+.start {
+	position: relative;
+	z-index: 2;
+	align-self: stretch;
+	flex: none;
+}
+
+.start-button {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 100%;
+	padding: 0;
+	border: 0;
+	background: none;
+}
+
+.start-flag {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 2px;
+	width: 1.125rem;
+	height: 1.125rem;
+}
+
+.start-flag i {
+	background: currentColor;
+}
+
+.start-menu {
+	position: absolute;
+	bottom: 100%;
+	left: 0;
+	z-index: 20;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	width: 27rem;
+	max-width: 100vw;
+	max-height: calc(100vh - var(--bar));
+	overflow-y: auto;
+}
+
+.start-menu :is(a, button) {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	width: 100%;
+	padding: 0.5rem 0.75rem;
+	border: 0;
+	background: none;
+	color: inherit;
+	font-size: 0.9375rem;
+	text-align: left;
+	text-decoration: none;
+}
+
+.start-menu svg {
+	flex: none;
+	width: 1.25rem;
+	height: 1.25rem;
+}
+
+.start-menu :is(.start-user, .start-foot) {
+	grid-column: 1 / -1;
+}
+
+.start-foot {
+	display: flex;
+	justify-content: flex-end;
+}
+
+.start-foot button {
+	width: auto;
+}
+
+.avatar {
+	display: grid;
+	place-items: center;
+	flex: none;
+	width: 3rem;
+	height: 3rem;
+	background: linear-gradient(135deg, #006466, #4d194d);
+	color: #ffffff;
+	font: 700 1.125rem/1 var(--body);
+	letter-spacing: -0.02em;
+}
+
+@media (max-width: 900px) {
+	[data-desktop] {
+		--icon: 3rem;
+	}
+
+	[data-desktop] :where(.hero-text, .journey-view, .section:not(.journey)) {
+		width: calc(100% - 1rem);
+	}
+
+	[data-desktop] .hero {
+		min-height: 0;
+	}
+
+	[data-desktop] .hero-text {
+		margin: 0.5rem auto 1rem;
+	}
+
+	[data-desktop] .bars {
+		display: grid;
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+		flex: none;
+		gap: 1rem 0.25rem;
+		min-height: 0;
+		max-height: none;
+		margin: 0;
+		padding: 0 0.5rem 1.5rem;
+	}
+
+	[data-desktop] :is(.bar-name, .bar-note) {
+		font-size: 0.75rem;
+	}
+
+	[data-desktop] .journey {
+		margin: 0;
+	}
+}
+
+@media (max-width: 480px) {
+	[data-desktop] :is(.bar-name, .bar-note) {
+		font-size: 0.6875rem;
+	}
+
+	[data-desktop] .bar-name {
+		max-width: none;
+		margin-right: -0.25rem;
+		margin-left: -0.25rem;
+		letter-spacing: -0.02em;
+		overflow-wrap: normal;
+	}
+}
+
+@media (max-width: 760px) {
+	[data-desktop='windows'] .nav-links {
+		visibility: hidden;
+		position: static;
+		display: block;
+		padding: 0;
+		border: 0;
+		background: none;
+	}
+
+	/* the Start menu holds the same links */
+	[data-desktop='windows'] .nav-links li {
+		display: none;
+	}
+
+	[data-desktop='windows'] .theme-panel {
+		left: 0.5rem;
+	}
+}
+
+@media (max-width: 360px) {
+	[data-desktop] .bars {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	[data-desktop] .bar.is-hit :is(.bar-fill, .bar-icon) {
+		animation: none;
+	}
+}

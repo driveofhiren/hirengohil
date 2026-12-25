@@ -1,7 +1,7 @@
 import React from 'react'
 import { FaGithub, FaInstagram, FaLinkedin, FaYoutube } from 'react-icons/fa6'
 
-const ICONS = {
+export const SOCIAL_ICONS = {
 	github: FaGithub,
 	instagram: FaInstagram,
 	linkedin: FaLinkedin,
@@ -23,7 +23,7 @@ const Footer = ({ resumeData }) => (
 			</a>
 			<ul className="social">
 				{resumeData.socialLinks.map(({ icon, label, url }) => {
-					const Icon = ICONS[icon]
+					const Icon = SOCIAL_ICONS[icon]
 					return (
 						<li key={url}>
 							<a href={url} target="_blank" rel="noopener noreferrer">

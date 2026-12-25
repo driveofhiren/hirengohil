@@ -1,0 +1,628 @@
+/* Newspaper: a front page with a printed chart, the journey as ten stories, and
+   a highlighter that marks what has been read. */
+
+[data-theme='news'] {
+	--ground: #e6e5e1;
+	--paper: #f3f2ee;
+	--ink: #161616;
+	--ink-soft: #47474a;
+	--line: #9d9c98;
+	--accent: #a3121a;
+	--accent-hover: #161616;
+	--on-accent: #ffffff;
+	--nav-bg: #e6e5e1;
+	--nav-solid: #e6e5e1;
+	--bar-ink: #161616;
+	--hit: brightness(1);
+
+	--t1: transparent;
+	--t2: transparent;
+	--t3: transparent;
+	--t4: transparent;
+	--t1-ink: var(--ink);
+	--t2-ink: var(--ink);
+	--t3-ink: var(--ink);
+	--t4-ink: var(--ink);
+
+	--music: #161616;
+	--music-ink: #e6e5e1;
+	--music-well: #000000;
+	--contact: #e6e5e1;
+	--contact-ink: #161616;
+
+	--display: 'Old Standard TT', 'Times New Roman', serif;
+	--body: 'Newsreader', Georgia, serif;
+	--heavy: 700;
+	--tracking: -0.02em;
+	--radius: 0px;
+	--marker: #ffe94a;
+}
+
+/* the grain of the paper */
+[data-theme='news'] body {
+	background:
+		radial-gradient(rgba(0, 0, 0, 0.11) 0.5px, transparent 0.9px) 0 0 / 4px 4px,
+		var(--ground);
+	font-size: 1.125rem;
+	line-height: 1.5;
+}
+
+[data-theme='news'] .section {
+	max-width: 84rem;
+	padding-top: clamp(2.5rem, 5vw, 4rem);
+	padding-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+[data-theme='news'] :is(#skills, #graphics) {
+	padding-top: 0;
+}
+
+/* every page has a name between two rules */
+[data-theme='news'] h2 {
+	margin-bottom: 1.75rem;
+	padding: 0.375rem 0 0.25rem;
+	border-top: 5px double currentColor;
+	border-bottom: 1px solid currentColor;
+	font-size: clamp(2.25rem, 4.4vw, 3.5rem);
+	text-align: center;
+}
+
+[data-theme='news'] .nav {
+	border-bottom: 1px solid var(--ink);
+}
+
+[data-theme='news'] .nav-name {
+	font:
+		400 1.625rem/1 'UnifrakturMaguntia',
+		var(--display);
+}
+
+[data-theme='news'] .nav-links a {
+	font-size: 1.0625rem;
+}
+
+[data-theme='news'] .nav-links a[aria-current] {
+	background: linear-gradient(var(--marker), var(--marker)) 0 60% / 100% 45%
+		no-repeat;
+}
+
+[data-theme='news'] .button {
+	border-radius: 0;
+}
+
+/* The front page */
+[data-theme='news'] .hero {
+	height: auto;
+	max-width: 84rem;
+	margin: 0 auto;
+	padding: 0 var(--gutter) 2rem;
+	overflow: visible;
+}
+
+[data-theme='news'] .hero h1 {
+	margin: 0;
+	border-bottom: 1px solid var(--ink);
+	font:
+		400 clamp(4.25rem, min(13.5vw, 24vh), 13rem) / 1.02 'UnifrakturMaguntia',
+		var(--display);
+	letter-spacing: -0.02em;
+	text-align: center;
+}
+
+[data-theme='news'] .hero h1 span {
+	display: inline;
+}
+
+[data-theme='news'] .hero h1::after {
+	content: 'Ontario, Canada     Founded in Vadodara     Ten stories inside';
+	display: block;
+	padding: 0.4375rem 0 0.375rem;
+	border-top: 5px double var(--ink);
+	font: 400 1rem/1.4 var(--body);
+	letter-spacing: 0;
+	white-space: pre-wrap;
+	word-spacing: 0.05em;
+}
+
+[data-theme='news'] .hero-text {
+	pointer-events: auto;
+}
+
+/* the main story */
+[data-theme='news'] .hero-role {
+	font: 700 clamp(2rem, min(4.6vw, 8.6vh), 4.75rem) / 1.02 var(--display);
+	letter-spacing: -0.025em;
+	text-wrap: balance;
+}
+
+[data-theme='news'] .hero-intro {
+	max-width: none;
+	color: var(--ink);
+	font-size: clamp(1.1875rem, 2.5vh, 1.5rem);
+}
+
+[data-theme='news'] .hero-intro::first-letter {
+	float: left;
+	padding: 0.06em 0.08em 0 0;
+	color: var(--accent);
+	font: 700 3.5em/0.78 var(--display);
+}
+
+/* a coupon to cut out */
+[data-theme='news'] .actions {
+	padding: 1rem;
+	border: 2px dashed var(--ink);
+}
+
+[data-theme='news'] .play {
+	color: var(--accent);
+}
+
+/* The chart, printed in ten kinds of ink */
+[data-theme='news'] .bars {
+	height: auto;
+	border-bottom: 2px solid var(--ink);
+}
+
+[data-theme='news'] .bar-fill {
+	inset: 0 8% 0;
+	border: 1.5px solid var(--ink);
+	border-bottom: 0;
+	background: var(--ink-fill, var(--ink));
+}
+
+[data-theme='news'] .bar:hover .bar-fill {
+	filter: none;
+	box-shadow: inset 0 0 0 4px var(--accent);
+}
+
+[data-theme='news'] .bar:nth-child(5n + 1) {
+	--ink-fill: repeating-linear-gradient(
+		45deg,
+		var(--ink) 0 1.5px,
+		transparent 0 6px
+	);
+}
+[data-theme='news'] .bar:nth-child(5n + 2) {
+	--ink-fill: radial-gradient(var(--ink) 1.6px, transparent 1.9px) 0 0 / 7px 7px;
+}
+[data-theme='news'] .bar:nth-child(5n + 3) {
+	--ink-fill: repeating-linear-gradient(
+		0deg,
+		var(--ink) 0 1.5px,
+		transparent 0 5px
+	);
+}
+[data-theme='news'] .bar:nth-child(5n + 4) {
+	--ink-fill: repeating-linear-gradient(
+		-45deg,
+		var(--ink) 0 3px,
+		transparent 0 7px
+	);
+}
+[data-theme='news'] .bar:last-child {
+	--ink-fill: var(--accent);
+}
+
+[data-theme='news'] .bar.is-hit .bar-fill {
+	animation: press 0.6s ease-out;
+}
+
+@keyframes press {
+	from {
+		background-color: var(--marker);
+		transform: scaleY(0.94);
+	}
+}
+
+[data-theme='news'] .bar-note {
+	bottom: calc(100% + 0.375rem);
+	font-size: 0.9375rem;
+	font-weight: 600;
+}
+
+@media (min-width: 901px) {
+	[data-theme='news'] {
+		--h0: 16%;
+		--h1: 26%;
+		--h2: 34%;
+		--h3: 43%;
+		--h4: 50%;
+		--h5: 58%;
+		--h6: 66%;
+		--h7: 75%;
+		--h8: 85%;
+		--h9: 96%;
+	}
+
+	[data-theme='news'] .nav {
+		margin: 0 auto;
+	}
+
+	[data-theme='news'] .hero {
+		display: grid;
+		grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 5fr);
+		grid-template-rows: auto auto minmax(0, 1fr);
+		column-gap: 2.5rem;
+		min-height: calc(100vh - var(--nav));
+	}
+
+	[data-theme='news'] .hero-text {
+		display: contents;
+	}
+
+	[data-theme='news'] .hero h1 {
+		grid-area: 1 / 1 / 2 / 4;
+	}
+
+	[data-theme='news'] .hero-role {
+		grid-area: 2 / 1 / 3 / 3;
+		margin: 1.25rem 0 1rem;
+	}
+
+	[data-theme='news'] .hero-intro {
+		grid-area: 3 / 1;
+		margin: 0;
+	}
+
+	[data-theme='news'] .actions {
+		grid-area: 3 / 2;
+		align-self: start;
+		margin: 0;
+	}
+
+	[data-theme='news'] .hero-text > .hero-hint {
+		grid-area: 3 / 2;
+		align-self: end;
+		margin: 0;
+		font-style: italic;
+	}
+
+	[data-theme='news'] .bars {
+		position: relative;
+		inset: auto;
+		grid-area: 2 / 3 / 4 / 4;
+		min-height: 18rem;
+		margin-top: 3.75rem;
+		padding-left: 0.5rem;
+		border-left: 1px solid var(--line);
+	}
+
+	/* what the chart is about */
+	[data-theme='news'] .bars::before {
+		content: 'Career, rising: ten stops, 2014 to 2026';
+		position: absolute;
+		top: -2.5rem;
+		left: 0.75rem;
+		font: 700 1.25rem/1.2 var(--display);
+	}
+}
+
+@media (max-width: 900px) {
+	[data-theme='news'] .hero-text {
+		padding: 1rem 0 0;
+	}
+
+	[data-theme='news'] .hero h1 {
+		font-size: clamp(3.25rem, 17.5vw, 9rem);
+	}
+
+	[data-theme='news'] .hero h1::after {
+		content: 'Ontario, Canada     Ten stories inside';
+		font-size: 0.9375rem;
+	}
+
+	[data-theme='news'] .hero-role {
+		margin: 1.25rem 0 0.875rem;
+	}
+
+	[data-theme='news'] .bars {
+		height: 15rem;
+		margin-top: 2.5rem;
+	}
+
+	[data-theme='news'] .bar-note {
+		font-size: 0.8125rem;
+	}
+
+	[data-theme='news'] {
+		--h9: 92%;
+	}
+}
+
+/* Journey: ten stories, in columns with rules between them */
+[data-theme='news'] .journey-head {
+	margin-bottom: 1.5rem;
+}
+
+[data-theme='news'] .journey-head p {
+	max-width: 54rem;
+	margin: 0 auto;
+	font-size: 1.25rem;
+	font-style: italic;
+	text-align: center;
+}
+
+[data-theme='news'] .stop {
+	padding: 1.25rem 0 1.5rem;
+	border-top: 1px solid var(--ink);
+}
+
+[data-theme='news'] .stop-year {
+	margin-bottom: 0.5rem;
+	color: var(--accent);
+	font-size: 1.25rem;
+}
+
+/* the marker runs over the headline once you get to it */
+[data-theme='news'] .stop h3 {
+	display: inline;
+	padding: 0 0.1em;
+	margin-left: -0.1em;
+	background: linear-gradient(var(--marker), var(--marker)) 0 72% / 0 52%
+		no-repeat;
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+	font-size: var(--big, 1.75rem);
+	line-height: 1.12;
+	letter-spacing: -0.02em;
+	transition: background-size 0.9s 0.15s cubic-bezier(0.4, 0, 0.3, 1);
+}
+
+[data-theme='news'] .stop[data-reached] h3 {
+	background-size: 100% 52%;
+}
+
+[data-theme='news'] .stop-where {
+	margin-top: 0.625rem;
+	font-style: italic;
+}
+
+[data-theme='news'] .stop-line {
+	max-width: none;
+}
+
+@media (min-width: 901px) {
+	[data-theme='news'] .stops {
+		display: grid;
+		grid-template-columns: repeat(6, minmax(0, 1fr));
+		column-gap: 3rem;
+	}
+
+	[data-theme='news'] .stop {
+		grid-column: span 2;
+	}
+
+	/* the rule between two columns */
+	[data-theme='news']
+		.stop:not(
+			:nth-child(1),
+			:nth-child(3),
+			:nth-child(6),
+			:nth-child(8),
+			:nth-child(10)
+		)::before {
+		content: '';
+		position: absolute;
+		top: 1.25rem;
+		bottom: 1.5rem;
+		left: -1.5rem;
+		border-left: 1px solid var(--line);
+	}
+
+	[data-theme='news'] .stop:nth-child(-n + 2) {
+		grid-column: span 3;
+		--big: 2.375rem;
+	}
+
+	[data-theme='news'] .stop:is(:nth-child(6), :nth-child(9)) {
+		grid-column: span 4;
+		--big: 2.5rem;
+	}
+
+	/* the last story is today's */
+	[data-theme='news'] .stop:nth-child(10) {
+		grid-column: 1 / -1;
+		--big: clamp(3rem, 6.4vw, 5.5rem);
+		border-top: 5px double var(--ink);
+	}
+
+	[data-theme='news'] .stop:nth-child(10) .stop-line {
+		max-width: 48rem;
+		font-size: 1.375rem;
+	}
+
+	[data-theme='news'] .stop:nth-child(10) .stop-more ul {
+		max-width: none;
+		columns: 3;
+		column-gap: 3rem;
+		column-rule: 1px solid var(--line);
+	}
+}
+
+/* Projects: the small ads */
+[data-theme='news'] .tiles {
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 1.25rem;
+}
+
+[data-theme='news'] .tiles li:nth-child(n) {
+	grid-column: auto;
+}
+
+[data-theme='news'] .tile {
+	min-height: 21rem;
+	padding: 1.5rem 1.25rem;
+	border: 2px solid var(--ink);
+	outline: 1px solid var(--ink);
+	outline-offset: -8px;
+	text-align: center;
+}
+
+[data-theme='news'] .tiles li:nth-child(2) .tile {
+	border: 6px double var(--ink);
+	outline: 0;
+}
+
+[data-theme='news'] .tiles li:nth-child(3) .tile {
+	background: var(--ink);
+	color: var(--ground);
+	outline-color: var(--ground);
+}
+
+[data-theme='news'] .tiles li:nth-child(4) .tile {
+	border: 3px dotted var(--ink);
+	outline: 0;
+}
+
+[data-theme='news'] .tile h3 {
+	justify-content: center;
+	gap: 0.375rem;
+	font-size: clamp(1.625rem, 2.5vw, 2.25rem);
+}
+
+[data-theme='news'] .tile .tech {
+	font-style: italic;
+	opacity: 1;
+}
+
+[data-theme='news'] a.tile:hover h3 {
+	background: linear-gradient(var(--marker), var(--marker)) 0 60% / 100% 60%
+		no-repeat;
+	color: var(--ink);
+}
+
+[data-theme='news'] .tile:focus-visible {
+	outline: 3px solid var(--accent);
+	outline-offset: 3px;
+}
+
+[data-theme='news'] .list-title {
+	margin-top: 2.5rem;
+}
+
+[data-theme='news'] .rows {
+	columns: 3;
+	column-gap: 3rem;
+	column-rule: 1px solid var(--line);
+}
+
+[data-theme='news'] .rows li {
+	break-inside: avoid;
+}
+
+[data-theme='news'] .rows li .project-row {
+	display: block;
+	padding: 0.75rem 0;
+	border-top: 0;
+	border-bottom: 1px solid var(--line);
+	font-size: 1.0625rem;
+	line-height: 1.4;
+}
+
+[data-theme='news'] .project-row svg {
+	display: none;
+}
+
+[data-theme='news'] .project-row h4 {
+	font: 700 1.1875rem/1.25 var(--display);
+}
+
+[data-theme='news'] .project-row .tech {
+	font-size: 1rem;
+	font-style: italic;
+}
+
+[data-theme='news'] .project-row:hover h4 {
+	background: linear-gradient(var(--marker), var(--marker)) 0 70% / 100% 50%
+		no-repeat;
+	color: var(--ink);
+}
+
+/* Skills: columns of small print */
+[data-theme='news'] .skills {
+	display: block;
+	columns: 4;
+	column-gap: 2.5rem;
+	column-rule: 1px solid var(--line);
+}
+
+[data-theme='news'] .skills > div {
+	break-inside: avoid;
+	padding-bottom: 1.5rem;
+}
+
+[data-theme='news'] .skills h3 {
+	margin-bottom: 0.25rem;
+	color: var(--ink);
+}
+
+[data-theme='news'] .skills li {
+	padding: 0.0625rem 0;
+	font-size: 1.0625rem;
+	line-height: 1.4;
+}
+
+/* Pictures, in black and white until you look */
+[data-theme='news'] .art {
+	border: 1px solid var(--ink);
+}
+
+[data-theme='news'] .art img {
+	filter: grayscale(1) contrast(1.15);
+}
+
+[data-theme='news'] .art:is(:hover, :focus-visible) img {
+	filter: none;
+}
+
+[data-theme='news'] .contact .section {
+	text-align: center;
+}
+
+[data-theme='news'] .contact :is(.contact-email, .contact-phone) {
+	margin-left: auto;
+	margin-right: auto;
+}
+
+[data-theme='news'] .contact .social {
+	justify-content: center;
+}
+
+@media (max-width: 900px) {
+	[data-theme='news'] .tiles {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	[data-theme='news'] .rows {
+		columns: 1;
+	}
+
+	[data-theme='news'] .skills {
+		columns: 2;
+		column-gap: 1.75rem;
+	}
+}
+
+@media (max-width: 560px) {
+	[data-theme='news'] .tiles {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	[data-theme='news'] .tile {
+		min-height: 0;
+		gap: 1rem;
+	}
+}
+
+@media (max-width: 340px) {
+	[data-theme='news'] .skills {
+		columns: 1;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	[data-theme='news'] .stop h3 {
+		transition: none;
+	}
+}

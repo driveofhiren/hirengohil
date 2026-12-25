@@ -1,0 +1,627 @@
+/* Mac: a menu bar, a dock whose icons grow under the pointer, and a journey that
+   flies back through a stack of windows in space. */
+
+[data-theme='mac'] {
+	--wall: url('./art/mac.webp');
+	--ground: #5b2a86;
+	--paper: #ffffff;
+	--ink: #1d1d1f;
+	--ink-soft: #55555c;
+	--line: #dcdce1;
+	--accent: #0060d0;
+	--accent-hover: #0050b0;
+	--on-accent: #ffffff;
+	--nav-bg: rgba(255, 255, 255, 0.78);
+	--nav-solid: #f3eef8;
+
+	--display: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+	--body: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+	--radius: 12px;
+	--nav: 2.125rem;
+	--cap: 2.5rem;
+	--frame: 1px solid rgba(0, 0, 0, 0.28);
+	--shadow: 0 1.5rem 4rem rgba(20, 5, 50, 0.5);
+	--buttons: url('./art/mac-lights.svg');
+	--buttons-w: 5rem;
+}
+
+/* The menu bar */
+[data-theme='mac'] .nav {
+	z-index: 30;
+	gap: 1.25rem;
+	padding: 0 1rem;
+	font-size: 0.875rem;
+	-webkit-backdrop-filter: blur(24px) saturate(1.6);
+	backdrop-filter: blur(24px) saturate(1.6);
+}
+
+[data-theme='mac'] .nav-name {
+	margin: 0;
+	font-size: 0.875rem;
+	font-weight: 700;
+}
+
+[data-theme='mac'] .nav-links {
+	gap: 0;
+	margin-right: auto;
+}
+
+[data-theme='mac'] .theme-toggle {
+	width: 2.125rem;
+	height: 1.75rem;
+	margin: 0;
+	border-radius: 5px;
+}
+
+[data-theme='mac'] .theme-toggle svg {
+	width: 1.125rem;
+	height: 1.125rem;
+}
+
+[data-theme='mac'] .theme-panel {
+	border-radius: 12px;
+}
+
+[data-theme='mac'] .clock {
+	display: flex;
+	gap: 0.5rem;
+	white-space: nowrap;
+}
+
+[data-theme='mac'] .clock-day {
+	display: inline;
+	order: -1;
+}
+
+[data-theme='mac'] .clock-date {
+	display: none;
+}
+
+@media (min-width: 761px) {
+	[data-theme='mac'] .nav-links a {
+		padding: 0.1875rem 0.625rem;
+		border-radius: 5px;
+		font-size: 0.875rem;
+		font-weight: 400;
+	}
+
+	[data-theme='mac'] .nav-links a:is(:hover, [aria-current]) {
+		background: var(--accent);
+		color: #ffffff;
+		text-decoration: none;
+	}
+}
+
+@media (max-width: 760px) {
+	[data-theme='mac'] {
+		--nav: 2.75rem;
+	}
+
+	[data-theme='mac'] .nav-name {
+		margin-right: auto;
+	}
+
+	[data-theme='mac'] .theme-toggle {
+		width: 2.5rem;
+		height: 2.5rem;
+	}
+
+	[data-theme='mac'] .clock {
+		display: none;
+	}
+}
+
+/* Title bars, with the lights on the left */
+[data-theme='mac'] h2,
+[data-theme='mac'] .hero-text::before {
+	justify-content: center;
+	border-bottom: 1px solid var(--line);
+	border-radius: 11px 11px 0 0;
+	background: #f4f2f6;
+	font-size: 0.9375rem;
+}
+
+[data-theme='mac'] .hero-text::before {
+	content: 'About this human';
+}
+
+[data-theme='mac'] :is(h2, .hero-text)::after {
+	right: auto;
+	left: 0;
+	background-position: left center;
+}
+
+[data-theme='mac'] :is(.button, .theme-surprise) {
+	padding: 0.4375rem 1.125rem;
+	border: 1px solid transparent;
+	border-radius: 8px;
+	font-weight: 500;
+}
+
+[data-theme='mac'] :is(.button-quiet, .theme-surprise) {
+	border-color: #c9c9d0;
+	background: #ffffff;
+	color: var(--ink);
+	box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08);
+}
+
+[data-theme='mac'] :is(.button-quiet, .theme-surprise):hover {
+	border-color: #a9a9b4;
+	background: #ededf2;
+	color: var(--ink);
+}
+
+[data-theme='mac'] .hero h1 {
+	width: fit-content;
+	margin: 0 0 0 -0.04em;
+	padding-right: 0.05em;
+	background: linear-gradient(
+		95deg,
+		#2f5fe0,
+		#a457d8 45%,
+		#e4589a 75%,
+		#f0703a
+	);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+	font-size: clamp(3.25rem, min(9vw, 16vh), 8rem);
+	line-height: 1.02;
+	letter-spacing: -0.055em;
+}
+
+[data-theme='mac'] .hero-role {
+	margin-top: 0.75rem;
+}
+
+[data-theme='mac'] :is(.hero-intro, .hero-hint) {
+	color: var(--ink-soft);
+}
+
+[data-theme='mac'] .play {
+	color: var(--ink);
+}
+
+/* The dock */
+[data-theme='mac'] .bar {
+	--deep: #1746c0;
+	--lit: #52a8ff;
+}
+[data-theme='mac'] .bar-study {
+	--deep: #0c7a4b;
+	--lit: #55d88b;
+}
+[data-theme='mac'] .bar-freelance {
+	--deep: #26262b;
+	--lit: #6a6a75;
+}
+[data-theme='mac'] .bar-volunteer {
+	--deep: #b01f6e;
+	--lit: #ff7ab0;
+}
+
+[data-theme='mac'] .bar-fill {
+	border-radius: 24%;
+	background:
+		linear-gradient(rgba(255, 255, 255, 0.35), transparent 45%),
+		linear-gradient(var(--lit), var(--deep));
+	box-shadow:
+		0 3px 8px rgba(0, 0, 0, 0.35),
+		inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+}
+
+[data-theme='mac'] .bar-icon {
+	color: #ffffff;
+	filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.3));
+}
+
+@media (min-width: 901px) {
+	[data-theme='mac'] .hero {
+		display: grid;
+		grid-template-rows: minmax(0, 1fr) auto;
+		height: auto;
+		min-height: calc(100vh - var(--nav));
+		padding: 1rem 0 0.75rem;
+		overflow: visible;
+	}
+
+	[data-theme='mac'] .hero-text {
+		align-self: center;
+		width: min(100% - 2rem, 62rem);
+		margin: 0 auto 1.5rem;
+	}
+
+	[data-theme='mac'] .hero h1 span {
+		display: inline;
+	}
+
+	[data-theme='mac'] .bars {
+		position: relative;
+		inset: auto;
+		justify-self: center;
+		display: flex;
+		align-items: flex-end;
+		gap: 0;
+		height: 6rem;
+		padding: 0 0.625rem 0.5rem;
+		border: 1px solid rgba(255, 255, 255, 0.55);
+		border-radius: 1.375rem;
+		background: rgba(255, 255, 255, 0.58);
+		-webkit-backdrop-filter: blur(20px) saturate(1.5);
+		backdrop-filter: blur(20px) saturate(1.5);
+		box-shadow: 0 0.75rem 2rem rgba(20, 5, 50, 0.35);
+	}
+
+	[data-theme='mac'] .bar {
+		--icon: 3.875rem;
+		padding: 0 0.3125rem;
+	}
+
+	[data-theme='mac'] :is(.bar-fill, .bar-icon) {
+		transition:
+			width 0.16s ease-out,
+			height 0.16s ease-out;
+	}
+
+	[data-theme='mac'] .bar:hover {
+		--icon: 6.5rem;
+	}
+
+	[data-theme='mac'] :is(.bar:hover + .bar, .bar:has(+ .bar:hover)) {
+		--icon: 5.25rem;
+	}
+
+	[data-theme='mac'] .bar-note {
+		margin-top: 0.25rem;
+		color: #1d1d1f;
+		font-weight: 600;
+		line-height: 1;
+	}
+
+	/* the name, over the icon */
+	[data-theme='mac'] .bar-name {
+		position: absolute;
+		bottom: calc(100% + 0.625rem);
+		left: 50%;
+		max-width: none;
+		padding: 0.3125rem 0.75rem;
+		border-radius: 6px;
+		background: rgba(30, 30, 36, 0.92);
+		color: #ffffff;
+		white-space: nowrap;
+		opacity: 0;
+		transform: translateX(-50%);
+		pointer-events: none;
+	}
+
+	[data-theme='mac'] .bar:is(:hover, :focus-visible) .bar-name {
+		opacity: 1;
+	}
+
+	[data-theme='mac'] .bar.is-hit :is(.bar-fill, .bar-icon) {
+		animation: dock 0.7s cubic-bezier(0.3, 0, 0.4, 1);
+	}
+}
+
+@keyframes dock {
+	35% {
+		transform: translateY(-2.25rem);
+	}
+	60% {
+		transform: none;
+	}
+	80% {
+		transform: translateY(-0.75rem);
+	}
+}
+
+@media (max-width: 900px) {
+	[data-theme='mac'] .bars {
+		width: calc(100% - 1rem);
+		margin: 0 auto 2rem;
+		padding: 0.875rem 0.375rem;
+		border: 1px solid rgba(255, 255, 255, 0.55);
+		border-radius: 1.5rem;
+		background: rgba(255, 255, 255, 0.72);
+	}
+
+	[data-theme='mac'] .bar {
+		color: #1d1d1f;
+	}
+}
+
+/* Journey: back through time */
+[data-theme='mac'] .journey {
+	background: url('./art/space.webp') center / cover fixed;
+}
+
+[data-theme='mac'] .journey-view {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 3rem;
+	gap: 0 clamp(1rem, 4vw, 3rem);
+	margin-bottom: 0;
+	padding: clamp(3rem, 8vh, 5rem) 0 14vh;
+	border: 0;
+	background: none;
+	box-shadow: none;
+}
+
+[data-theme='mac'] .journey-head {
+	grid-column: 1 / -1;
+	max-width: 46rem;
+	margin: 0 auto 2.5rem;
+	color: #ffffff;
+	text-align: center;
+}
+
+[data-theme='mac'] .journey-head h2 {
+	position: static;
+	height: auto;
+	margin-bottom: 0.75rem;
+	padding: 0;
+	border: 0;
+	background: none;
+	font: 700 clamp(2.5rem, 6vw, 4.25rem) / 1 var(--display);
+	letter-spacing: -0.045em;
+}
+
+[data-theme='mac'] .journey-head h2::after {
+	content: none;
+}
+
+[data-theme='mac'] .journey-head p {
+	margin: 0 auto;
+}
+
+[data-theme='mac'] .stops {
+	grid-area: 2 / 1;
+}
+
+/* every window stops a little lower than the last, and a little nearer */
+[data-theme='mac'] .stop {
+	position: sticky;
+	top: calc(var(--nav) + 1.5rem + var(--i) * 0.9375rem);
+	margin-bottom: 22vh;
+	transform: scale(calc(0.89 + var(--i) * 0.012));
+	transform-origin: top;
+}
+
+[data-theme='mac'] .stop:last-child {
+	margin-bottom: 0;
+}
+
+/* a window that is opened has to scroll */
+[data-theme='mac'] .stop:has([open]) {
+	position: relative;
+	top: auto;
+}
+
+[data-theme='mac'] .stop-card {
+	position: relative;
+	padding: calc(var(--cap) + 1.25rem) 1.75rem 1.25rem 6.25rem;
+	border-radius: 12px;
+	background:
+		linear-gradient(#f4f2f6, #f4f2f6) top / 100% var(--cap) no-repeat,
+		#ffffff;
+	box-shadow: 0 -0.5rem 2.5rem rgba(0, 0, 0, 0.5);
+	min-height: 17rem;
+}
+
+[data-theme='mac'] .stop-card::before {
+	content: '';
+	position: absolute;
+	inset: 0 0 auto;
+	height: var(--cap);
+	border-bottom: 1px solid var(--line);
+	background: var(--buttons) left center / var(--buttons-w) no-repeat;
+}
+
+[data-theme='mac'] .stop-year {
+	position: absolute;
+	inset: 0 0 auto;
+	z-index: 1;
+	display: grid;
+	place-items: center;
+	height: var(--cap);
+	font-size: 0.9375rem;
+}
+
+[data-theme='mac'] .stop-icon {
+	position: absolute;
+	top: calc(var(--cap) + 1.375rem);
+	left: 1.5rem;
+	display: grid;
+	place-items: center;
+	width: 3.25rem;
+	height: 3.25rem;
+	border-radius: 24%;
+	background: linear-gradient(#7a5cff, #c03c98);
+	color: #ffffff;
+}
+
+[data-theme='mac'] .stop-icon svg {
+	width: 1.5rem;
+	height: 1.5rem;
+}
+
+[data-theme='mac'] .stop h3 {
+	font-size: 1.375rem;
+}
+
+/* the marks at the edge of time */
+[data-theme='mac'] .journey-view::before,
+[data-theme='mac'] .journey-view::after {
+	content: '';
+	position: sticky;
+	top: 18vh;
+	grid-area: 2 / 2;
+	justify-self: end;
+}
+
+[data-theme='mac'] .journey-view::before {
+	width: 1.5rem;
+	height: 60vh;
+	background: repeating-linear-gradient(
+		#ffffff 0 1px,
+		transparent 0 calc(60vh / 36)
+	);
+	opacity: 0.6;
+}
+
+[data-theme='mac'] .journey-view::after {
+	width: 3rem;
+	height: 3px;
+	background: #ff7ab0;
+	box-shadow: 0 0 0.75rem #ff7ab0;
+	transform: translateY(calc(var(--p) * 60vh));
+}
+
+[data-theme='mac'] .journey + .section {
+	margin-top: clamp(2rem, 5vw, 4rem);
+}
+
+/* Projects: four coloured cards, then a striped list */
+[data-theme='mac'] {
+	--t1: linear-gradient(140deg, #2f5fe0, #6a34a8);
+	--t2: linear-gradient(140deg, #8b3fb4, #c02f6e);
+	--t3: linear-gradient(140deg, #0f6f8f, #1b4fb8);
+	--t4: linear-gradient(140deg, #b03a1f, #a82463);
+	--t1-ink: #ffffff;
+	--t2-ink: #ffffff;
+	--t3-ink: #ffffff;
+	--t4-ink: #ffffff;
+}
+
+[data-theme='mac'] .tiles {
+	gap: 0.875rem;
+}
+
+[data-theme='mac'] .tile {
+	min-height: 14rem;
+	border-radius: 16px;
+	transition: transform 0.2s;
+}
+
+[data-theme='mac'] .tile .tech {
+	opacity: 1;
+}
+
+[data-theme='mac'] a.tile:hover {
+	transform: scale(1.012);
+}
+
+[data-theme='mac'] .rows li .project-row {
+	padding: 0.75rem;
+	border: 0;
+	border-radius: 7px;
+}
+
+[data-theme='mac'] .rows li:nth-child(odd) .project-row {
+	background: #f4f5f7;
+}
+
+[data-theme='mac'] .rows li .project-row:hover {
+	background: var(--accent);
+}
+
+[data-theme='mac'] .project-row:hover :is(h4, p, svg) {
+	color: #ffffff;
+}
+
+/* Skills: tags in the colours of the finder */
+[data-theme='mac'] .skills h3 {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	color: var(--ink);
+}
+
+[data-theme='mac'] .skills h3::before {
+	content: '';
+	flex: none;
+	width: 0.6875rem;
+	height: 0.6875rem;
+	border-radius: 50%;
+	background: var(--tag, #ff5f57);
+}
+
+[data-theme='mac'] .skills > :nth-child(6n + 2) {
+	--tag: #ff9f0a;
+}
+[data-theme='mac'] .skills > :nth-child(6n + 3) {
+	--tag: #ffd60a;
+}
+[data-theme='mac'] .skills > :nth-child(6n + 4) {
+	--tag: #30d158;
+}
+[data-theme='mac'] .skills > :nth-child(6n + 5) {
+	--tag: #0a84ff;
+}
+[data-theme='mac'] .skills > :nth-child(6n) {
+	--tag: #bf5af2;
+}
+
+[data-theme='mac'] :is(.peek, .sheet) .art {
+	border-radius: 8px;
+}
+
+[data-theme='mac'] .music-grid {
+	--paper: #1f1d24;
+	--ink: #ffffff;
+	--ink-soft: #c8c5d0;
+	--line: #3a3742;
+	color: #ffffff;
+}
+
+[data-theme='mac'] .music h2 {
+	background: #2c2a33;
+}
+
+[data-theme='mac'] .music .track-names svg {
+	color: #ff6f8e;
+}
+
+[data-theme='mac'] .music .expand {
+	background: transparent;
+	border-color: #8a8694;
+	color: #ffffff;
+}
+
+@media (max-width: 900px) {
+	[data-theme='mac'] .journey-view {
+		grid-template-columns: minmax(0, 1fr);
+		padding: 2.5rem 0.5rem 10vh;
+		width: 100%;
+	}
+
+	[data-theme='mac'] .journey-view::before,
+	[data-theme='mac'] .journey-view::after {
+		content: none;
+	}
+
+	[data-theme='mac'] .stop {
+		top: calc(var(--nav) + 0.5rem + var(--i) * 0.5rem);
+		margin-bottom: 5rem;
+	}
+
+	[data-theme='mac'] .stop-card {
+		padding: calc(var(--cap) + 1rem) 1.125rem 1rem;
+	}
+
+	[data-theme='mac'] .stop-icon {
+		position: static;
+		width: 2.75rem;
+		height: 2.75rem;
+		margin-bottom: 0.75rem;
+	}
+
+	[data-theme='mac'] .tile {
+		min-height: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	[data-theme='mac'] .bar.is-hit :is(.bar-fill, .bar-icon) {
+		animation: none;
+	}
+}

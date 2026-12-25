@@ -1,0 +1,482 @@
+/* Windows 10: the lit window, the Start menu open on the desktop with the stops
+   as its tiles, and the journey in the Timeline. */
+
+[data-theme='win10'] {
+	--wall: url('./art/win10.webp');
+	--ground: #03203f;
+	--paper: #1f1f1f;
+	--ink: #ffffff;
+	--ink-soft: #c3c3c3;
+	--line: #444444;
+	--accent: #4cc2ff;
+	--accent-hover: #7ed3ff;
+	--on-accent: #00233a;
+	--nav-bg: rgba(16, 16, 16, 0.92);
+	--nav-solid: #101010;
+
+	--display: 'Segoe UI', 'Open Sans', system-ui, sans-serif;
+	--body: 'Segoe UI', 'Open Sans', system-ui, sans-serif;
+	--heavy: 600;
+	--radius: 0px;
+	--cap: 2.25rem;
+	--frame: 1px solid #4a4a4a;
+	--buttons: url('./art/win10-buttons.svg');
+	--buttons-w: 8.625rem;
+}
+
+[data-theme='win10'] h2,
+[data-theme='win10'] .hero-text::before {
+	font-weight: 400;
+}
+
+[data-theme='win10'] :is(.button, .theme-surprise) {
+	padding: 0.5rem 1.375rem;
+	border: 2px solid transparent;
+	border-radius: 0;
+	background: #0067b8;
+	color: #ffffff;
+	font-weight: 400;
+}
+
+[data-theme='win10'] :is(.button-quiet, .theme-surprise) {
+	background: #4a4a4a;
+}
+
+[data-theme='win10'] :is(.button, .theme-surprise):hover {
+	border-color: #ffffff;
+	color: #ffffff;
+}
+
+/* The Start menu, pinned open */
+[data-theme='win10'] .hero-text {
+	margin: 0;
+	padding: 2rem;
+	border: 0;
+	background: rgba(24, 24, 24, 0.86);
+	box-shadow: none;
+}
+
+[data-theme='win10'] .hero-text::after {
+	content: none;
+}
+
+[data-theme='win10'] .hero h1 {
+	margin: 0;
+	font-size: clamp(3rem, min(5.6vw, 12vh), 5.5rem);
+	font-weight: 300;
+	line-height: 0.98;
+	letter-spacing: -0.04em;
+}
+
+[data-theme='win10'] .hero {
+	--hero-ink: #ffffff;
+	--hero-soft: #c9c9c9;
+	height: auto;
+	overflow: visible;
+}
+
+[data-theme='win10'] .hero-role {
+	margin-top: 1.25rem;
+	font-weight: 600;
+}
+
+[data-theme='win10'] .bars {
+	position: relative;
+	inset: auto;
+	display: grid;
+	grid-template-columns: repeat(6, minmax(0, 1fr));
+	grid-auto-rows: 1fr;
+	gap: 0.25rem;
+	padding: 2rem 1.5rem;
+	background: rgba(24, 24, 24, 0.86);
+}
+
+[data-theme='win10'] .bar {
+	--kind: #0067b8;
+	grid-column: span 2;
+	grid-template-rows: minmax(0, 1fr) auto;
+	justify-items: stretch;
+	align-content: stretch;
+	min-height: 6.75rem;
+	padding: 0;
+	background: var(--kind);
+	text-align: left;
+	transition: transform 0.12s;
+}
+
+[data-theme='win10'] .bar:is(:nth-child(1), :nth-child(7)) {
+	grid-column: span 4;
+}
+
+[data-theme='win10'] .bar-study {
+	--kind: #107c10;
+}
+[data-theme='win10'] .bar-freelance {
+	--kind: #b83b0a;
+}
+[data-theme='win10'] .bar-volunteer {
+	--kind: #6b3fa0;
+}
+
+[data-theme='win10'] .bar-fill {
+	display: none;
+}
+
+[data-theme='win10'] .bar:hover {
+	box-shadow: 0 0 0 3px #8a8a8a;
+}
+
+[data-theme='win10'] .bar:active {
+	transform: scale(0.96);
+}
+
+[data-theme='win10'] .bar.is-hit {
+	animation: tile-flip 0.7s cubic-bezier(0.3, 0, 0.2, 1);
+}
+
+@keyframes tile-flip {
+	from {
+		transform: perspective(40rem) rotateX(-90deg);
+	}
+	to {
+		transform: perspective(40rem) rotateX(0);
+	}
+}
+
+[data-theme='win10'] .bar-icon {
+	place-self: center;
+	width: 100%;
+	height: 100%;
+	min-height: 3.5rem;
+}
+
+[data-theme='win10'] .bar-icon svg {
+	width: 2rem;
+	height: 2rem;
+}
+
+[data-theme='win10'] :is(.bar-name, .bar-note) {
+	grid-row: 2;
+	grid-column: 1;
+	margin: 0;
+	padding: 0 0.5rem 0.4375rem;
+}
+
+[data-theme='win10'] .bar-name {
+	padding-right: 2.75rem;
+}
+
+[data-theme='win10'] .bar-note {
+	justify-self: end;
+	align-self: end;
+}
+
+[data-theme='win10'] .bar:focus-visible {
+	outline: 2px solid #ffffff;
+	outline-offset: 2px;
+}
+
+@media (min-width: 901px) {
+	[data-theme='win10'] .hero {
+		display: grid;
+		grid-template-columns: minmax(0, 25rem) minmax(0, 27rem);
+		align-content: end;
+		min-height: calc(100vh - var(--bar));
+	}
+
+	[data-theme='win10'] .hero-text {
+		width: auto;
+	}
+}
+
+/* Taskbar */
+[data-theme='win10'] .start-button {
+	width: 3.25rem;
+}
+
+[data-theme='win10'] .start-button:is(:hover, [aria-expanded='true']) {
+	background: #3a3a3a;
+	color: #4cc2ff;
+}
+
+[data-theme='win10'] .nav-links {
+	gap: 1px;
+	padding: 0;
+}
+
+[data-theme='win10'] .nav-links li {
+	height: 100%;
+}
+
+[data-theme='win10'] .nav-links a {
+	height: 100%;
+	box-shadow: inset 0 -2px 0 #4cc2ff;
+}
+
+[data-theme='win10'] .nav-links a:is(:hover, [aria-current]) {
+	background: #3a3a3a;
+	color: #ffffff;
+}
+
+[data-theme='win10'] .theme-toggle:is(:hover, [aria-expanded='true']) {
+	background: #3a3a3a;
+	color: #ffffff;
+}
+
+[data-theme='win10'] .nav :focus-visible {
+	outline: 2px solid #ffffff;
+	outline-offset: -3px;
+}
+
+[data-theme='win10'] .start-menu {
+	background: #202020;
+	box-shadow: 0 0 1.5rem rgba(0, 0, 0, 0.6);
+}
+
+[data-theme='win10'] .start-menu .start-user {
+	padding: 1rem;
+	font-size: 1.125rem;
+}
+
+[data-theme='win10'] .avatar {
+	border-radius: 50%;
+}
+
+[data-theme='win10'] .start-menu :is(a, button):hover {
+	background: #3d3d3d;
+}
+
+[data-theme='win10'] .start-foot {
+	border-top: 1px solid #3d3d3d;
+}
+
+/* Journey: the Timeline, with the slider on the right */
+[data-theme='win10'] .journey-view {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 3rem;
+	column-gap: clamp(1rem, 4vw, 3rem);
+}
+
+[data-theme='win10'] .journey-head {
+	grid-column: 1 / -1;
+}
+
+[data-theme='win10'] .stops {
+	grid-area: 2 / 1;
+}
+
+[data-theme='win10'] .journey-view::before,
+[data-theme='win10'] .journey-view::after {
+	content: '';
+	position: sticky;
+	top: 15vh;
+	grid-area: 2 / 2;
+	width: 100%;
+}
+
+[data-theme='win10'] .journey-view::before {
+	height: 65vh;
+	background:
+		linear-gradient(#8a8a8a, #8a8a8a) center / 1px 100% no-repeat,
+		repeating-linear-gradient(#8a8a8a 0 1px, transparent 0 calc(65vh / 36))
+			center / 0.75rem 100% no-repeat;
+}
+
+[data-theme='win10'] .journey-view::after {
+	height: 0.5rem;
+	transform: translateY(calc(var(--p) * 65vh - 0.25rem));
+	background: #4cc2ff;
+}
+
+[data-theme='win10'] .stop {
+	display: grid;
+	grid-template-columns: 6rem minmax(0, 1fr);
+	gap: 0 1.5rem;
+	padding-bottom: 1.25rem;
+}
+
+[data-theme='win10'] .stop-year {
+	padding-top: 1rem;
+	color: #ffffff;
+	font-size: 2rem;
+	font-weight: 300;
+}
+
+[data-theme='win10'] .stop-card {
+	position: relative;
+	padding: 1rem 1.25rem 1rem 4.5rem;
+	border: 1px solid #3f3f3f;
+	border-left: 4px solid var(--kind);
+	background: #2b2b2b;
+	transition:
+		border-color 0.3s,
+		background-color 0.3s;
+}
+
+[data-theme='win10'] .stop {
+	--kind: #0078d7;
+}
+[data-theme='win10'] .stop-study {
+	--kind: #13a10e;
+}
+[data-theme='win10'] .stop-freelance {
+	--kind: #f7630c;
+}
+[data-theme='win10'] .stop-volunteer {
+	--kind: #9a6bd8;
+}
+
+[data-theme='win10'] .stop[data-reached] .stop-card {
+	border-color: #6a6a6a #6a6a6a #6a6a6a var(--kind);
+	background: #333333;
+}
+
+[data-theme='win10'] .stop-icon {
+	position: absolute;
+	top: 1.125rem;
+	left: 1.125rem;
+	display: grid;
+	place-items: center;
+	width: 2.25rem;
+	height: 2.25rem;
+	color: #ffffff;
+}
+
+[data-theme='win10'] .stop-icon svg {
+	width: 1.625rem;
+	height: 1.625rem;
+}
+
+/* Projects: four flat blocks of colour, and a list */
+[data-theme='win10'] .tiles {
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 0.25rem;
+}
+
+[data-theme='win10'] .tiles li:nth-child(n) {
+	grid-column: auto;
+}
+
+[data-theme='win10'] {
+	--t1: #0067b8;
+	--t2: #6b3fa0;
+	--t3: #107c10;
+	--t4: #b83b0a;
+}
+
+[data-theme='win10'] .tile {
+	min-height: 17rem;
+}
+
+[data-theme='win10'] a.tile:hover {
+	box-shadow: 0 0 0 3px #8a8a8a;
+}
+
+[data-theme='win10'] :is(.tile, .tile .tech) {
+	opacity: 1;
+}
+
+[data-theme='win10'] .project-row:hover {
+	background: #333333;
+}
+
+[data-theme='win10'] .rows li .project-row {
+	padding: 0.875rem 0.75rem;
+}
+
+/* Skills: Settings, a grid of quiet blocks */
+[data-theme='win10'] .skills {
+	gap: 0.25rem;
+}
+
+[data-theme='win10'] .skills > div {
+	padding: 1rem 1.125rem 1.25rem;
+	background: #2b2b2b;
+}
+
+[data-theme='win10'] .skills > div:last-child {
+	grid-column: span 2;
+}
+
+[data-theme='win10'] .contact :is(.contact-email, .contact-phone) {
+	border-color: #6a6a6a;
+}
+
+@media (max-width: 900px) {
+	[data-theme='win10'] .hero {
+		padding: 0.5rem 0.5rem 1.5rem;
+	}
+
+	[data-theme='win10'] .hero-text {
+		width: 100%;
+		margin: 0;
+		padding: 1.5rem 1rem 1rem;
+	}
+
+	[data-theme='win10'] .bars {
+		padding: 0.5rem 1rem 1rem;
+	}
+
+	[data-theme='win10'] .tiles {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	[data-theme='win10'] .journey-view {
+		grid-template-columns: minmax(0, 1fr) 0.75rem;
+		column-gap: 0.75rem;
+		padding-right: 0.5rem;
+	}
+
+	[data-theme='win10'] .stop {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	[data-theme='win10'] .stop-year {
+		padding: 0 0 0.375rem;
+		font-size: 1.625rem;
+	}
+
+	[data-theme='win10'] .stop-card {
+		padding: 0.875rem 1rem 0.75rem;
+	}
+
+	[data-theme='win10'] .stop-icon {
+		top: -2.25rem;
+		right: 0;
+		left: auto;
+	}
+
+	[data-theme='win10'] .skills > div:last-child {
+		grid-column: 1 / -1;
+	}
+}
+
+@media (max-width: 480px) {
+	[data-theme='win10'] .tiles {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	[data-theme='win10'] .tile {
+		min-height: 0;
+	}
+
+	[data-theme='win10'] .bar {
+		min-height: 6rem;
+	}
+
+	[data-theme='win10'] .bar-name {
+		padding-right: 0.25rem;
+	}
+
+	[data-theme='win10'] .bar-note {
+		grid-row: 1;
+		align-self: start;
+		padding-top: 0.375rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	[data-theme='win10'] .bar.is-hit {
+		animation: none;
+	}
+}

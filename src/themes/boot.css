@@ -116,7 +116,6 @@
 	--ink: #000000;
 	--ink-soft: #000000;
 	--accent: #0000a8;
-	width: 32rem;
 	border: 3px double #000000;
 	border-radius: 0;
 	box-shadow: 0.75rem 0.75rem 0 rgba(0, 0, 0, 0.6);
@@ -223,7 +222,8 @@
 	margin-bottom: 1rem;
 	padding: 0.25rem 1ch 1.875rem;
 	border: 3px double #ffffff;
-	background: repeating-linear-gradient(
+	background:
+		repeating-linear-gradient(
 				90deg,
 				transparent 0 0.75rem,
 				#0000a8 0.75rem 0.875rem

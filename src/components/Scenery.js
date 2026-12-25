@@ -1,4 +1,5 @@
 import React from 'react'
+import Clock from './Clock'
 
 // Drawings that a theme needs in the hero or the journey and css can't make.
 // Every one is decoration: the words and controls live in the page itself.
@@ -17,7 +18,8 @@ const Pixels = ({ rows, colors, className }) => (
 				d={rows
 					.flatMap((row, y) =>
 						[...row.matchAll(new RegExp(`${char}+`, 'g'))].map(
-							(run) => `M${run.index} ${y}h${run[0].length}v1h-${run[0].length}z`
+							(run) =>
+								`M${run.index} ${y}h${run[0].length}v1h-${run[0].length}z`
 						)
 					)
 					.join('')}
@@ -64,6 +66,8 @@ const Walker = () => (
 )
 
 const HERO = {
+	// The time on the phone's screen.
+	iphone: () => <Clock />,
 	quest: ({ hits }) => (
 		<div className="walker">
 			{/* the key starts the jump again on every hit */}
@@ -78,20 +82,81 @@ const HERO = {
 			<g strokeWidth="16" strokeLinejoin="round">
 				<path stroke="var(--study)" d="M290 664H720" />
 				<path stroke="var(--volunteer)" d="M880 574H1000L1066 508H1160" />
-				<path stroke="var(--freelance)" d="M600 508L778 330H1026L1246 110H1440" />
+				<path
+					stroke="var(--freelance)"
+					d="M600 508L778 330H1026L1246 110H1440"
+				/>
 				<path
 					stroke="var(--work)"
 					d="M95 598H640L798 440H980L1130 290H1170L1290 170H1350"
 				/>
 			</g>
 			<g stroke="var(--ink)" strokeWidth="5">
-				<path d="M720 664V524M880 574V440" strokeDasharray="2 11" strokeLinecap="round" />
+				<path
+					d="M720 664V524M880 574V440"
+					strokeDasharray="2 11"
+					strokeLinecap="round"
+				/>
 			</g>
 		</svg>
 	),
 }
 
+// The painted truck, seen from above.
+const Truck = () => (
+	<svg className="truck" viewBox="0 0 60 132">
+		<rect x="3" y="18" width="5" height="16" rx="2" fill="#111" />
+		<rect x="52" y="18" width="5" height="16" rx="2" fill="#111" />
+		<rect x="3" y="98" width="5" height="16" rx="2" fill="#111" />
+		<rect x="52" y="98" width="5" height="16" rx="2" fill="#111" />
+		<rect
+			x="6"
+			y="2"
+			width="48"
+			height="88"
+			rx="4"
+			fill="#c8102e"
+			stroke="#ffc91f"
+			strokeWidth="3"
+		/>
+		<rect
+			x="12"
+			y="8"
+			width="36"
+			height="76"
+			rx="2"
+			fill="#00754a"
+			stroke="#fff"
+			strokeWidth="1.5"
+		/>
+		<g fill="#ff5fa2" stroke="#fff" strokeWidth="1">
+			<circle cx="30" cy="25" r="10" />
+			<circle cx="30" cy="66" r="10" />
+		</g>
+		<g fill="#ffc91f">
+			<circle cx="30" cy="25" r="4" />
+			<circle cx="30" cy="66" r="4" />
+			<path d="M30 38l5 8-5 8-5-8z" />
+		</g>
+		<rect
+			x="8"
+			y="93"
+			width="44"
+			height="34"
+			rx="7"
+			fill="#ff8a1f"
+			stroke="#ffc91f"
+			strokeWidth="3"
+		/>
+		<path d="M13 113h34l-3 9H16z" fill="#bfe6ff" />
+		<rect x="17" y="98" width="26" height="9" rx="2" fill="#0057b8" />
+		<circle cx="14" cy="128" r="3" fill="#fff7c2" />
+		<circle cx="46" cy="128" r="3" fill="#fff7c2" />
+	</svg>
+)
+
 const JOURNEY = {
+	truck: Truck,
 	quest: () => (
 		<div className="walker">
 			<Walker />
@@ -100,7 +165,11 @@ const JOURNEY = {
 	metro: () => <span className="train" />,
 	voyage: () => (
 		<>
-			<svg className="flight-path" viewBox="0 0 2 100" preserveAspectRatio="none">
+			<svg
+				className="flight-path"
+				viewBox="0 0 2 100"
+				preserveAspectRatio="none"
+			>
 				<path d={wave()} fill="none" vectorEffect="non-scaling-stroke" />
 			</svg>
 			<svg className="plane" viewBox="0 0 48 48">
