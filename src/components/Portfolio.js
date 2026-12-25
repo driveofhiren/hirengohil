@@ -1,39 +1,50 @@
 import React from 'react'
 import { FiArrowUpRight } from 'react-icons/fi'
 
-const Portfolio = ({ resumeData }) => {
-	const live = resumeData.portfolio.filter((p) => p.live)
-	const code = resumeData.portfolio.filter((p) => !p.live)
+const Tile = ({ project: p }) => {
+	const body = (
+		<>
+			<h3>
+				{p.name}
+				{p.url && <FiArrowUpRight aria-hidden="true" />}
+			</h3>
+			<div>
+				<p>{p.description}</p>
+				<p className="tech">
+					<span className="tile-when">{p.when}</span>
+					{p.tech}
+				</p>
+			</div>
+		</>
+	)
+	return p.url ? (
+		<a className="tile" href={p.url} target="_blank" rel="noopener noreferrer">
+			{body}
+		</a>
+	) : (
+		<div className="tile">{body}</div>
+	)
+}
 
-	return (
-		<section id="projects" className="section">
-			<h2>Projects</h2>
+const Portfolio = ({ resumeData }) => (
+	<section id="projects" className="section">
+		<h2>Projects</h2>
 
-			<ul className="tiles">
-				{live.map((p) => (
+		<ul className="tiles">
+			{resumeData.portfolio
+				.filter((p) => p.featured)
+				.map((p) => (
 					<li key={p.name}>
-						<a
-							className="tile"
-							href={p.url}
-							target="_blank"
-							rel="noopener noreferrer"
-						>
-							<h3>
-								{p.name}
-								<FiArrowUpRight aria-hidden="true" />
-							</h3>
-							<div>
-								<p>{p.description}</p>
-								{p.tech && <p className="tech">{p.tech}</p>}
-							</div>
-						</a>
+						<Tile project={p} />
 					</li>
 				))}
-			</ul>
+		</ul>
 
-			<h3 className="list-title">More on GitHub</h3>
-			<ul className="rows">
-				{code.map((p) => (
+		<h3 className="list-title">More projects</h3>
+		<ul className="rows">
+			{resumeData.portfolio
+				.filter((p) => !p.featured)
+				.map((p) => (
 					<li key={p.name}>
 						<a
 							className="project-row"
@@ -48,9 +59,8 @@ const Portfolio = ({ resumeData }) => {
 						</a>
 					</li>
 				))}
-			</ul>
-		</section>
-	)
-}
+		</ul>
+	</section>
+)
 
 export default Portfolio
