@@ -408,10 +408,6 @@
 	margin-right: auto;
 }
 
-[data-theme='night'] .music .expand {
-	justify-self: center;
-}
-
 [data-theme='night'] .peek .art {
 	border-radius: 0;
 }
@@ -468,12 +464,13 @@
 	max-width: 70rem;
 }
 
-[data-theme='night'] .music-intro {
-	position: static;
+[data-theme='night'] :is(.music-intro, .videos h3) {
 	text-align: center;
 }
 
 [data-theme='night'] .video {
+	margin-left: auto;
+	margin-right: auto;
 	box-shadow: 0 30px 120px rgba(238, 99, 127, 0.28);
 }
 
@@ -541,10 +538,6 @@
 
 	[data-theme='night'] .bar:nth-child(3n) {
 		flex: 0.8;
-	}
-
-	[data-theme='night'] .music-grid:not(.is-compact) .tracks {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 }
 
