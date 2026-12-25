@@ -109,6 +109,10 @@ const Hifi = () => (
 		</text>
 		<rect x="14" y="38" width="372" height="106" fill="#000" stroke="#55586a" />
 		<rect x="154" y="50" width="220" height="42" fill="#06180b" />
+		<g className="wmp-lamp" fill="#ff3b30">
+			<circle cx="150" cy="21" r="5" />
+			<circle cx="250" cy="21" r="5" />
+		</g>
 	</>
 )
 
@@ -263,6 +267,10 @@ const Cassette = () => (
 		<rect y="200" width="400" height="132" rx="10" fill="#3d3b49" />
 		<path d="M0 246h400" stroke="#15141b" strokeWidth="2" />
 		<rect x="2" y="2" width="396" height="240" rx="16" fill="url(#sk-shell)" />
+		<g className="wmp-lamp" fill="#ff5a36">
+			<circle cx="48" cy="212" r="5" />
+			<circle cx="352" cy="212" r="5" />
+		</g>
 		<rect x="22" y="18" width="356" height="164" rx="9" fill="#fbf0d4" />
 		<path d="M22 84h356v29H22z" fill="#f0a21c" />
 		<path d="M22 113h356v29H22z" fill="#e4572e" />
@@ -372,6 +380,7 @@ const Turntable = () => (
 			/>
 		</g>
 		<circle cx="350" cy="62" r="11" fill="#d8dae2" />
+		<circle className="wmp-lamp" cx="350" cy="306" r="9" fill="#ff4a2e" />
 		<rect x="16" y="336" width="250" height="44" rx="4" fill="#1d120a" />
 		<rect x="274" y="336" width="110" height="44" rx="4" fill="#1d120a" />
 	</>

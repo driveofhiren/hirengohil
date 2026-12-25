@@ -67,6 +67,7 @@ const startSong = async () => {
 
 beforeEach(() => {
 	localStorage.clear()
+	global.fetch = jest.fn().mockResolvedValue({ ok: false })
 	loadSpotify.mockReset()
 	loadSpotify.mockResolvedValue(api)
 	root = document.createElement('div')

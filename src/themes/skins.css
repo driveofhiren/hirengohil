@@ -220,6 +220,10 @@
 	color: var(--on-ink, #6dff8a);
 }
 
+.wmp-clock {
+	white-space: nowrap;
+}
+
 .wmp:not([data-skin='full']) .wmp-status {
 	display: flex;
 	justify-content: space-between;
@@ -315,6 +319,7 @@
 
 [data-skin='turntable'] .wmp-cover {
 	border-radius: 50%;
+	scale: calc(1 + 0.09 * var(--kick, 0));
 	animation: wmp-turn 1.8s linear infinite paused;
 }
 
@@ -352,6 +357,7 @@
 
 .wmp[data-skin='pocket'] .wmp-deck > .wmp-play {
 	background: radial-gradient(circle at 42% 25%, #fff3b0, #ffc814 60%, #e89a00);
+	box-shadow: 0 0 0 calc(0.75rem * var(--kick, 0)) rgba(255, 200, 20, 0.45);
 	color: #23252e;
 }
 
@@ -387,6 +393,10 @@
 	box-shadow:
 		inset 0 -1.5rem 2.5rem rgba(40, 0, 90, 0.55),
 		inset 0 0.75rem 1.5rem rgba(255, 255, 255, 0.6);
+	transform: scale(
+		calc(1 + 0.055 * var(--kick, 0)),
+		calc(1 - 0.045 * var(--kick, 0))
+	);
 	animation: wmp-wobble 4s ease-in-out infinite paused;
 }
 
@@ -430,7 +440,8 @@
 	background: #35074f;
 }
 
-/* What moves while a song plays */
+/* What moves while a song plays. --kick and --snap jump to 1 as the drums hit and
+   fade out; Visualizer.js sets them from the song itself. */
 .wmp-glow,
 .wmp-cone,
 .wmp-reel,
@@ -441,24 +452,27 @@
 }
 
 .wmp-cone {
-	animation: wmp-thump 0.5s ease-out infinite paused;
+	transform: scale(calc(1 + 0.1 * var(--kick, 0)));
 }
 
 .wmp-glow {
-	animation: wmp-glow 1s ease-out infinite paused;
+	transform: scale(calc(1 + 0.4 * var(--kick, 0) + 0.15 * var(--snap, 0)));
+}
+
+/* a small light that is on with every snare and hi-hat */
+.wmp-lamp {
+	opacity: calc(0.25 + 0.75 * var(--snap, 0));
+}
+
+.wmp:is([data-skin='alien'], [data-skin='boombox']) .wmp-body {
+	transform: scale(calc(1 + 0.018 * var(--kick, 0)));
 }
 
 .wmp-reel {
 	animation: wmp-turn 2.6s linear infinite reverse paused;
 }
 
-[data-on]
-	:is(
-		.wmp-body .wmp-cone,
-		.wmp-body .wmp-glow,
-		.wmp-body .wmp-reel,
-		.wmp-cover
-	),
+[data-on] :is(.wmp-body .wmp-reel, .wmp-cover),
 [data-on] .wmp-body .wmp-goo i {
 	animation-play-state: running;
 }
@@ -485,28 +499,6 @@
 @keyframes wmp-turn {
 	to {
 		transform: rotate(1turn);
-	}
-}
-
-@keyframes wmp-thump {
-	0% {
-		transform: scale(1.07);
-	}
-
-	60%,
-	100% {
-		transform: none;
-	}
-}
-
-@keyframes wmp-glow {
-	0% {
-		transform: scale(1.3);
-	}
-
-	60%,
-	100% {
-		transform: none;
 	}
 }
 
