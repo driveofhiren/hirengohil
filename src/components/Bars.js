@@ -4,6 +4,7 @@ import React, {
 	useImperativeHandle,
 	useRef,
 } from 'react'
+import { STOP_ICONS } from '../icons'
 
 // Ten bars, one for each stop on the journey, playing ten notes of a C minor
 // pentatonic scale, low to high. Everything visual comes from the theme's css:
@@ -39,26 +40,41 @@ function getAudio() {
 	return audio
 }
 
-function playNote(freq) {
+function playNote(freq, voice) {
 	const a = getAudio()
 	if (!a) return
 	const now = a.ctx.currentTime
-	const osc = a.ctx.createOscillator()
+	const horn = voice === 'horn'
 	const filter = a.ctx.createBiquadFilter()
 	const amp = a.ctx.createGain()
-	osc.type = 'triangle'
-	osc.frequency.value = freq
 	filter.type = 'lowpass'
 	filter.frequency.setValueAtTime(freq * 8, now)
-	filter.frequency.exponentialRampToValueAtTime(freq * 2, now + 0.5)
+	filter.frequency.exponentialRampToValueAtTime(
+		freq * (horn ? 5 : 2),
+		now + 0.5
+	)
 	amp.gain.setValueAtTime(0.0001, now)
-	amp.gain.exponentialRampToValueAtTime(0.9, now + 0.01)
-	amp.gain.exponentialRampToValueAtTime(0.0001, now + 0.9)
-	osc.connect(filter)
+	if (horn) {
+		// holds the note, the way a truck does
+		amp.gain.exponentialRampToValueAtTime(0.22, now + 0.03)
+		amp.gain.setValueAtTime(0.22, now + 0.32)
+		amp.gain.exponentialRampToValueAtTime(0.0001, now + 0.5)
+	} else {
+		amp.gain.exponentialRampToValueAtTime(0.9, now + 0.01)
+		amp.gain.exponentialRampToValueAtTime(0.0001, now + 0.9)
+	}
 	filter.connect(amp)
 	amp.connect(a.out)
-	osc.start(now)
-	osc.stop(now + 1)
+	// a horn is two notes, a third apart
+	const parts = horn ? [freq * 1.5, freq * 1.89] : [freq]
+	parts.forEach((f) => {
+		const osc = a.ctx.createOscillator()
+		osc.type = horn ? 'sawtooth' : 'triangle'
+		osc.frequency.value = f
+		osc.connect(filter)
+		osc.start(now)
+		osc.stop(now + 1)
+	})
 }
 
 function flash(el) {
@@ -67,17 +83,34 @@ function flash(el) {
 	el.classList.add('is-hit')
 }
 
-const Bars = forwardRef(({ stops, label, onHit }, ref) => {
+const Bars = forwardRef(({ stops, label, voice, onHit }, ref) => {
 	const dragging = useRef(false)
+	const tapping = useRef(false)
 	const root = useRef(null)
 
 	const hit = (i) => {
 		flash(root.current.children[i])
-		playNote(NOTES[i])
+		playNote(NOTES[i], voice)
 		onHit(i)
 	}
 
-	useImperativeHandle(ref, () => ({ hit }))
+	// Some themes have more bars than fit, in a row that scrolls.
+	const swipes = () => root.current.scrollWidth > root.current.clientWidth + 1
+
+	// The tour brings each bar into view.
+	const visit = (i) => {
+		hit(i)
+		const row = root.current
+		const bar = row.children[i]
+		if (swipes()) {
+			row.scrollTo({
+				left: bar.offsetLeft - (row.clientWidth - bar.offsetWidth) / 2,
+				behavior: 'smooth',
+			})
+		}
+	}
+
+	useImperativeHandle(ref, () => ({ hit: visit }))
 
 	// A press can end anywhere on the page.
 	useEffect(() => {
@@ -102,45 +135,59 @@ const Bars = forwardRef(({ stops, label, onHit }, ref) => {
 				next[i].focus()
 			}}
 		>
-			{stops.map((stop, i) => (
-				<button
-					key={stop.id}
-					type="button"
-					className={`bar bar-${stop.kind}`}
-					aria-label={`${stop.year}: ${stop.org}, ${stop.brief}`}
-					style={{
-						'--h': `var(--h${i})`,
-						'--color': `var(--c${i})`,
-						'--key': `var(--k${i}, var(--bar-ink))`,
-						'--i': i,
-					}}
-					onPointerDown={(e) => {
-						// Touch captures the pointer; release it so a drag
-						// can run across the other bars.
-						if (e.target.hasPointerCapture?.(e.pointerId)) {
-							e.target.releasePointerCapture(e.pointerId)
-						}
-						dragging.current = true
-						hit(i)
-					}}
-					onPointerEnter={() => {
-						if (dragging.current) hit(i)
-					}}
-					onClick={(e) => {
-						// detail is 0 when the click came from the keyboard
-						if (e.detail === 0) hit(i)
-					}}
-				>
-					<span className="bar-fill" />
-					<span className="bar-note">
-						<span className="bar-century">{String(stop.year).slice(0, 2)}</span>
-						{String(stop.year).slice(2)}
-					</span>
-					{/* shown only by the themes with room for it */}
-					<span className="bar-name">{stop.short || stop.org}</span>
-					<span className="bar-brief">{stop.brief}</span>
-				</button>
-			))}
+			{stops.map((stop, i) => {
+				const Icon = STOP_ICONS[stop.id]
+				return (
+					<button
+						key={stop.id}
+						type="button"
+						className={`bar bar-${stop.kind}`}
+						aria-label={`${stop.year}: ${stop.org}, ${stop.brief}`}
+						style={{
+							'--h': `var(--h${i})`,
+							'--color': `var(--c${i})`,
+							'--key': `var(--k${i}, var(--bar-ink))`,
+							'--i': i,
+						}}
+						onPointerDown={(e) => {
+							// A finger on a row that scrolls may be about to
+							// swipe, so wait for the tap to finish.
+							tapping.current = e.pointerType === 'touch' && swipes()
+							if (tapping.current) return
+							// Touch captures the pointer; release it so a drag
+							// can run across the other bars.
+							if (e.target.hasPointerCapture?.(e.pointerId)) {
+								e.target.releasePointerCapture(e.pointerId)
+							}
+							dragging.current = true
+							hit(i)
+						}}
+						onPointerEnter={() => {
+							if (dragging.current) hit(i)
+						}}
+						onClick={(e) => {
+							// detail is 0 when the click came from the keyboard
+							if (e.detail === 0 || tapping.current) hit(i)
+							tapping.current = false
+						}}
+					>
+						<span className="bar-fill" />
+						{/* the icon, the name and the brief show only in the themes with
+					    room for them */}
+						<span className="bar-icon">
+							<Icon aria-hidden="true" />
+						</span>
+						<span className="bar-note">
+							<span className="bar-century">
+								{String(stop.year).slice(0, 2)}
+							</span>
+							{String(stop.year).slice(2)}
+						</span>
+						<span className="bar-name">{stop.short || stop.org}</span>
+						<span className="bar-brief">{stop.brief}</span>
+					</button>
+				)
+			})}
 		</div>
 	)
 })

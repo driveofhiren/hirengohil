@@ -72,8 +72,32 @@ it('shows every video and plays the one that is picked', () => {
 it('turns the journey into a resume', () => {
 	click(button('Read it as a resume'))
 	expect(document.documentElement.dataset.theme).toBe('hr')
-	expect(root.querySelectorAll('.stop')).toHaveLength(
-		resumeData.journey.length
-	)
+	expect(root.querySelectorAll('.stop')).toHaveLength(resumeData.journey.length)
 	expect(root.querySelector('details:not([open])')).toBeNull()
+})
+
+it('puts a Start menu on the Windows themes that leads to every section', () => {
+	expect(root.querySelector('.start')).toBeNull()
+	click(root.querySelector('.theme-toggle'))
+	click(root.querySelector('input[value="xp"]'))
+	expect(document.documentElement.dataset.desktop).toBe('windows')
+	click(root.querySelector('.start-button'))
+	const links = [...root.querySelectorAll('.start-main a')]
+	expect(links.length).toBeGreaterThan(0)
+	links.forEach((a) => {
+		expect(root.querySelector(a.getAttribute('href'))).not.toBeNull()
+	})
+	click(button('Shut down'))
+	expect(document.documentElement.dataset.theme).toBe('boot')
+	expect(document.documentElement.dataset.desktop).toBeUndefined()
+})
+
+it('lets a visitor like a stop on the Instagram theme', () => {
+	expect(root.querySelector('.stop-like')).toBeNull()
+	click(root.querySelector('.theme-toggle'))
+	click(root.querySelector('input[value="insta"]'))
+	const like = root.querySelector('.stop-like')
+	expect(like.getAttribute('aria-pressed')).toBe('false')
+	click(like)
+	expect(like.getAttribute('aria-pressed')).toBe('true')
 })

@@ -3,7 +3,11 @@ import { FiPlay, FiSquare } from 'react-icons/fi'
 import Bars from './Bars'
 import Scenery from './Scenery'
 import ThemePicker from './ThemePicker'
+import StartMenu from './StartMenu'
+import Clock from './Clock'
 import useActiveSection from '../useActiveSection'
+import useDrag from '../useDrag'
+import { SECTION_ICONS } from '../icons'
 
 const LINKS = [
 	['#journey', 'Journey'],
@@ -24,6 +28,8 @@ const Header = ({ resumeData, theme, onTheme }) => {
 	const [hits, setHits] = useState(0)
 	const [playing, setPlaying] = useState(false)
 	const bars = useRef(null)
+	const intro = useRef(null)
+	useDrag(intro, theme.windows)
 	const stops = resumeData.journey
 	const stop = stops[at]
 
@@ -48,6 +54,14 @@ const Header = ({ resumeData, theme, onTheme }) => {
 	return (
 		<div className="masthead">
 			<nav className="nav" aria-label="Main">
+				{theme.desktop === 'windows' && (
+					<StartMenu
+						resumeData={resumeData}
+						theme={theme}
+						links={LINKS}
+						onTheme={onTheme}
+					/>
+				)}
 				<a className="nav-name" href="#home">
 					{resumeData.name}
 				</a>
@@ -61,19 +75,28 @@ const Header = ({ resumeData, theme, onTheme }) => {
 					{open ? 'Close' : 'Menu'}
 				</button>
 				<ul id="nav-links" className={open ? 'nav-links is-open' : 'nav-links'}>
-					{LINKS.map(([href, label]) => (
-						<li key={href}>
-							<a
-								href={href}
-								aria-current={href === `#${active}` ? 'true' : undefined}
-								onClick={() => setOpen(false)}
-							>
-								{href === '#journey' && theme.id === 'hr' ? 'Experience' : label}
-							</a>
-						</li>
-					))}
+					{LINKS.map(([href, label]) => {
+						const Icon = SECTION_ICONS[href.slice(1)]
+						return (
+							<li key={href}>
+								<a
+									href={href}
+									aria-current={href === `#${active}` ? 'true' : undefined}
+									onClick={() => setOpen(false)}
+								>
+									<Icon className="nav-icon" aria-hidden="true" />
+									<span>
+										{href === '#journey' && theme.id === 'hr'
+											? 'Experience'
+											: label}
+									</span>
+								</a>
+							</li>
+						)
+					})}
 				</ul>
 				<ThemePicker theme={theme} onChange={onTheme} />
+				{theme.clock && <Clock />}
 			</nav>
 
 			<header
@@ -82,15 +105,26 @@ const Header = ({ resumeData, theme, onTheme }) => {
 				style={{ '--at': at || 0, '--at-h': `var(--h${at || 0})` }}
 			>
 				<Scenery theme={theme.id} hits={hits} />
-				<div className="hero-text">
+				<div ref={intro} className="hero-text">
 					<h1>
 						{resumeData.name.split(' ').map((word) => (
 							<span key={word}>{word} </span>
 						))}
 					</h1>
 					<p className="hero-role">{resumeData.role}</p>
+					<ul className="hero-stats">
+						{[
+							[stops.length, 'stops'],
+							[resumeData.portfolio.length, 'projects'],
+							[resumeData.music.length, 'songs'],
+						].map(([n, what]) => (
+							<li key={what}>
+								<strong>{n}</strong> {what}
+							</li>
+						))}
+					</ul>
 					<p className="hero-intro">{resumeData.intro}</p>
-					{/* the themes that show this list turn it on in their css */}
+					{/* the themes that show these lists turn them on in their css */}
 					<ul className="hero-contact">
 						<li>
 							<a href={`mailto:${resumeData.email}`}>{resumeData.email}</a>
@@ -153,6 +187,7 @@ const Header = ({ resumeData, theme, onTheme }) => {
 					ref={bars}
 					stops={stops}
 					label="Stops on my journey"
+					voice={theme.voice}
 					onHit={onHit}
 				/>
 			</header>

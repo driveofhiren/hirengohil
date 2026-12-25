@@ -1,0 +1,577 @@
+/* Windows 8: a Start screen of flat, live tiles. The charms sit on the right
+   edge, and the journey scrolls sideways through its tiles. */
+
+[data-theme='win8'] {
+	--ground: #1d0f52;
+	--paper: #ffffff;
+	--ink: #ffffff;
+	--ink-soft: #d9d3f2;
+	--line: #5b4a9c;
+	--accent: #ffffff;
+	--accent-hover: #ffd23e;
+	--on-accent: #1d0f52;
+	--nav-bg: #0b0b0b;
+	--nav-solid: #0b0b0b;
+	--bar-ink: #ffffff;
+	--hit: brightness(1.3);
+
+	--c0: #1b66c9;
+	--c1: #0f7b34;
+	--c2: #b5410b;
+	--c3: #7a3db8;
+	--c4: #00707f;
+	--c5: #bf1a5a;
+	--c6: #8a5600;
+	--c7: #a4262c;
+	--c8: #2456c7;
+	--c9: #00695c;
+	--t1: var(--c5);
+	--t2: var(--c0);
+	--t3: var(--c1);
+	--t4: var(--c3);
+	--t1-ink: #ffffff;
+	--t2-ink: #ffffff;
+	--t3-ink: #ffffff;
+	--t4-ink: #ffffff;
+
+	--music: #00606d;
+	--music-ink: #ffffff;
+	--music-well: #003038;
+	--contact: #b5410b;
+	--contact-ink: #ffffff;
+
+	--display: 'Segoe UI Light', 'Segoe UI', 'Open Sans', system-ui, sans-serif;
+	--body: 'Segoe UI', 'Open Sans', system-ui, sans-serif;
+	--heavy: 300;
+	--tracking: -0.03em;
+	--radius: 0px;
+	--view: 100vw;
+}
+
+[data-theme='win8']
+	:is(
+		.tile h3,
+		.stop h3,
+		.list-title,
+		.certs-title,
+		.set-title h3,
+		.skills h3,
+		.videos h3
+	) {
+	font-family: var(--body);
+	font-weight: 400;
+}
+
+/* the thin swirl on the Start screen */
+[data-theme='win8'] body {
+	background:
+		repeating-radial-gradient(
+				circle at 88% 118%,
+				transparent 0 7rem,
+				rgba(160, 130, 255, 0.13) 7rem 7.125rem
+			)
+			fixed,
+		var(--ground);
+}
+
+[data-theme='win8'] .button {
+	border-radius: 0;
+	font-weight: 400;
+}
+
+[data-theme='win8'] .button:not(.button-quiet) {
+	color: #1d0f52;
+}
+
+[data-theme='win8'] .button-quiet:hover {
+	color: #1d0f52;
+}
+
+[data-theme='win8'] .theme-panel {
+	--ink: #1b1b1b;
+	--ink-soft: #4a4a4a;
+	--line: #cccccc;
+	--accent: #1d0f52;
+}
+
+[data-theme='win8'] .hero {
+	overflow: visible;
+}
+
+[data-theme='win8'] .hero h1 {
+	margin-left: -0.05em;
+	line-height: 1;
+	letter-spacing: -0.045em;
+}
+
+[data-theme='win8'] .hero-role {
+	font-weight: 400;
+}
+
+/* Tiles that slide up to say more */
+[data-theme='win8'] .bars {
+	align-items: stretch;
+	pointer-events: auto;
+}
+
+[data-theme='win8'] .bar {
+	position: relative;
+	left: auto;
+	flex: none;
+	width: auto;
+	height: auto;
+	overflow: hidden;
+	background: var(--color);
+	text-align: left;
+	transition: transform 0.12s;
+	animation: tile-in 0.7s cubic-bezier(0.1, 0.9, 0.2, 1) backwards;
+	animation-delay: calc(var(--i) * 40ms);
+}
+
+@keyframes tile-in {
+	from {
+		opacity: 0;
+		transform: translateX(8rem);
+	}
+}
+
+[data-theme='win8'] .bar-fill {
+	display: none;
+}
+
+[data-theme='win8'] .bar:hover {
+	box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.55);
+}
+
+[data-theme='win8'] .bar:active {
+	transform: scale(0.96);
+}
+
+[data-theme='win8'] .bar:focus-visible {
+	outline: 3px solid #ffffff;
+	outline-offset: 2px;
+}
+
+[data-theme='win8'] :is(.bar-icon, .bar-brief) {
+	position: absolute;
+	inset: 0 0 1.75rem;
+	display: grid;
+	place-items: center;
+	transition: transform 0.45s cubic-bezier(0.1, 0.9, 0.2, 1);
+}
+
+[data-theme='win8'] .bar-icon svg {
+	width: 2.5rem;
+	height: 2.5rem;
+}
+
+[data-theme='win8'] .bar-brief {
+	place-items: start;
+	padding: 0.625rem 0.75rem;
+	font-size: 1rem;
+	line-height: 1.25;
+	transform: translateY(130%);
+}
+
+[data-theme='win8'] .bar:is(:hover, :focus-visible, .is-hit) .bar-icon {
+	transform: translateY(-120%);
+}
+
+[data-theme='win8'] .bar:is(:hover, :focus-visible, .is-hit) .bar-brief {
+	transform: none;
+}
+
+[data-theme='win8'] :is(.bar-name, .bar-note) {
+	position: absolute;
+	inset: auto auto 0.5rem 0.75rem;
+	display: block;
+	font-size: 0.875rem;
+	font-weight: 400;
+	line-height: 1.2;
+}
+
+[data-theme='win8'] .bar-note {
+	left: auto;
+	right: 0.75rem;
+}
+
+@media (min-width: 901px) {
+	/* the charms */
+	[data-theme='win8'] {
+		--nav: 0rem;
+		--charms: 6rem;
+		--view: calc(100vw - var(--charms));
+	}
+
+	[data-theme='win8'] body {
+		padding-right: var(--charms);
+	}
+
+	[data-theme='win8'] .masthead {
+		display: block;
+	}
+
+	[data-theme='win8'] .nav {
+		position: fixed;
+		inset: 0 0 0 auto;
+		z-index: 30;
+		flex-direction: column;
+		justify-content: center;
+		gap: 0.5rem;
+		width: var(--charms);
+		height: auto;
+		padding: 0;
+	}
+
+	[data-theme='win8'] .nav-name {
+		display: none;
+	}
+
+	[data-theme='win8'] .nav-links {
+		flex-direction: column;
+		gap: 0;
+		width: 100%;
+	}
+
+	[data-theme='win8'] .nav-links a {
+		display: grid;
+		justify-items: center;
+		gap: 0.375rem;
+		padding: clamp(0.5rem, 1.7vh, 1rem) 0;
+		font-size: 0.8125rem;
+		font-weight: 400;
+	}
+
+	[data-theme='win8'] .nav-links a:is(:hover, [aria-current]) {
+		background: #3b2a86;
+		color: #ffffff;
+		text-decoration: none;
+	}
+
+	[data-theme='win8'] .nav-icon {
+		display: block;
+		width: 1.5rem;
+		height: 1.5rem;
+	}
+
+	[data-theme='win8'] .theme-toggle {
+		margin: 0;
+	}
+
+	[data-theme='win8'] .theme-panel {
+		position: fixed;
+		top: 50%;
+		right: calc(var(--charms) + 0.75rem);
+		transform: translateY(-50%);
+		max-height: calc(100vh - 2rem);
+	}
+
+	[data-theme='win8'] .hero {
+		display: grid;
+		grid-template-columns: minmax(0, 23rem) minmax(0, 1fr);
+		grid-template-rows: auto auto auto auto minmax(0, 1fr);
+		column-gap: clamp(2rem, 4vw, 4rem);
+		height: auto;
+		min-height: 100vh;
+		padding: clamp(1.5rem, 5vh, 3.5rem) var(--gutter) clamp(1.5rem, 5vh, 3rem);
+	}
+
+	[data-theme='win8'] .hero-text {
+		display: contents;
+	}
+
+	[data-theme='win8'] .hero h1 {
+		grid-area: 1 / 1 / 2 / 3;
+		margin-bottom: clamp(1rem, 4vh, 2.5rem);
+		font-size: clamp(4rem, min(9vw, 17vh), 9rem);
+		white-space: nowrap;
+	}
+
+	[data-theme='win8'] .hero h1 span {
+		display: inline;
+	}
+
+	[data-theme='win8'] .hero-role {
+		margin: 0;
+		line-height: 1.25;
+	}
+
+	[data-theme='win8'] .bars {
+		position: relative;
+		inset: auto;
+		grid-area: 2 / 2 / 6 / 3;
+		display: grid;
+		grid-template-columns: repeat(8, minmax(0, 1fr));
+		grid-auto-rows: minmax(7.5rem, 1fr);
+		gap: 0.5rem;
+		min-height: 24rem;
+		max-height: 34rem;
+	}
+
+	[data-theme='win8'] .bar {
+		grid-column: span 2;
+	}
+
+	[data-theme='win8'] .bar:is(:nth-child(3), :nth-child(4)) {
+		grid-column: span 4;
+	}
+}
+
+@media (max-width: 900px) {
+	[data-theme='win8'] .nav {
+		color: #ffffff;
+	}
+
+	[data-theme='win8'] .nav-links a:hover {
+		color: #ffd23e;
+	}
+
+	[data-theme='win8'] .bars {
+		display: grid;
+		grid-template-columns: repeat(6, minmax(0, 1fr));
+		grid-auto-rows: 6.5rem;
+		flex: none;
+		gap: 0.375rem;
+		max-height: none;
+		margin: 0;
+		padding: 0 var(--gutter) 2.5rem;
+	}
+
+	[data-theme='win8'] .bar {
+		grid-column: span 2;
+	}
+
+	[data-theme='win8'] .bar:is(:nth-child(1), :nth-child(7)) {
+		grid-column: span 4;
+	}
+
+	[data-theme='win8'] .bar-note {
+		inset: 0.375rem 0.5rem auto auto;
+	}
+
+	[data-theme='win8'] .bar-name {
+		left: 0.5rem;
+		font-size: 0.8125rem;
+	}
+
+	[data-theme='win8'] .bar-brief {
+		padding: 1.5rem 0.5rem 0;
+		font-size: 0.875rem;
+	}
+}
+
+/* Journey: tiles, one after the other */
+[data-theme='win8'] .stop-year {
+	margin-bottom: 0.625rem;
+	font-size: 2.5rem;
+	font-weight: 300;
+}
+
+[data-theme='win8'] .stop-card {
+	--ink-soft: #ffffff;
+	--accent: #ffffff;
+	position: relative;
+	padding: 1.25rem 1.375rem 1rem;
+	background: var(--color);
+	color: #ffffff;
+}
+
+[data-theme='win8'] .stop-icon {
+	display: block;
+	margin-bottom: 1.25rem;
+}
+
+[data-theme='win8'] .stop-icon svg {
+	display: block;
+	width: 3rem;
+	height: 3rem;
+}
+
+[data-theme='win8'] .stop h3 {
+	font-size: 1.5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	[data-theme='win8'] .journey {
+		--card: min(23rem, 100vw - 3.5rem);
+		--gap: clamp(1rem, 2.5vw, 2.25rem);
+		--tail: max(var(--gutter), 65vw - var(--card));
+		--all: calc(
+			var(--gutter) + 10 * var(--card) + 9 * var(--gap) + var(--tail)
+		);
+		max-width: none;
+		height: calc(100vh + 10 * (var(--card) + var(--gap)));
+		padding: 0;
+	}
+
+	[data-theme='win8'] .journey-view {
+		position: sticky;
+		top: var(--nav);
+		height: calc(100vh - var(--nav));
+		height: calc(100svh - var(--nav));
+		overflow: clip;
+	}
+
+	[data-theme='win8'] .journey-head {
+		margin: 0;
+		padding: clamp(1rem, 5vh, 3.5rem) var(--gutter) 0;
+	}
+
+	[data-theme='win8'] .journey-head p {
+		font-size: 1rem;
+	}
+
+	[data-theme='win8'] .journey h2 {
+		margin-bottom: 0.5rem;
+		font-size: clamp(2.25rem, 5vw, 4rem);
+	}
+
+	[data-theme='win8'] .stops {
+		position: absolute;
+		top: clamp(12.5rem, 34vh, 19rem);
+		bottom: 1.75rem;
+		left: 0;
+		display: flex;
+		gap: var(--gap);
+		width: var(--all);
+		padding: 0 var(--tail) 0 var(--gutter);
+		transform: translateX(calc(var(--p, 0) * (var(--view) - var(--all))));
+	}
+
+	[data-theme='win8'] .stop {
+		flex: none;
+		display: flex;
+		flex-direction: column;
+		width: var(--card);
+		min-height: 0;
+	}
+
+	[data-theme='win8'] .stop-card {
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		transition: transform 0.6s cubic-bezier(0.1, 0.9, 0.2, 1);
+	}
+
+	/* tiles further on wait a little lower */
+	[data-theme='win8'] .stop:not([data-reached]) .stop-card {
+		transform: translateY(1.5rem);
+	}
+
+	/* the thick scroll bar along the bottom */
+	[data-theme='win8'] .journey-view::after {
+		content: '';
+		position: absolute;
+		bottom: 0;
+		left: calc(var(--p, 0) * 84%);
+		width: 16%;
+		height: 0.625rem;
+		background: #a79be0;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) and (max-width: 900px) {
+	[data-theme='win8'] .stops {
+		top: 17.5rem;
+	}
+
+	[data-theme='win8'] .stop-icon {
+		display: none;
+	}
+
+	[data-theme='win8'] .stop-year {
+		font-size: 1.75rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	[data-theme='win8'] .stops {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+		gap: 2rem 0.5rem;
+	}
+
+	[data-theme='win8'] .stop-card {
+		min-height: calc(100% - 3.125rem);
+	}
+
+	[data-theme='win8'] .bar {
+		animation: none;
+	}
+}
+
+/* Projects: tiles of three sizes */
+[data-theme='win8'] .tiles {
+	gap: 0.5rem;
+}
+
+[data-theme='win8'] .tile {
+	min-height: clamp(13rem, 20vw, 18rem);
+	transition: transform 0.15s;
+}
+
+[data-theme='win8'] .tile .tech {
+	opacity: 1;
+}
+
+[data-theme='win8'] a.tile:hover {
+	box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.55);
+}
+
+[data-theme='win8'] a.tile:active {
+	transform: scale(0.985);
+}
+
+[data-theme='win8'] .rows {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 0.5rem;
+}
+
+[data-theme='win8'] .rows li {
+	display: grid;
+}
+
+[data-theme='win8'] .rows li .project-row {
+	grid-template-columns: minmax(0, 1fr) 1.25rem;
+	grid-template-rows: auto 1fr auto;
+	gap: 0.375rem 1rem;
+	padding: 1rem;
+	border: 0;
+	background: #35248a;
+}
+
+[data-theme='win8'] .project-row > :not(svg) {
+	grid-column: 1;
+}
+
+[data-theme='win8'] .project-row svg {
+	grid-area: 1 / 2;
+}
+
+[data-theme='win8'] .project-row:hover {
+	background: #4a36ad;
+}
+
+[data-theme='win8'] .project-row:hover :is(h4, svg) {
+	color: #ffffff;
+}
+
+[data-theme='win8'] :is(.peek, .sheet) {
+	gap: 0.5rem;
+}
+
+@media (max-width: 900px) {
+	[data-theme='win8'] .rows {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 480px) {
+	[data-theme='win8'] .rows {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	[data-theme='win8'] .rows h4 {
+		overflow-wrap: anywhere;
+	}
+}

@@ -262,7 +262,8 @@ h4 {
 	color: var(--hero-soft);
 }
 
-.hero-contact {
+.hero-contact,
+.hero-stats {
 	display: none;
 }
 
@@ -281,7 +282,10 @@ h4 {
 	color: var(--on-accent);
 	font-weight: 600;
 	text-decoration: none;
-	transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+	transition:
+		background-color 0.15s,
+		border-color 0.15s,
+		color 0.15s;
 }
 
 .button:hover {
@@ -387,7 +391,9 @@ h4 {
 }
 
 .bar.is-hit .bar-fill {
-	animation: hit 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), glow 0.7s ease-out;
+	animation:
+		hit 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+		glow 0.7s ease-out;
 }
 
 .bar-note {
@@ -401,9 +407,12 @@ h4 {
 	text-align: center;
 }
 
-/* only some themes have room for these two */
+/* only some themes have room for these */
+.bar-icon,
 .bar-name,
-.bar-brief {
+.bar-brief,
+.nav-icon,
+.stop-icon {
 	display: none;
 }
 
@@ -422,6 +431,15 @@ h4 {
 @keyframes glow {
 	from {
 		filter: var(--hit);
+	}
+}
+
+@keyframes poke {
+	30% {
+		transform: scale(0.82);
+	}
+	65% {
+		transform: scale(1.14);
 	}
 }
 
@@ -1184,15 +1202,19 @@ a.tile:hover svg,
 	top: calc(100% + 0.5rem);
 	right: -0.625rem;
 	z-index: 20;
-	width: 38rem;
+	width: 46rem;
+	min-width: 0;
+	max-height: calc(100vh - var(--nav) - 1.5rem);
 	margin: 0;
-	padding: 1.125rem;
+	padding: 0 1.125rem 1.125rem;
 	border: 1px solid var(--line);
 	border-radius: max(var(--radius), 0.5rem);
 	background: var(--paper);
 	color: var(--ink);
 	font-family: var(--body);
 	box-shadow: 0 12px 40px rgba(10, 15, 30, 0.22);
+	overflow-y: auto;
+	overscroll-behavior: contain;
 }
 
 .theme-legend {
@@ -1205,13 +1227,20 @@ a.tile:hover svg,
 
 .theme-options {
 	display: grid;
-	grid-template-columns: repeat(4, 1fr);
-	gap: 1rem;
+	grid-template-columns: repeat(6, 1fr);
+	gap: 0.875rem;
+}
+
+.theme-group {
+	margin: 1.125rem 0 0.5rem;
+	font-size: 0.875rem;
+	font-weight: 600;
+	color: var(--ink-soft);
 }
 
 .theme-option {
 	position: relative;
-	font-size: 0.9375rem;
+	font-size: 0.875rem;
 	font-weight: 500;
 	line-height: 1.3;
 	text-align: center;
@@ -1236,18 +1265,53 @@ a.tile:hover svg,
 }
 
 input:checked + .theme-thumb {
-	box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--ink);
+	box-shadow:
+		0 0 0 2px var(--paper),
+		0 0 0 4px var(--ink);
 }
 
 input:focus-visible + .theme-thumb {
-	box-shadow: 0 0 0 2px var(--paper), 0 0 0 5px var(--accent);
+	box-shadow:
+		0 0 0 2px var(--paper),
+		0 0 0 5px var(--accent);
+}
+
+/* what this theme is, and a button for people who can't choose */
+.theme-foot {
+	position: sticky;
+	top: 0;
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem 1rem;
+	margin: 0 -1.125rem;
+	padding: 0.75rem 1.125rem;
+	border-bottom: 1px solid var(--line);
+	background: var(--paper);
 }
 
 .theme-note {
-	margin-top: 1rem;
 	font-size: 0.9375rem;
-	color: var(--ink-soft);
-	text-align: center;
+	line-height: 1.35;
+}
+
+.theme-surprise {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.4375rem 0.875rem;
+	border: 1px solid currentColor;
+	border-radius: min(var(--radius), 999px);
+	background: none;
+	font-size: 0.9375rem;
+	font-weight: 600;
+}
+
+.theme-surprise:hover {
+	background: var(--ink);
+	color: var(--paper);
 }
 
 /* Smaller screens */
@@ -1383,10 +1447,16 @@ input:focus-visible + .theme-thumb {
 		right: 0.5rem;
 		left: 0.5rem;
 		width: auto;
-		padding: 0.875rem;
+		padding: 0 0.875rem 0.875rem;
+	}
+
+	.theme-foot {
+		margin: 0 -0.875rem;
+		padding: 0.625rem 0.875rem;
 	}
 
 	.theme-options {
+		grid-template-columns: repeat(3, 1fr);
 		gap: 0.75rem 0.625rem;
 	}
 

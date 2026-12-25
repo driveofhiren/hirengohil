@@ -1,0 +1,580 @@
+/* Windows 7: Aero glass. The stops are previews in the Alt+Tab row, and the
+   journey is ten windows that snap to the sides of the screen. */
+
+[data-theme='win7'] {
+	--wall: url('./art/win7.webp');
+	--ground: #1d79c4;
+	--paper: #ffffff;
+	--ink: #14202e;
+	--ink-soft: #46566a;
+	--line: #cddbea;
+	--accent: #0b5cad;
+	--accent-hover: #0b5cad;
+	--on-accent: #ffffff;
+	--nav-bg:
+		linear-gradient(
+			rgba(255, 255, 255, 0.26),
+			rgba(255, 255, 255, 0.05) 48%,
+			transparent 50%
+		),
+		rgba(9, 34, 64, 0.82);
+	--nav-solid: #1b4f86;
+
+	--display: 'Segoe UI', 'Open Sans', system-ui, sans-serif;
+	--body: 'Segoe UI', 'Open Sans', system-ui, sans-serif;
+	--radius: 8px;
+	--cap: 2.125rem;
+	--edge: 7px;
+	--frame: 1px solid rgba(8, 28, 52, 0.75);
+	--glass:
+		linear-gradient(
+			115deg,
+			rgba(255, 255, 255, 0.65),
+			rgba(255, 255, 255, 0.12) 22%,
+			rgba(255, 255, 255, 0.35) 34%,
+			rgba(255, 255, 255, 0.1) 55%,
+			rgba(255, 255, 255, 0.4) 90%
+		),
+		rgba(122, 178, 226, 0.55);
+	--shadow:
+		inset 0 0 0 1px rgba(255, 255, 255, 0.65),
+		0 0.75rem 2rem rgba(0, 14, 40, 0.5);
+	--buttons: url('./art/win7-buttons.svg');
+	--buttons-w: 6.75rem;
+}
+
+/* the white page inside the glass */
+[data-theme='win7']
+	:is(.hero-text, .journey-head, .stop-card, .section:not(.journey)) {
+	background:
+		linear-gradient(var(--paper), var(--paper)) var(--edge) var(--cap) /
+			calc(100% - 2 * var(--edge)) calc(100% - var(--cap) - var(--edge))
+			no-repeat,
+		linear-gradient(rgba(12, 40, 72, 0.7), rgba(12, 40, 72, 0.7))
+			calc(var(--edge) - 1px) calc(var(--cap) - 1px) /
+			calc(100% - 2 * var(--edge) + 2px)
+			calc(100% - var(--cap) - var(--edge) + 2px) no-repeat,
+		var(--glass);
+	-webkit-backdrop-filter: blur(10px) saturate(1.3);
+	backdrop-filter: blur(10px) saturate(1.3);
+}
+
+/* titles glow so they read on any wallpaper */
+[data-theme='win7'] h2,
+[data-theme='win7'] .hero-text::before,
+[data-theme='win7'] .stop-year {
+	color: #0b1622;
+	font-weight: 400;
+	text-shadow:
+		0 0 10px #ffffff,
+		0 0 8px #ffffff,
+		0 0 6px #ffffff,
+		0 0 4px #ffffff;
+}
+
+[data-theme='win7'] .hero-text::before {
+	content: 'Welcome';
+}
+
+[data-theme='win7'] :is(h2, .hero-text)::after {
+	right: 0.375rem;
+	background-position: right top;
+}
+
+[data-theme='win7'] :is(.button, .theme-surprise) {
+	padding: 0.4375rem 1.25rem;
+	border: 1px solid #707070;
+	border-radius: 3px;
+	background: linear-gradient(#f4f4f4, #ebebeb 49%, #dddddd 50%, #cfcfcf);
+	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.85);
+	color: #14202e;
+	font-weight: 400;
+}
+
+[data-theme='win7'] :is(.button, .theme-surprise):hover {
+	border-color: #3c7fb1;
+	background: linear-gradient(#eaf6fd, #d9f0fc 49%, #bee6fd 50%, #a7d9f5);
+	color: #14202e;
+}
+
+[data-theme='win7'] .hero h1 {
+	margin: 0;
+	color: #0b4a8c;
+	font-size: clamp(3rem, min(7vw, 12vh), 6rem);
+	font-weight: 300;
+	line-height: 0.98;
+	letter-spacing: -0.045em;
+}
+
+[data-theme='win7'] .hero h1 span {
+	display: inline;
+}
+
+[data-theme='win7'] .hero-role {
+	margin-top: 1rem;
+	color: #14202e;
+	font-size: 1.25rem;
+}
+
+[data-theme='win7'] :is(.hero-intro, .hero-hint) {
+	color: var(--ink-soft);
+}
+
+[data-theme='win7'] .play {
+	color: var(--ink);
+}
+
+/* Alt+Tab: ten previews on dark glass */
+[data-theme='win7'] .bars {
+	position: relative;
+	inset: auto;
+	display: grid;
+	grid-template-columns: repeat(10, minmax(0, 1fr));
+	gap: 0.5rem;
+	width: min(100% - 2rem, 76rem);
+	margin: 0 auto;
+	padding: 1rem;
+	border: var(--frame);
+	border-radius: 10px;
+	background: var(--glass);
+	-webkit-backdrop-filter: blur(10px);
+	backdrop-filter: blur(10px);
+	box-shadow: var(--shadow);
+}
+
+[data-theme='win7'] .bar {
+	--kind: #2f7fd0;
+	padding: 0.5rem;
+	border: 1px solid transparent;
+	border-radius: 5px;
+	color: #0b1622;
+}
+
+[data-theme='win7'] .bar-study {
+	--kind: #2f9d52;
+}
+[data-theme='win7'] .bar-freelance {
+	--kind: #d2691c;
+}
+[data-theme='win7'] .bar-volunteer {
+	--kind: #8b4cc0;
+}
+
+[data-theme='win7'] .bar:is(:hover, :focus) {
+	border-color: rgba(255, 255, 255, 0.9);
+	background: linear-gradient(
+		rgba(255, 255, 255, 0.75),
+		rgba(255, 255, 255, 0.3)
+	);
+	box-shadow: 0 0 0.75rem rgba(140, 220, 255, 0.9);
+}
+
+[data-theme='win7'] .bar-fill {
+	width: 100%;
+	height: auto;
+	aspect-ratio: 4 / 3;
+	border: 1px solid #1d3a58;
+	border-radius: 3px;
+	background:
+		linear-gradient(#b9d7f1, #8ebbe4) top / 100% 16% no-repeat,
+		linear-gradient(160deg, #ffffff 30%, #dbe9f7);
+	box-shadow: 0 3px 8px rgba(0, 20, 50, 0.4);
+}
+
+[data-theme='win7'] .bar-icon {
+	width: 100%;
+	height: 100%;
+	padding-top: 12%;
+	color: var(--kind);
+}
+
+[data-theme='win7'] .bar-icon svg {
+	width: 38%;
+	height: auto;
+}
+
+[data-theme='win7'] .bar-name {
+	margin-top: 0.5rem;
+}
+
+@media (min-width: 901px) {
+	[data-theme='win7'] .hero {
+		display: grid;
+		align-content: space-evenly;
+		gap: 1.25rem;
+		height: auto;
+		min-height: calc(100vh - var(--bar));
+		padding: 1.25rem 0;
+		overflow: visible;
+	}
+
+	[data-theme='win7'] .hero-text {
+		width: min(100% - 2rem, 60rem);
+		margin: 0 auto;
+	}
+}
+
+/* Taskbar */
+[data-theme='win7'] .nav {
+	border-top: 1px solid rgba(255, 255, 255, 0.5);
+	color: #ffffff;
+	-webkit-backdrop-filter: blur(12px);
+	backdrop-filter: blur(12px);
+}
+
+[data-theme='win7'] .start-button {
+	position: relative;
+	width: 3.25rem;
+	height: 3.25rem;
+	margin: -0.375rem 0.25rem 0 0.375rem;
+	border-radius: 50%;
+	background:
+		radial-gradient(
+			circle at 50% 18%,
+			rgba(255, 255, 255, 0.95),
+			transparent 42%
+		),
+		radial-gradient(circle at 50% 92%, #7fe0ff, transparent 55%),
+		radial-gradient(#2f8ad8, #0c3f7e 70%);
+	box-shadow:
+		0 0 0 1px #0a2748,
+		0 0 0.5rem rgba(0, 0, 0, 0.6);
+}
+
+[data-theme='win7'] .start-button:is(:hover, [aria-expanded='true']) {
+	box-shadow:
+		0 0 0 1px #0a2748,
+		0 0 1rem #8fe6ff;
+	filter: brightness(1.15);
+}
+
+[data-theme='win7'] .start-flag {
+	width: 1.5rem;
+	height: 1.375rem;
+	transform: rotate(4deg) skewY(-7deg);
+	filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.5));
+}
+
+[data-theme='win7'] .start-flag i:nth-child(1) {
+	border-radius: 3px 1px;
+	background: #f25a29;
+}
+[data-theme='win7'] .start-flag i:nth-child(2) {
+	border-radius: 1px 3px;
+	background: #8cc63f;
+}
+[data-theme='win7'] .start-flag i:nth-child(3) {
+	border-radius: 1px 3px;
+	background: #4fb8f0;
+}
+[data-theme='win7'] .start-flag i:nth-child(4) {
+	border-radius: 3px 1px;
+	background: #fdc331;
+}
+
+[data-theme='win7'] .nav-links a {
+	height: 2.375rem;
+	border: 1px solid rgba(0, 12, 30, 0.6);
+	border-radius: 3px;
+	background: linear-gradient(
+		rgba(255, 255, 255, 0.16),
+		rgba(255, 255, 255, 0.05)
+	);
+	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+	text-shadow: 0 1px 2px #06203c;
+}
+
+[data-theme='win7'] .nav-links a:is(:hover, [aria-current]) {
+	background: radial-gradient(
+		circle at 50% 110%,
+		#bff1ff,
+		rgba(120, 200, 255, 0.35) 70%
+	);
+	color: #06203c;
+	text-shadow: none;
+}
+
+[data-theme='win7'] .theme-toggle:is(:hover, [aria-expanded='true']) {
+	background: rgba(255, 255, 255, 0.3);
+	color: #ffffff;
+}
+
+[data-theme='win7'] .clock {
+	border-right: 0.875rem solid rgba(255, 255, 255, 0.18);
+	text-shadow: 0 1px 2px #06203c;
+}
+
+[data-theme='win7'] .nav :focus-visible {
+	outline: 2px solid #ffffff;
+	outline-offset: -3px;
+}
+
+[data-theme='win7'] :is(.theme-panel, .start-menu) :focus-visible {
+	outline-color: #0b5cad;
+}
+
+/* The Start menu: white on the left, dark glass on the right */
+[data-theme='win7'] .start-menu {
+	bottom: calc(100% + 0.25rem);
+	left: 0;
+	padding: 0.4375rem;
+	border: var(--frame);
+	border-radius: 8px;
+	background:
+		linear-gradient(rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.05)),
+		#285a8c;
+	box-shadow: var(--shadow);
+}
+
+[data-theme='win7'] .start-menu .start-user {
+	font-size: 1.125rem;
+}
+
+[data-theme='win7'] .avatar {
+	border: 3px solid rgba(255, 255, 255, 0.55);
+	border-radius: 6px;
+}
+
+[data-theme='win7'] .start-main {
+	padding: 0.375rem;
+	border-radius: 5px;
+	background: #ffffff;
+	color: #14202e;
+}
+
+[data-theme='win7'] .start-main svg {
+	color: #1a66b8;
+}
+
+[data-theme='win7'] .start-side {
+	padding: 0.375rem;
+	text-shadow: 0 1px 2px #06203c;
+}
+
+[data-theme='win7'] .start-menu a {
+	border: 1px solid transparent;
+	border-radius: 3px;
+}
+
+[data-theme='win7'] .start-main a:hover {
+	border-color: #aecff7;
+	background: linear-gradient(#f3f9ff, #d5e8fc);
+}
+
+[data-theme='win7'] .start-side a:hover {
+	border-color: rgba(255, 255, 255, 0.45);
+	background: rgba(255, 255, 255, 0.2);
+}
+
+[data-theme='win7'] .start-foot {
+	gap: 0.375rem;
+	padding-top: 0.4375rem;
+}
+
+[data-theme='win7'] .start-foot button {
+	border: 1px solid rgba(0, 12, 30, 0.6);
+	border-radius: 3px;
+	background: linear-gradient(
+		rgba(255, 255, 255, 0.35),
+		rgba(255, 255, 255, 0.1)
+	);
+}
+
+[data-theme='win7'] .start-foot button:hover {
+	background: rgba(255, 255, 255, 0.35);
+}
+
+/* Journey: windows that snap to the left and the right */
+[data-theme='win7'] .journey {
+	overflow: clip;
+}
+
+[data-theme='win7'] .journey-view {
+	width: auto;
+	margin-bottom: 0;
+	padding: 0 0.5rem;
+	border: 0;
+	background: none;
+	box-shadow: none;
+}
+
+[data-theme='win7'] .journey-head {
+	position: relative;
+	width: min(100% - 1rem, 44rem);
+	margin: 0 auto 2rem;
+	padding: calc(var(--cap) + 1rem) 1.5rem 1.375rem;
+	border: var(--frame);
+	border-radius: var(--radius);
+	box-shadow: var(--shadow);
+}
+
+[data-theme='win7'] .stop {
+	margin-bottom: 1.5rem;
+}
+
+[data-theme='win7'] .stop-card {
+	position: relative;
+	padding: calc(var(--cap) + 1.125rem) 1.625rem 1.375rem;
+	border: var(--frame);
+	border-radius: var(--radius);
+	box-shadow: var(--shadow);
+}
+
+[data-theme='win7'] .stop-year {
+	position: absolute;
+	top: 0;
+	left: 2.5rem;
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	height: var(--cap);
+	font-size: 1rem;
+}
+
+[data-theme='win7'] .stop-icon {
+	position: absolute;
+	top: 0;
+	left: 0.75rem;
+	display: flex;
+	align-items: center;
+	height: var(--cap);
+	color: #0b4a8c;
+}
+
+[data-theme='win7'] .stop h3 {
+	color: #0b4a8c;
+	font-size: 1.375rem;
+	font-weight: 400;
+}
+
+@media (min-width: 901px) {
+	[data-theme='win7'] .stop {
+		width: 58%;
+		transition:
+			transform 0.7s cubic-bezier(0.2, 0.9, 0.2, 1),
+			opacity 0.7s;
+	}
+
+	[data-theme='win7'] .stop:nth-child(even) {
+		margin-left: auto;
+	}
+
+	/* on their way to the side they belong to */
+	[data-theme='win7'] .stop:not([data-reached]) {
+		transform: translateX(20%) scale(0.96);
+	}
+
+	[data-theme='win7'] .stop:nth-child(even):not([data-reached]) {
+		transform: translateX(-20%) scale(0.96);
+	}
+
+	/* the next one starts beside the end of the last */
+	[data-theme='win7'] .stop + .stop {
+		margin-top: -1.5rem;
+	}
+}
+
+/* Projects: the pale blue selection */
+[data-theme='win7'] .tiles {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0.75rem;
+}
+
+[data-theme='win7'] .tiles li:nth-child(n) {
+	grid-column: auto;
+}
+
+[data-theme='win7'] .tiles li:nth-child(n) .tile {
+	border: 1px solid #b8d0e8;
+	border-radius: 4px;
+	background: linear-gradient(#ffffff, #eaf3fc);
+}
+
+[data-theme='win7'] .tiles li:nth-child(n) a.tile:hover {
+	border-color: #7da2ce;
+	background: linear-gradient(#e6f2ff, #c1dcfc);
+	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.8);
+}
+
+[data-theme='win7']
+	:is(
+		.tile h3,
+		.list-title,
+		.certs-title,
+		.skills h3,
+		.videos h3,
+		.set-title h3
+	) {
+	color: #0b4a8c;
+	font-weight: 400;
+}
+
+[data-theme='win7'] .rows li .project-row {
+	padding: 0.75rem 0.5rem;
+}
+
+[data-theme='win7'] .project-row:hover {
+	background: linear-gradient(#f3f9ff, #d5e8fc);
+}
+
+[data-theme='win7'] :is(.peek, .sheet) .art {
+	border: 1px solid #b8d0e8;
+	border-radius: 3px;
+}
+
+[data-theme='win7'] .section.music-grid {
+	--paper: linear-gradient(170deg, #174a78, #0a2440 55%, #04101f);
+	--ink: #ffffff;
+	--ink-soft: #cfe0f2;
+	background:
+		var(--paper) var(--edge) var(--cap) / calc(100% - 2 * var(--edge))
+			calc(100% - var(--cap) - var(--edge)) no-repeat,
+		var(--glass);
+	color: #ffffff;
+}
+
+[data-theme='win7'] .music .videos h3 {
+	color: #ffffff;
+}
+
+[data-theme='win7'] .music .expand {
+	color: #14202e;
+}
+
+@media (max-width: 900px) {
+	[data-theme='win7'] .bars {
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+		gap: 0.25rem;
+		width: calc(100% - 1rem);
+		margin-bottom: 2rem;
+		padding: 0.5rem;
+	}
+
+	[data-theme='win7'] .bar {
+		padding: 0.25rem 0;
+	}
+
+	[data-theme='win7'] .bar-name {
+		font-size: 0.6875rem;
+	}
+
+	[data-theme='win7'] .bar :is(.bar-fill, .bar-icon) {
+		width: 86%;
+	}
+
+	[data-theme='win7'] .tiles {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (max-width: 360px) {
+	[data-theme='win7'] .bar-name {
+		display: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	[data-theme='win7'] .stop {
+		transition: none;
+	}
+}
