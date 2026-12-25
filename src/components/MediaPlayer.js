@@ -93,7 +93,7 @@ const MediaPlayer = ({ tracks, artist }) => {
 	// Spotify's script did not load: show its plain player instead
 	const [plain, setPlain] = useState(false)
 	const slot = useRef(null)
-	const spotify = useRef({ player: null, ready: false, uri: null, tries: 0 })
+	const spotify = useRef({ player: null, turn: 0, tries: 0 })
 	const nudge = useRef(0)
 	const finish = useRef(null)
 
@@ -101,41 +101,44 @@ const MediaPlayer = ({ tracks, artist }) => {
 	const playing = status === 'playing'
 	const full = length || toSeconds(track.time)
 
-	useEffect(() => {
+	const remove = () => {
 		const s = spotify.current
-		return () => {
+		s.turn += 1
+		s.player?.destroy()
+		s.player = null
+	}
+
+	useEffect(
+		() => () => {
 			clearTimeout(nudge.current)
-			s.gone = true
-			try {
-				s.player?.destroy()
-			} catch (e) {
-				// it is already off the page
-			}
-		}
-	}, [])
+			remove()
+		},
+		[]
+	)
 
 	// Spotify can miss a "play" that comes while it is still fetching the song, so
 	// it is asked again when it reports back, a few times at most.
 	const ask = () => {
 		const s = spotify.current
-		if (!s.ready || s.tries < 1) return
+		if (s.tries < 1) return
 		s.tries -= 1
 		s.player.play()
 	}
 
 	const onUpdate = ({ data }) => {
 		const s = spotify.current
-		// a last word about the song before this one
-		if (data.playingURI && data.playingURI === s.before) return
-		const waiting = data.isPaused && !data.isBuffering
-		if (waiting) ask()
 		// until the song is there, the numbers are all nought
-		if (!data.duration) return
+		if (!data.duration) {
+			if (!data.isBuffering) ask()
+			return
+		}
+		const resting = data.isPaused && !data.isBuffering
+		if (resting) ask()
 		const now = data.position / 1000
 		const end = data.duration / 1000
 		// Spotify does not say that a song is over: it stops at the end, or goes
 		// back to the start.
-		const over = now > end - 0.4 || (waiting && now < 1 && s.last > end - 2.5)
+		const over = now > end - 0.4 || (resting && now < 1 && s.last > end - 2.5)
 		s.last = now
 		if (over) {
 			s.last = 0
@@ -146,7 +149,7 @@ const MediaPlayer = ({ tracks, artist }) => {
 		}
 		setLength(end)
 		setPosition(now)
-		if (waiting) {
+		if (resting) {
 			setStatus((was) =>
 				was === 'playing' || was === 'buffering' ? 'paused' : was
 			)
@@ -158,55 +161,51 @@ const MediaPlayer = ({ tracks, artist }) => {
 		setStatus(data.isBuffering ? 'buffering' : 'playing')
 	}
 
-	const connect = (api) => {
+	// Its own button is there when ours can't start the song. Some phones only
+	// make a sound when the player itself is pressed.
+	const wait = () => {
+		spotify.current.tries = 0
+		clearTimeout(nudge.current)
+		setStatus('waiting')
+	}
+
+	// Each song gets a new player. Loading them all in one would add a step to the
+	// browser's Back button for every song.
+	const connect = (api, uri) => {
 		const s = spotify.current
-		if (s.gone || s.player) return
 		// Spotify swaps this for its frame
 		const seat = document.createElement('div')
 		slot.current.appendChild(seat)
-		const { uri } = s
 		api.createController(seat, { uri, width: '100%', height: 80 }, (player) => {
+			const mine = (listener) => (e) => s.player === player && listener(e)
 			s.player = player
-			player.addListener('ready', () => {
-				s.ready = true
-				// another song was picked in the meantime
-				if (s.uri !== uri) player.loadUri(s.uri)
-				ask()
-			})
-			player.addListener('playback_update', onUpdate)
+			player.addListener('playback_update', mine(onUpdate))
+			player.addListener('error', mine(wait))
+			ask()
 		})
 	}
 
 	const play = (i) => {
 		const s = spotify.current
-		const first = !s.uri
-		const uri = trackUri(tracks[i].url)
 		setAt(i)
 		setPosition(0)
 		setLength(null)
 		if (plain) return
-		s.before = s.uri === uri ? null : s.uri
-		s.uri = uri
-		s.tries = 6
+		remove()
+		const { turn } = s
+		s.tries = 3
 		s.last = 0
 		s.over = false
 		setStatus('loading')
-		// Some phones only start a sound when its own button is pressed.
 		clearTimeout(nudge.current)
-		nudge.current = setTimeout(() => setStatus('waiting'), 9000)
-		if (s.ready) {
-			s.player.loadUri(uri)
-			ask()
-		} else if (first) {
-			loadSpotify()
-				.then(connect)
-				.catch(() => {
-					if (s.gone) return
-					clearTimeout(nudge.current)
-					setPlain(true)
-					setStatus('waiting')
-				})
-		}
+		nudge.current = setTimeout(wait, 9000)
+		loadSpotify()
+			.then((api) => s.turn === turn && connect(api, trackUri(tracks[i].url)))
+			.catch(() => {
+				if (s.turn !== turn) return
+				setPlain(true)
+				wait()
+			})
 	}
 
 	const step = (by) => {
@@ -220,15 +219,17 @@ const MediaPlayer = ({ tracks, artist }) => {
 	const hush = () => {
 		const s = spotify.current
 		s.tries = 0
+		s.last = 0
 		clearTimeout(nudge.current)
-		if (s.ready) s.player.pause()
+		if (length) s.player.pause()
+		// it was still on its way
+		else remove()
 	}
 
 	const stop = () => {
 		if (plain || status === 'ready') return
 		hush()
-		spotify.current.last = 0
-		if (spotify.current.ready) spotify.current.player.seek(0)
+		if (length) spotify.current.player.seek(0)
 		setPosition(0)
 		setStatus('stopped')
 	}
@@ -239,8 +240,10 @@ const MediaPlayer = ({ tracks, artist }) => {
 		if (busy) {
 			hush()
 			setStatus('paused')
-		} else if (status === 'paused' && spotify.current.ready && length) {
+		} else if (length && status === 'paused') {
 			spotify.current.player.resume()
+		} else if (length && status === 'stopped') {
+			spotify.current.player.restart()
 		} else play(at)
 	}
 
