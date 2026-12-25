@@ -239,6 +239,10 @@
 	font-size: 1.25rem;
 }
 
+[data-theme='hr'] .clip-more {
+	--on-well: var(--ink);
+}
+
 [data-theme='hr'] .music-intro p {
 	font-size: 1.0625rem;
 }
@@ -359,25 +363,17 @@
 		grid-template-rows: repeat(2, 11.5rem);
 	}
 
-	[data-theme='hr'] .music-grid:not(.is-compact) {
-		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-		gap: 2rem;
+	[data-theme='hr'] .music-grid {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0.75rem;
 	}
 
-	[data-theme='hr'] .is-compact {
-		display: block;
+	[data-theme='hr'] .videos {
+		margin-top: 1.5rem;
 	}
 
-	[data-theme='hr'] .music-intro {
-		position: static;
-	}
-
-	[data-theme='hr'] .music-peek {
-		margin-top: 0.75rem;
-	}
-
-	[data-theme='hr'] .video {
-		margin-top: 1.25rem;
+	[data-theme='hr'] .clips {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
 	}
 }
 

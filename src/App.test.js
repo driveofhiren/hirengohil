@@ -57,6 +57,18 @@ it('loads one player for the song that is picked, and all when expanded', () => 
 	expect(players()).toBe(resumeData.music.length)
 })
 
+it('shows every video and plays the one that is picked', () => {
+	const clips = root.querySelectorAll('button.clip')
+	expect(clips).toHaveLength(resumeData.videos.length)
+	expect(root.querySelector('.video')).toBeNull()
+	click(clips[2])
+	expect(root.querySelector('.video').src).toContain(
+		`/embed/${resumeData.videos[2].id}?`
+	)
+	click(clips[2])
+	expect(root.querySelector('.video')).toBeNull()
+})
+
 it('turns the journey into a resume', () => {
 	click(button('Read it as a resume'))
 	expect(document.documentElement.dataset.theme).toBe('hr')

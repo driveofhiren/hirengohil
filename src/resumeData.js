@@ -612,6 +612,23 @@ const resumeData = {
 			url: 'https://open.spotify.com/track/5hir7ObuJfhJsRfUk14FvR',
 		},
 	],
+
+	// Every video on the YouTube channel, newest first. The playlist holds the same
+	// videos, so the player can go on to the next one.
+	youtubePlaylist: 'PL1t6M0BZsk-SQUiaJHuA74pafr0Szq2NZ',
+	videos: [
+		{ id: 'vdznU4z02Zc', name: 'NeuroWeave' },
+		{ id: 'rkAI5FGVVW0', name: 'Tanha' },
+		{ id: 'deOqq5G0L8c', name: 'Mahiya' },
+		{ id: 'GpqOtrueFNo', name: 'Masters' },
+		{ id: 'xW0UuiwSzeA', name: 'Tranquil' },
+		{ id: 'VuGeuNiaRNY', name: 'Comfort Chain', by: 'Remix of instupendo' },
+		{ id: 'hlyKmEZdmfA', name: 'Save My Life', by: 'Remix of noll, Highland & Josh Rubin' },
+		{ id: 'B2kL7K8I-ZI', name: 'Ashle' },
+		{ id: 'B_yM-hQAayo', name: 'Osho Wave' },
+		{ id: 'jWZ8grMFX9E', name: 'Houdini' },
+		{ id: '4TsEiFWZyMY', name: 'Ethnic' },
+	],
 }
 
 export default resumeData

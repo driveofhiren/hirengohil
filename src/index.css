@@ -875,14 +875,9 @@ a.tile:hover svg,
 
 .music-grid {
 	display: grid;
-	grid-template-columns: 7fr 5fr;
-	gap: 3rem clamp(2rem, 5vw, 5rem);
+	grid-template-columns: 5fr 7fr;
+	gap: clamp(2.5rem, 4vw, 3.5rem) clamp(2rem, 5vw, 5rem);
 	align-items: start;
-}
-
-.music-intro {
-	position: sticky;
-	top: calc(var(--nav) + 2rem);
 }
 
 .music h2 {
@@ -910,17 +905,9 @@ a.tile:hover svg,
 	outline-color: currentColor;
 }
 
-.video {
-	width: 100%;
-	height: auto;
-	margin-top: 2rem;
-	aspect-ratio: 16 / 9;
-	border-radius: var(--radius);
-	background: var(--music-well);
-}
-
 .tracks {
 	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
 	gap: 0.625rem;
 }
 
@@ -932,8 +919,6 @@ a.tile:hover svg,
 }
 
 .music .expand {
-	grid-column: 1 / -1;
-	justify-self: start;
 	border-color: currentColor;
 	color: inherit;
 }
@@ -942,16 +927,6 @@ a.tile:hover svg,
 	border-color: var(--music-ink);
 	background: var(--music-ink);
 	color: var(--on-music-ink, var(--music));
-}
-
-/* before it is expanded: the names, and the one player that was asked for */
-.is-compact {
-	grid-template-columns: 5fr 7fr;
-	row-gap: 0.5rem;
-}
-
-.is-compact .music-intro {
-	position: static;
 }
 
 .track-names {
@@ -991,8 +966,129 @@ a.tile:hover svg,
 	fill: currentColor;
 }
 
-.is-compact .tracks:not(:empty) {
+.track-names + .tracks:not(:empty) {
 	margin-top: 1rem;
+}
+
+/* Videos: small pictures of all of them, and the player for the one picked */
+.videos {
+	grid-column: 1 / -1;
+}
+
+.videos h3 {
+	margin-bottom: 1rem;
+	font-family: var(--display);
+	font-weight: var(--heavy);
+	font-size: 1.5rem;
+	line-height: 1.2;
+}
+
+.video {
+	display: block;
+	width: min(100%, 112vh);
+	height: auto;
+	margin-bottom: 1.75rem;
+	aspect-ratio: 16 / 9;
+	border-radius: var(--radius);
+	background: var(--music-well);
+}
+
+.clips {
+	display: grid;
+	grid-template-columns: repeat(6, minmax(0, 1fr));
+	gap: 1.25rem 1rem;
+}
+
+.clip {
+	display: block;
+	width: 100%;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	text-align: left;
+	text-decoration: none;
+}
+
+.clip-shot {
+	position: relative;
+	display: grid;
+	place-items: center;
+	aspect-ratio: 16 / 9;
+	margin-bottom: 0.5rem;
+	border-radius: min(var(--radius), 12px);
+	background: var(--music-well);
+	overflow: hidden;
+}
+
+/* YouTube's picture is 4 by 3, with bars that this crops off */
+.clip-shot img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: transform 0.3s;
+}
+
+.clip-shot svg {
+	position: relative;
+	width: 2.25rem;
+	height: 2.25rem;
+	padding: 0.5625rem 0.5rem 0.5625rem 0.625rem;
+	border-radius: 50%;
+	background: rgba(0, 0, 0, 0.72);
+	color: #ffffff;
+	fill: #ffffff;
+	transition: background-color 0.15s;
+}
+
+.clip-more .clip-shot svg {
+	width: 2.5rem;
+	height: 2.5rem;
+	padding: 0;
+	background: none;
+	color: var(--on-well, #ffffff);
+	fill: currentColor;
+}
+
+.clip:hover .clip-shot img {
+	transform: scale(1.06);
+}
+
+.clip:not(.clip-more):hover .clip-shot svg {
+	background-color: #000000;
+}
+
+.clip[aria-pressed='true'] .clip-shot {
+	outline: 3px solid currentColor;
+	outline-offset: 3px;
+}
+
+.clip-name,
+.clip-by {
+	display: block;
+}
+
+.clip-name {
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.clip-name svg {
+	width: 0.85em;
+	height: 0.85em;
+	vertical-align: -0.05em;
+}
+
+.clip-by {
+	font-size: 0.875rem;
+	line-height: 1.35;
+}
+
+.clip:hover .clip-name {
+	text-decoration: underline;
+	text-underline-offset: 0.25em;
 }
 
 /* Contact */
@@ -1267,8 +1363,8 @@ input:focus-visible + .theme-thumb {
 		grid-template-columns: minmax(0, 1fr);
 	}
 
-	.music-intro {
-		position: static;
+	.clips {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
 	}
 }
 
@@ -1340,6 +1436,19 @@ input:focus-visible + .theme-thumb {
 	.skills li {
 		overflow-wrap: break-word;
 	}
+
+	.clips {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1rem 0.75rem;
+	}
+
+	.clip-name {
+		font-size: 0.9375rem;
+	}
+
+	.clip-by {
+		font-size: 0.8125rem;
+	}
 }
 
 @media (max-width: 350px) {
@@ -1369,5 +1478,11 @@ input:focus-visible + .theme-thumb {
 	.tile svg,
 	.project-row svg {
 		transition: none;
+	}
+}
+
+@media (max-width: 370px) {
+	.clips {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 }

@@ -73,7 +73,8 @@
 		.sheet .art,
 		.theme-panel,
 		.certs-list > li,
-		.video
+		.video,
+		.clip-shot
 	) {
 	border: 0;
 	border-radius: 0;
