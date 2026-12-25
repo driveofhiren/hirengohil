@@ -12,7 +12,8 @@ import {
 	FaShuffle,
 	FaStop,
 } from 'react-icons/fa6'
-import Visualizer, { MODES } from './Visualizer'
+import SKINS, { SkinArt, SkinPaints, spot } from './skins'
+import Visualizer, { LOOKS } from './Visualizer'
 import { coverUrl, embedUrl, loadSpotify, trackUri } from '../spotify'
 
 // The seven strokes of a digit on an old display, from the top, clockwise, with
@@ -42,8 +43,8 @@ const LIT = {
 const clock = (seconds) =>
 	`${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`
 
-const Led = ({ seconds }) => (
-	<span className="wmp-led" aria-hidden="true">
+const Led = ({ seconds, style }) => (
+	<span className="wmp-led" style={style} aria-hidden="true">
 		{clock(seconds)
 			.padStart(5, '0')
 			.split('')
@@ -80,6 +81,16 @@ const toSeconds = (time) => {
 
 // The media player everyone had. The buttons work Spotify's own player, which
 // sits under the screen, so the songs and the plays stay on Spotify.
+// the skin of the last visit, or '' for the full player
+const savedSkin = () => {
+	try {
+		const id = localStorage.getItem('skin')
+		return SKINS.some((s) => s.id === id) ? id : ''
+	} catch (e) {
+		return ''
+	}
+}
+
 const MediaPlayer = ({ tracks, artist }) => {
 	const [at, setAt] = useState(0)
 	const [status, setStatus] = useState('ready')
@@ -87,7 +98,9 @@ const MediaPlayer = ({ tracks, artist }) => {
 	// what Spotify says; people who are not signed in may get a short preview
 	const [length, setLength] = useState(null)
 	const [mode, setMode] = useState(0)
-	const [mini, setMini] = useState(false)
+	const [skinId, setSkinId] = useState(savedSkin)
+	// the one to go back to from the full player
+	const lastSkin = useRef(skinId || SKINS[0].id)
 	const [shuffle, setShuffle] = useState(false)
 	const [repeat, setRepeat] = useState(false)
 	// Spotify's script did not load: show its plain player instead
@@ -267,63 +280,191 @@ const MediaPlayer = ({ tracks, artist }) => {
 			? 'Playing a preview. Sign in to Spotify to hear it all'
 			: SAYS[status]
 
+	const skin = SKINS.find((s) => s.id === skinId)
+	const done = Math.min(1, position / full)
+
+	const wear = (id) => {
+		if (id) lastSkin.current = id
+		setSkinId(id)
+		try {
+			localStorage.setItem('skin', id)
+		} catch (e) {
+			// private windows may not keep it
+		}
+	}
+
 	return (
 		<div
 			className="wmp"
-			data-skin={mini ? 'mini' : 'full'}
+			data-skin={skin ? skin.id : 'full'}
 			data-on={playing || undefined}
+			data-rest={status === 'ready' || status === 'stopped' || undefined}
+			data-long={track.name.length > 16 || undefined}
+			style={{ '--at': done.toFixed(4) }}
 		>
 			<div className="wmp-top">
-				<span className="wmp-tab">{mini ? 'Player' : 'Now playing'}</span>
+				<span className="wmp-tab">{skin ? 'Skin chooser' : 'Now playing'}</span>
 				<button
 					type="button"
 					className="wmp-skin"
-					onClick={() => setMini(!mini)}
+					onClick={() => wear(skin ? '' : lastSkin.current)}
 				>
-					{mini ? (
+					{skin ? (
 						<FaExpand aria-hidden="true" />
 					) : (
 						<FaCompress aria-hidden="true" />
 					)}
-					{mini ? 'Full mode' : 'Skin mode'}
+					{skin ? 'Full mode' : 'Skins'}
 				</button>
 			</div>
 
-			<div className="wmp-screen">
-				<Visualizer
-					mode={MODES[mode]}
-					mini={mini}
-					playing={playing}
-					idle={status === 'ready'}
-				/>
-				<Led seconds={position} />
-				<p className="wmp-title">
-					<img src={coverUrl(track)} alt="" />
-					<span>
-						<span className="wmp-artist">{artist}</span> {track.name}
-					</span>
-				</p>
-			</div>
-
-			{!mini && (
-				<div className="wmp-mode">
-					<button
-						type="button"
-						aria-label="Previous picture"
-						onClick={() => setMode((mode + MODES.length - 1) % MODES.length)}
-					>
-						<FaCaretLeft aria-hidden="true" />
-					</button>
-					<button
-						type="button"
-						aria-label="Next picture"
-						onClick={() => setMode((mode + 1) % MODES.length)}
-					>
-						<FaCaretRight aria-hidden="true" />
-					</button>
-					<span aria-live="polite">{MODES[mode]}</span>
+			{skin && <SkinPaints />}
+			{skin && (
+				<div className="wmp-skins" role="group" aria-label="Skins">
+					{SKINS.map((s) => (
+						<button
+							key={s.id}
+							type="button"
+							aria-pressed={s === skin}
+							onClick={() => wear(s.id)}
+						>
+							<span className="wmp-thumb">
+								<span style={{ width: `${Math.min(1, 400 / s.h) * 100}%` }}>
+									<SkinArt skin={s} keys />
+								</span>
+							</span>
+							{s.name}
+						</button>
+					))}
 				</div>
 			)}
+
+			<div className="wmp-body">
+				{skin && <SkinArt skin={skin} />}
+				<div className="wmp-screen">
+					<Visualizer
+						look={skin ? skin.look : LOOKS[mode]}
+						playing={playing}
+						idle={status === 'ready'}
+						style={spot(skin, 'canvas')}
+					/>
+					<Led seconds={position} style={spot(skin, 'led')} />
+					<img
+						className="wmp-cover"
+						src={coverUrl(track)}
+						alt=""
+						style={spot(skin, 'cover')}
+					/>
+					<p className="wmp-title" style={spot(skin, 'title')}>
+						<span>
+							<span className="wmp-artist">{artist}</span> {track.name}
+						</span>
+					</p>
+				</div>
+
+				{!skin && (
+					<div className="wmp-mode">
+						<button
+							type="button"
+							aria-label="Previous picture"
+							onClick={() => setMode((mode + LOOKS.length - 1) % LOOKS.length)}
+						>
+							<FaCaretLeft aria-hidden="true" />
+						</button>
+						<button
+							type="button"
+							aria-label="Next picture"
+							onClick={() => setMode((mode + 1) % LOOKS.length)}
+						>
+							<FaCaretRight aria-hidden="true" />
+						</button>
+						<span aria-live="polite">{LOOKS[mode].mode}</span>
+					</div>
+				)}
+
+				<div className="wmp-seek" style={spot(skin, 'seek')}>
+					<input
+						type="range"
+						min="0"
+						max={Math.max(1, Math.floor(full))}
+						value={Math.min(Math.floor(position), Math.floor(full))}
+						disabled={!length}
+						aria-label="Position in the song"
+						aria-valuetext={`${clock(position)} of ${clock(full)}`}
+						style={{ '--done': `${done * 100}%` }}
+						onChange={(e) => seek(Number(e.target.value))}
+					/>
+				</div>
+
+				<div className="wmp-deck">
+					<button
+						type="button"
+						className="wmp-play"
+						style={spot(skin, 'play')}
+						aria-label={busy ? 'Pause' : 'Play'}
+						onClick={toggle}
+					>
+						{busy ? (
+							<FaPause aria-hidden="true" />
+						) : (
+							<FaPlay aria-hidden="true" />
+						)}
+					</button>
+					<button
+						type="button"
+						className="wmp-stop"
+						style={spot(skin, 'stop')}
+						aria-label="Stop"
+						onClick={stop}
+					>
+						<FaStop aria-hidden="true" />
+					</button>
+					<button
+						type="button"
+						className="wmp-prev"
+						style={spot(skin, 'prev')}
+						aria-label="Previous song"
+						onClick={() => step(-1)}
+					>
+						<FaBackwardStep aria-hidden="true" />
+					</button>
+					<button
+						type="button"
+						className="wmp-next"
+						style={spot(skin, 'next')}
+						aria-label="Next song"
+						onClick={() => step(1)}
+					>
+						<FaForwardStep aria-hidden="true" />
+					</button>
+					<button
+						type="button"
+						className="wmp-switch"
+						style={spot(skin, 'shuffle')}
+						aria-label="Shuffle"
+						aria-pressed={shuffle}
+						onClick={() => setShuffle(!shuffle)}
+					>
+						<FaShuffle aria-hidden="true" />
+					</button>
+					<button
+						type="button"
+						className="wmp-switch"
+						style={spot(skin, 'repeat')}
+						aria-label="Repeat"
+						aria-pressed={repeat}
+						onClick={() => setRepeat(!repeat)}
+					>
+						<FaRepeat aria-hidden="true" />
+					</button>
+					<p className="wmp-status">
+						<span role="status">{says}</span>
+						<span className="wmp-clock">
+							{clock(position)} / {clock(full)}
+						</span>
+					</p>
+				</div>
+			</div>
 
 			<ol className="wmp-list">
 				{tracks.map((t, i) => (
@@ -353,72 +494,6 @@ const MediaPlayer = ({ tracks, artist }) => {
 						/>
 					)}
 				</div>
-			</div>
-
-			<div className="wmp-seek">
-				<input
-					type="range"
-					min="0"
-					max={Math.max(1, Math.floor(full))}
-					value={Math.min(Math.floor(position), Math.floor(full))}
-					disabled={!length}
-					aria-label="Position in the song"
-					aria-valuetext={`${clock(position)} of ${clock(full)}`}
-					style={{ '--done': `${Math.min(100, (position / full) * 100)}%` }}
-					onChange={(e) => seek(Number(e.target.value))}
-				/>
-			</div>
-
-			<div className="wmp-deck">
-				<button
-					type="button"
-					className="wmp-play"
-					aria-label={busy ? 'Pause' : 'Play'}
-					onClick={toggle}
-				>
-					{busy ? (
-						<FaPause aria-hidden="true" />
-					) : (
-						<FaPlay aria-hidden="true" />
-					)}
-				</button>
-				<button type="button" aria-label="Stop" onClick={stop}>
-					<FaStop aria-hidden="true" />
-				</button>
-				<button
-					type="button"
-					aria-label="Previous song"
-					onClick={() => step(-1)}
-				>
-					<FaBackwardStep aria-hidden="true" />
-				</button>
-				<button type="button" aria-label="Next song" onClick={() => step(1)}>
-					<FaForwardStep aria-hidden="true" />
-				</button>
-				<button
-					type="button"
-					className="wmp-switch"
-					aria-label="Shuffle"
-					aria-pressed={shuffle}
-					onClick={() => setShuffle(!shuffle)}
-				>
-					<FaShuffle aria-hidden="true" />
-				</button>
-				<button
-					type="button"
-					className="wmp-switch"
-					aria-label="Repeat"
-					aria-pressed={repeat}
-					onClick={() => setRepeat(!repeat)}
-				>
-					<FaRepeat aria-hidden="true" />
-				</button>
-				<p className="wmp-status">
-					<span role="status">{says}</span>
-					<span className="wmp-clock">
-						{clock(position)} / {clock(full)}
-					</span>
-				</p>
 			</div>
 		</div>
 	)

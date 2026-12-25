@@ -66,6 +66,7 @@ const startSong = async () => {
 }
 
 beforeEach(() => {
+	localStorage.clear()
 	loadSpotify.mockReset()
 	loadSpotify.mockResolvedValue(api)
 	root = document.createElement('div')
@@ -161,4 +162,29 @@ it("shows Spotify's plain player when its script is blocked", async () => {
 	expect($('iframe').src).toBe('https://open.spotify.com/embed/track/song1')
 	await click(button('Next song'))
 	expect($('iframe').src).toBe('https://open.spotify.com/embed/track/song2')
+})
+
+it('changes skins without stopping the song, and keeps the last one', async () => {
+	await startSong()
+	await click($('.wmp-skin'))
+	const skins = [...root.querySelectorAll('.wmp-skins button')]
+	expect(skins).toHaveLength(7)
+	for (const skin of skins) {
+		await click(skin)
+		expect(skin.getAttribute('aria-pressed')).toBe('true')
+		expect(root.querySelectorAll('.wmp-deck > button')).toHaveLength(6)
+		expect(says()).toBe('Playing')
+	}
+	expect(player.destroy).not.toHaveBeenCalled()
+	expect($('.wmp').dataset.skin).toBe('jelly')
+	await click($('.wmp-skin'))
+	expect($('.wmp').dataset.skin).toBe('full')
+	await click($('.wmp-skin'))
+	expect($('.wmp').dataset.skin).toBe('jelly')
+
+	ReactDOM.unmountComponentAtNode(root)
+	act(() => {
+		ReactDOM.render(<MediaPlayer tracks={tracks} artist="Spirit Toy" />, root)
+	})
+	expect($('.wmp').dataset.skin).toBe('jelly')
 })
