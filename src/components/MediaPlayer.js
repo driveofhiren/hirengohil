@@ -12,6 +12,7 @@ import {
 	FaShuffle,
 	FaStop,
 } from 'react-icons/fa6'
+import { loadBeats, songClock } from '../beats'
 import SKINS, { SkinArt, SkinPaints, spot } from './skins'
 import Visualizer, { LOOKS } from './Visualizer'
 import { coverUrl, embedUrl, loadSpotify, trackUri } from '../spotify'
@@ -108,11 +109,23 @@ const MediaPlayer = ({ tracks, artist }) => {
 	const slot = useRef(null)
 	const spotify = useRef({ player: null, turn: 0, tries: 0 })
 	const nudge = useRef(0)
+	const [heard] = useState(songClock)
+	const [notes, setNotes] = useState(null)
+	const body = useRef(null)
 	const finish = useRef(null)
 
 	const track = tracks[at]
 	const playing = status === 'playing'
 	const full = length || toSeconds(track.time)
+
+	useEffect(() => {
+		let here = true
+		setNotes(null)
+		if (length) loadBeats(track, length).then((n) => here && setNotes(n))
+		return () => {
+			here = false
+		}
+	}, [track, length])
 
 	const remove = () => {
 		const s = spotify.current
@@ -162,6 +175,7 @@ const MediaPlayer = ({ tracks, artist }) => {
 		}
 		setLength(end)
 		setPosition(now)
+		heard.tell(now, !data.isPaused && !data.isBuffering)
 		if (resting) {
 			setStatus((was) =>
 				was === 'playing' || was === 'buffering' ? 'paused' : was
@@ -210,6 +224,8 @@ const MediaPlayer = ({ tracks, artist }) => {
 		s.last = 0
 		s.over = false
 		setStatus('loading')
+		// so they are here when the song is
+		loadBeats(tracks[i])
 		clearTimeout(nudge.current)
 		nudge.current = setTimeout(wait, 9000)
 		loadSpotify()
@@ -269,6 +285,7 @@ const MediaPlayer = ({ tracks, artist }) => {
 	const seek = (seconds) => {
 		const s = spotify.current
 		setPosition(seconds)
+		heard.tell(seconds, false)
 		s.last = seconds
 		s.over = false
 		s.player.seek(seconds)
@@ -339,13 +356,16 @@ const MediaPlayer = ({ tracks, artist }) => {
 				</div>
 			)}
 
-			<div className="wmp-body">
+			<div className="wmp-body" ref={body}>
 				{skin && <SkinArt skin={skin} />}
 				<div className="wmp-screen">
 					<Visualizer
 						look={skin ? skin.look : LOOKS[mode]}
 						playing={playing}
 						idle={status === 'ready'}
+						notes={notes}
+						clock={heard}
+						stage={body}
 						style={spot(skin, 'canvas')}
 					/>
 					<Led seconds={position} style={spot(skin, 'led')} />

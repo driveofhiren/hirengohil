@@ -560,6 +560,8 @@ const resumeData = {
 		},
 	],
 	// Every release on the Spotify artist page, newest first.
+	// A new song needs notes for the player's pictures: see scripts/beats.js.
+	// fullBeats: true says there are notes for the whole song too.
 	music: [
 		{
 			id: 1,

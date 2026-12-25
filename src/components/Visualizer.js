@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react'
+import { loudness, ring } from '../beats'
 
 const BANDS = 32
-const BEAT = 0.5 // seconds
 
 // the three pictures of the full player; a skin has a look of its own
 export const LOOKS = [
@@ -10,30 +10,35 @@ export const LOOKS = [
 	{ mode: 'Scope' },
 ]
 
-// Spotify keeps the sound to itself, so this dances to a beat of its own while
-// a song plays, and lies down when it stops. Before the first song it hums.
-const hear = (levels, t, dt, playing, idle) => {
-	const kick = Math.exp(-6 * ((t % BEAT) / BEAT))
-	const snare = Math.exp(-7 * (((t + BEAT) % (BEAT * 2)) / BEAT))
-	const swell = 0.75 + 0.25 * Math.sin(t * 0.6)
+// Fills in how loud each bar is and says how hard the drums hit just now. With
+// notes about the song, that is what is really heard at "at" seconds into it.
+// Without, the bars drift along and there is no beat to be wrong about. Before the
+// first song it hums.
+const hear = (levels, t, dt, playing, idle, notes, at) => {
+	const known = playing && notes
+	const kick = known ? ring(notes.kicks, at, 0.13) : 0
+	const snap = known ? ring(notes.snaps, at, 0.09) : 0
 	for (let i = 0; i < BANDS; i += 1) {
-		const x = i / BANDS
-		const wobble =
-			0.5 +
-			0.28 * Math.sin(t * (2.1 + x * 5) + i * 1.7) +
-			0.22 * Math.sin(t * (5.3 - x * 3) + i * 2.9)
-		const want = playing
-			? swell *
-				(wobble * (0.72 - x * 0.35) +
-					kick * 0.55 * Math.exp(-x * 7) +
-					snare * 0.3 * Math.exp(-(((x - 0.45) * 5) ** 2)))
-			: idle
-				? 0.18 + 0.1 * Math.sin(t * 0.9 + i * 0.7)
-				: 0
-		const speed = want > levels[i] ? 22 : 7
+		const x = i / (BANDS - 1)
+		let want = 0
+		if (known) {
+			want =
+				loudness(notes, at, x) * 0.82 +
+				kick * 0.3 * Math.exp(-x * 6) +
+				snap * 0.16 * x
+		} else if (playing) {
+			want =
+				0.42 -
+				x * 0.16 +
+				0.16 * Math.sin(t * (0.9 + x) + i * 1.3) +
+				0.1 * Math.sin(t * (1.7 - x) + i * 2.9)
+		} else if (idle) {
+			want = 0.18 + 0.1 * Math.sin(t * 0.9 + i * 0.7)
+		}
+		const speed = want > levels[i] ? (known ? 45 : 8) : known ? 13 : 7
 		levels[i] += (Math.min(1, want) - levels[i]) * Math.min(1, dt * speed)
 	}
-	return playing ? kick * swell : 0
+	return { kick, snap }
 }
 
 const wave = (levels, x, t) =>
@@ -101,21 +106,21 @@ const drawSwirl = (g, w, h, state, dt, look) => {
 		g.drawImage(canvas, left, 0, pane, h, -pane / 2, -h / 2, pane, h)
 		g.restore()
 		// a little at a time would never get all the way back to black
-		if (frames % 6 === 0) {
+		if (frames % 4 === 0) {
 			g.fillStyle = 'rgba(0, 0, 0, 0.2)'
 			g.fillRect(-pane / 2, -h / 2, pane, h)
 		}
 		g.globalCompositeOperation = 'lighter'
-		for (let ring = 0; ring < 2; ring += 1) {
-			g.strokeStyle = `hsla(${hue + ring * 140}, 95%, 58%, ${0.25 + levels[2] * 0.6})`
+		for (let hoop = 0; hoop < 2; hoop += 1) {
+			g.strokeStyle = `hsla(${hue + hoop * 140}, 95%, 58%, ${0.14 + levels[2] * 0.24 + kick * 0.6})`
 			g.lineWidth = 1.5 + kick * size * 0.012
 			g.beginPath()
 			for (let i = 0; i <= 120; i += 1) {
 				const a = (i / 120) * Math.PI * 2
 				const r =
 					size *
-					(0.1 + ring * 0.07 + levels[2] * 0.09) *
-					(1 + 0.55 * wave(levels, (a / Math.PI) * (ring + 1), t))
+					(0.1 + hoop * 0.07 + levels[2] * 0.05 + kick * 0.07) *
+					(1 + 0.55 * wave(levels, (a / Math.PI) * (hoop + 1), t))
 				g.lineTo(Math.cos(a + t * 0.4) * r * 1.5, Math.sin(a + t * 0.4) * r)
 			}
 			g.stroke()
@@ -126,7 +131,9 @@ const drawSwirl = (g, w, h, state, dt, look) => {
 
 const DRAW = { Bars: drawBars, Scope: drawScope, Swirl: drawSwirl }
 
-const Visualizer = ({ look, playing, idle, style }) => {
+// "stage" is what gets --kick and --snap, so the skins can move to the drums; notes
+// and clock are from beats.js
+const Visualizer = ({ look, playing, idle, style, notes, clock, stage }) => {
 	const ref = useRef(null)
 	const state = useRef({
 		levels: new Float32Array(BANDS),
@@ -160,7 +167,20 @@ const Visualizer = ({ look, playing, idle, style }) => {
 			fit()
 			s.t += dt
 			s.frames += 1
-			s.kick = hear(s.levels, s.t, dt, playing, idle)
+			const { kick, snap } = hear(
+				s.levels,
+				s.t,
+				dt,
+				playing,
+				idle,
+				notes,
+				clock.now()
+			)
+			s.kick = kick
+			if (!still) {
+				stage.current.style.setProperty('--kick', kick.toFixed(2))
+				stage.current.style.setProperty('--snap', snap.toFixed(2))
+			}
 			DRAW[look.mode](g, canvas.width, canvas.height, s, dt, look)
 		}
 
@@ -195,7 +215,7 @@ const Visualizer = ({ look, playing, idle, style }) => {
 			watch.disconnect()
 			cancelAnimationFrame(frame)
 		}
-	}, [look, playing, idle])
+	}, [look, playing, idle, notes, clock, stage])
 
 	return <canvas ref={ref} style={style} aria-hidden="true" />
 }
