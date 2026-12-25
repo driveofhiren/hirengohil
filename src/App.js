@@ -93,7 +93,7 @@ const App = () => {
 				<Portfolio resumeData={resumeData} />
 				<Resume resumeData={resumeData} />
 				<Graphics resumeData={resumeData} />
-				<Music resumeData={resumeData} />
+				<Music resumeData={resumeData} theme={theme} />
 			</main>
 			<Footer resumeData={resumeData} />
 		</>

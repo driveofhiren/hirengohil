@@ -605,7 +605,7 @@
 	padding: 0.375rem;
 }
 
-/* Music: the media player, blue steel */
+/* Music: the media player (player.css) in a window of blue steel */
 [data-theme='xp'] .music-grid {
 	--ink: #ffffff;
 	--ink-soft: #cddcf8;
@@ -613,12 +613,7 @@
 	color: #ffffff;
 }
 
-[data-theme='xp'] .music .expand {
-	background: linear-gradient(#ffffff, #f4f3ee 80%, #dcd8cb);
-	color: #111111;
-}
-
-[data-theme='xp'] .music :is(.videos h3) {
+[data-theme='xp'] .music .videos h3 {
 	color: #ffffff;
 }
 
