@@ -11,7 +11,46 @@ const dots = (list) =>
 		<circle key={i} cx={cx} cy={cy} r={r} fill={fill} />
 	))
 
+const MIX = [
+	'#0a5cc0',
+	'#ffc91f',
+	'#b80f28',
+	'#00604a',
+	'#ff8fd0',
+	'#113a2d',
+	'#d62976',
+	'#57b4ec',
+	'#1b1e27',
+	'#ff5c1a',
+	'#e6e5e1',
+	'#4cb944',
+	'#0000a8',
+	'#f0a294',
+	'#0c0c10',
+	'#e4002b',
+	'#8fe3ee',
+	'#1d0f52',
+	'#5aa9ff',
+	'#ffd60a',
+	'#006466',
+	'#e0402e',
+	'#c3c8c8',
+	'#7a3db8',
+]
+
 const DRAWINGS = {
+	// a die on top of a bit of every theme
+	surprise: (
+		<>
+			{MIX.map((c, i) => (
+				<rect key={c} x={(i % 6) * 16} y={Math.floor(i / 6) * 15} width="16.5" height="15.5" fill={c} />
+			))}
+			<g transform="rotate(-12 48 30)">
+				<rect x="32" y="14" width="32" height="32" rx="7" fill="#fff" stroke="#111" strokeWidth="2.5" />
+				{dots([[40, 22, 3, '#111'], [56, 22, 3, '#111'], [48, 30, 3, '#111'], [40, 38, 3, '#111'], [56, 38, 3, '#111']])}
+			</g>
+		</>
+	),
 	hr: (
 		<>
 			<rect width="96" height="60" fill="#fff" />

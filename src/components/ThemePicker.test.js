@@ -53,10 +53,24 @@ it('shows a drawing for every theme and closes on Escape', () => {
 	start()
 	press('.theme-toggle')
 	const thumbs = [...root.querySelectorAll('.theme-thumb')]
-	expect(thumbs).toHaveLength(themes.length)
+	// one for each theme, and one for Surprise me
+	expect(thumbs).toHaveLength(themes.length + 1)
 	thumbs.forEach((t) => expect(t.childElementCount).toBeGreaterThan(0))
 	act(() => {
 		document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
 	})
 	expect(root.querySelector('.theme-panel')).toBeNull()
+})
+
+it('has Surprise me in the list, which picks another theme', () => {
+	start()
+	press('.theme-toggle')
+	const before = html.dataset.theme
+	const last = [...root.querySelectorAll('.theme-options > *')].pop()
+	expect(last.textContent).toBe('Surprise me')
+	act(() => {
+		last.click()
+	})
+	expect(html.dataset.theme).not.toBe(before)
+	expect(themes.map((t) => t.id)).toContain(html.dataset.theme)
 })

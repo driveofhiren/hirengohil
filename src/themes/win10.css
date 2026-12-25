@@ -29,7 +29,7 @@
 	font-weight: 400;
 }
 
-[data-theme='win10'] :is(.button, .theme-surprise) {
+[data-theme='win10'] .button {
 	padding: 0.5rem 1.375rem;
 	border: 2px solid transparent;
 	border-radius: 0;
@@ -38,11 +38,11 @@
 	font-weight: 400;
 }
 
-[data-theme='win10'] :is(.button-quiet, .theme-surprise) {
+[data-theme='win10'] .button-quiet {
 	background: #4a4a4a;
 }
 
-[data-theme='win10'] :is(.button, .theme-surprise):hover {
+[data-theme='win10'] .button:hover {
 	border-color: #ffffff;
 	color: #ffffff;
 }

@@ -81,7 +81,7 @@
 	background-position: right top;
 }
 
-[data-theme='win7'] :is(.button, .theme-surprise) {
+[data-theme='win7'] .button {
 	padding: 0.4375rem 1.25rem;
 	border: 1px solid #707070;
 	border-radius: 3px;
@@ -91,7 +91,7 @@
 	font-weight: 400;
 }
 
-[data-theme='win7'] :is(.button, .theme-surprise):hover {
+[data-theme='win7'] .button:hover {
 	border-color: #3c7fb1;
 	background: linear-gradient(#eaf6fd, #d9f0fc 49%, #bee6fd 50%, #a7d9f5);
 	color: #14202e;
