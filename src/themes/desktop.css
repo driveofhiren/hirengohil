@@ -176,7 +176,7 @@
 	line-height: 1.15;
 }
 
-[data-desktop] :is(.list-title, .certs-title, .videos h3, .set-title h3) {
+[data-desktop] :is(.list-title, .certs-title, .media h3, .set-title h3) {
 	font-size: 1.1875rem;
 }
 

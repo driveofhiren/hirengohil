@@ -583,7 +583,7 @@
 
 /* the group headings of My Computer: bold, on a fading rule */
 [data-theme='xp']
-	:is(.list-title, .certs-title, .videos h3, .skills h3, .set-title h3) {
+	:is(.list-title, .certs-title, .media h3, .skills h3, .set-title h3) {
 	padding-bottom: 0.25rem;
 	background: linear-gradient(90deg, #70bfff, transparent 24rem) bottom left /
 		100% 2px no-repeat;
@@ -613,7 +613,7 @@
 	color: #ffffff;
 }
 
-[data-theme='xp'] .music .videos h3 {
+[data-theme='xp'] .music .media h3 {
 	color: #ffffff;
 }
 

@@ -94,11 +94,21 @@
 
 .wmp-title {
 	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
 	margin: 0;
 	padding: 0.75rem 1rem 1.75rem;
 	background: linear-gradient(rgba(0, 0, 0, 0.8), transparent);
 	font-size: 1.125rem;
 	font-weight: 700;
+}
+
+.wmp-title img {
+	flex: none;
+	width: 3.25rem;
+	height: 3.25rem;
+	border: 1px solid rgba(255, 255, 255, 0.5);
 }
 
 .wmp-artist {
@@ -479,6 +489,7 @@
 	top: 0.75rem;
 	right: 0.75rem;
 	left: 9.25rem;
+	display: block;
 	padding: 0.4375rem 0.5rem;
 	border: 1px solid #2a2c38;
 	background: #05140a;
@@ -486,6 +497,10 @@
 	font-size: 0.9375rem;
 	overflow: hidden;
 	white-space: nowrap;
+}
+
+[data-skin='mini'] .wmp-title img {
+	display: none;
 }
 
 [data-skin='mini'] .wmp-title > span {

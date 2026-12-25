@@ -48,24 +48,31 @@ it('starts with a few graphics and folds the rest away again', () => {
 	expect(count()).toBe(6)
 })
 
-it('loads one player for the song that is picked, and all when expanded', () => {
-	const players = () => root.querySelectorAll('.tracks iframe').length
+it('plays the song that is picked, under its row', () => {
+	const rows = () => root.querySelectorAll('.media-songs li')
 	expect(root.querySelectorAll('iframe')).toHaveLength(0)
-	click(button(resumeData.music[1].name))
-	expect(players()).toBe(1)
-	click(button('Show all players'))
-	expect(players()).toBe(resumeData.music.length)
+	expect(rows()).toHaveLength(5)
+	click(button('Show all 10 songs'))
+	expect(rows()).toHaveLength(resumeData.music.length)
+	click(button(resumeData.music[8].name))
+	expect(rows()[8].querySelector('iframe').title).toContain(
+		resumeData.music[8].name
+	)
+	click(button('Show fewer songs'))
+	expect(rows()).toHaveLength(5)
+	expect(root.querySelector('iframe')).toBeNull()
 })
 
 it('shows every video and plays the one that is picked', () => {
-	const clips = root.querySelectorAll('button.clip')
-	expect(clips).toHaveLength(resumeData.videos.length)
+	click(button('Show all 11 videos'))
+	const rows = root.querySelectorAll('.media-videos .media-row')
+	expect(rows).toHaveLength(resumeData.videos.length)
 	expect(root.querySelector('.video')).toBeNull()
-	click(clips[2])
+	click(rows[2])
 	expect(root.querySelector('.video').src).toContain(
 		`/embed/${resumeData.videos[2].id}?`
 	)
-	click(clips[2])
+	click(rows[2])
 	expect(root.querySelector('.video')).toBeNull()
 })
 

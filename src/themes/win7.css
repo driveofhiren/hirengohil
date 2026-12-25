@@ -502,7 +502,7 @@
 		.list-title,
 		.certs-title,
 		.skills h3,
-		.videos h3,
+		.media h3,
 		.set-title h3
 	) {
 	color: #0b4a8c;
@@ -533,7 +533,7 @@
 	color: #ffffff;
 }
 
-[data-theme='win7'] .music .videos h3 {
+[data-theme='win7'] .music .media h3 {
 	color: #ffffff;
 }
 

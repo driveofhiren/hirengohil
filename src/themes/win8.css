@@ -56,7 +56,7 @@
 		.certs-title,
 		.set-title h3,
 		.skills h3,
-		.videos h3
+		.media h3
 	) {
 	font-family: var(--body);
 	font-weight: 400;

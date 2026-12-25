@@ -1,18 +1,7 @@
-import React, { useEffect, useRef, useState } from 'react'
-import { FiArrowUpRight, FiPlay } from 'react-icons/fi'
-import { FaYoutube } from 'react-icons/fa6'
+import React, { useLayoutEffect, useRef, useState } from 'react'
+import { FiArrowUpRight, FiPlay, FiX } from 'react-icons/fi'
 import MediaPlayer from './MediaPlayer'
-import { embedUrl } from '../spotify'
-
-const Player = ({ track }) => (
-	<iframe
-		src={embedUrl(track.url)}
-		title={`${track.name} on Spotify`}
-		height="80"
-		loading="lazy"
-		allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-	/>
-)
+import { coverUrl, embedUrl } from '../spotify'
 
 const Out = ({ href, children }) => (
 	<a href={href} target="_blank" rel="noopener noreferrer">
@@ -20,86 +9,119 @@ const Out = ({ href, children }) => (
 	</a>
 )
 
-// Small pictures of every video. The one that is picked plays above them, and
-// the player goes on to the next in the playlist by itself.
-const Videos = ({ videos, playlist, channel }) => {
-	const [video, setVideo] = useState(null)
-	const player = useRef(null)
+// A short list of songs or videos. The one that is picked opens its player in
+// place, and a button shows the rest of the list.
+const MediaList = ({ kind, title, items, count, player, more }) => {
+	const [all, setAll] = useState(false)
+	const [open, setOpen] = useState(null)
+	const root = useRef(null)
+	const row = useRef(null)
+	const spot = useRef(0)
 
-	useEffect(() => {
-		if (video) player.current.scrollIntoView({ block: 'center' })
-	}, [video])
+	// A player that closes further up would pull the picked row away. It stays
+	// where it was pressed, and moves only to fit its own player on the screen.
+	useLayoutEffect(() => {
+		if (!open) return
+		const moved = row.current.getBoundingClientRect().top - spot.current
+		if (moved) window.scrollBy({ top: moved, behavior: 'instant' })
+		row.current.scrollIntoView({ block: 'nearest' })
+	}, [open])
+
+	const pick = (item) => (e) => {
+		spot.current = e.currentTarget.parentNode.getBoundingClientRect().top
+		setOpen(item === open ? null : item)
+	}
+
+	const toggle = () => {
+		if (all) {
+			if (items.indexOf(open) >= count) setOpen(null)
+			// Folding would leave the page far below this list.
+			if (root.current.getBoundingClientRect().top < 0) {
+				root.current.scrollIntoView({ behavior: 'instant' })
+			}
+		}
+		setAll(!all)
+	}
 
 	return (
-		<div className="videos">
-			<h3>Videos</h3>
-			{video && (
-				<iframe
-					ref={player}
-					key={video.id}
-					className="video"
-					src={`https://www.youtube.com/embed/${video.id}?list=${playlist}&autoplay=1&rel=0`}
-					title={`${video.name} on YouTube`}
-					allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-					allowFullScreen
-				/>
-			)}
-			<ul className="clips">
-				{videos.map((v) => (
-					<li key={v.id}>
+		<div ref={root} className={`media media-${kind}`}>
+			<h3>{title}</h3>
+			<ul>
+				{(all ? items : items.slice(0, count)).map((item) => (
+					<li key={item.id} ref={item === open ? row : null}>
 						<button
 							type="button"
-							className="clip"
-							aria-pressed={v === video}
-							onClick={() => setVideo(v === video ? null : v)}
+							className="media-row"
+							aria-expanded={item === open}
+							onClick={pick(item)}
 						>
-							<span className="clip-shot">
-								<img
-									src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`}
-									alt=""
-									loading="lazy"
-								/>
-								<FiPlay aria-hidden="true" />
+							<img src={item.art} alt="" loading="lazy" />
+							<span className="media-text">
+								<span className="media-name">{item.name}</span>
+								{item.by && <span className="media-by">{item.by}</span>}
 							</span>
-							<span className="clip-name">{v.name}</span>
-							{v.by && <span className="clip-by">{v.by}</span>}
+							{item.time && <span className="media-time">{item.time}</span>}
+							{item === open ? (
+								<FiX aria-hidden="true" />
+							) : (
+								<FiPlay aria-hidden="true" />
+							)}
 						</button>
+						{item === open && player(item)}
 					</li>
 				))}
-				<li>
-					<a
-						className="clip clip-more"
-						href={`${channel}/playlists`}
-						target="_blank"
-						rel="noopener noreferrer"
-					>
-						<span className="clip-shot">
-							<FaYoutube aria-hidden="true" />
-						</span>
-						<span className="clip-name">
-							All playlists <FiArrowUpRight aria-hidden="true" />
-						</span>
-					</a>
-				</li>
 			</ul>
+			<div className="media-foot">
+				<button
+					type="button"
+					className="button button-quiet expand"
+					aria-expanded={all}
+					onClick={toggle}
+				>
+					{all ? `Show fewer ${kind}` : `Show all ${items.length} ${kind}`}
+				</button>
+				{more}
+			</div>
 		</div>
 	)
 }
 
+const songPlayer = (song) => (
+	<iframe
+		className="song"
+		src={embedUrl(song.url)}
+		title={`${song.name} on Spotify`}
+		height="80"
+		allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+	/>
+)
+
 const Music = ({ resumeData, theme }) => {
-	const [expanded, setExpanded] = useState(false)
-	const [track, setTrack] = useState(null)
-	const section = useRef(null)
 	const channel = `https://www.youtube.com/${resumeData.youtubeId}`
 
-	// Folding the players away would leave the page far below this section.
-	const toggle = () => {
-		if (expanded) section.current.scrollIntoView({ behavior: 'instant' })
-		setExpanded(!expanded)
-	}
+	const songs = resumeData.music.map((song) => ({
+		...song,
+		by: song.year,
+		art: coverUrl(song),
+	}))
+	const videos = resumeData.videos.map((video) => ({
+		...video,
+		art: `https://i.ytimg.com/vi/${video.id}/mqdefault.jpg`,
+	}))
+
+	// the player goes on to the next in the playlist by itself
+	const videoPlayer = (video) => (
+		<iframe
+			className="video"
+			src={`https://www.youtube.com/embed/${video.id}?list=${resumeData.youtubePlaylist}&autoplay=1&rel=0`}
+			title={`${video.name} on YouTube`}
+			allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+			allowFullScreen
+		/>
+	)
 
 	return (
-		<section ref={section} id="productions" className="music">
+		<section id="productions" className="music">
 			<div className="section music-grid">
 				<div className="music-intro">
 					<h2>Music</h2>
@@ -121,45 +143,27 @@ const Music = ({ resumeData, theme }) => {
 				{theme.player ? (
 					<MediaPlayer tracks={resumeData.music} artist="Spirit Toy" />
 				) : (
-					<div className="music-peek">
-						{!expanded && (
-							<ul className="track-names">
-								{resumeData.music.map((t) => (
-									<li key={t.id}>
-										<button
-											type="button"
-											aria-pressed={t === track}
-											onClick={() => setTrack(t === track ? null : t)}
-										>
-											<FiPlay aria-hidden="true" />
-											{t.name}
-										</button>
-									</li>
-								))}
-							</ul>
-						)}
-						<div className="tracks" aria-live="polite">
-							{(expanded ? resumeData.music : [track])
-								.filter(Boolean)
-								.map((t) => (
-									<Player key={t.id} track={t} />
-								))}
-						</div>
-						<button
-							type="button"
-							className="button button-quiet expand"
-							aria-expanded={expanded}
-							onClick={toggle}
-						>
-							{expanded ? 'Show song names' : 'Show all players'}
-						</button>
-					</div>
+					<MediaList
+						kind="songs"
+						title="Songs"
+						items={songs}
+						count={5}
+						player={songPlayer}
+					/>
 				)}
 
-				<Videos
-					videos={resumeData.videos}
-					playlist={resumeData.youtubePlaylist}
-					channel={channel}
+				{/* on its own the list is three across */}
+				<MediaList
+					kind="videos"
+					title="Videos"
+					items={videos}
+					count={theme.player ? 6 : 5}
+					player={videoPlayer}
+					more={
+						<Out href={`${channel}/playlists`}>
+							YouTube playlists <FiArrowUpRight aria-hidden="true" />
+						</Out>
+					}
 				/>
 			</div>
 		</section>
