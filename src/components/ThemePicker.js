@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { LuPalette } from 'react-icons/lu'
-import { FaShuffle } from 'react-icons/fa6'
 import ThemeThumb from './ThemeThumb'
 import themes, { GROUPS, surprise } from '../themes'
 import useDismiss from '../useDismiss'
@@ -37,18 +36,8 @@ const ThemePicker = ({ theme, onChange }) => {
 			{open && (
 				<fieldset id="theme-panel" className="theme-panel">
 					<legend className="theme-legend">Theme</legend>
-					<div className="theme-foot">
-						<p className="theme-note">{theme.note}</p>
-						<button
-							type="button"
-							className="theme-surprise"
-							onClick={() => onChange(surprise(theme.id))}
-						>
-							<FaShuffle aria-hidden="true" />
-							Surprise me
-						</button>
-					</div>
-					{GROUPS.map((group) => (
+					<p className="theme-note">{theme.note}</p>
+					{GROUPS.map((group, i) => (
 						<div key={group} role="group" aria-label={group}>
 							<p className="theme-group" aria-hidden="true">
 								{group}
@@ -69,6 +58,17 @@ const ThemePicker = ({ theme, onChange }) => {
 											<span>{t.name}</span>
 										</label>
 									))}
+								{/* one more in the list: any theme but this one */}
+								{i === GROUPS.length - 1 && (
+									<button
+										type="button"
+										className="theme-option"
+										onClick={() => onChange(surprise(theme.id))}
+									>
+										<ThemeThumb id="surprise" />
+										<span>Surprise me</span>
+									</button>
+								)}
 							</div>
 						</div>
 					))}

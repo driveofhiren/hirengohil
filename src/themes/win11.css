@@ -32,7 +32,7 @@
 	font-size: 0.9375rem;
 }
 
-[data-theme='win11'] :is(.button, .theme-surprise) {
+[data-theme='win11'] .button {
 	padding: 0.4375rem 1.375rem;
 	border: 1px solid var(--accent);
 	border-bottom-color: #003e78;
@@ -40,13 +40,13 @@
 	font-weight: 400;
 }
 
-[data-theme='win11'] :is(.button-quiet, .theme-surprise) {
+[data-theme='win11'] .button-quiet {
 	border-color: #c4ccd9 #c4ccd9 #9aa5b8;
 	background: var(--card);
 	color: var(--ink);
 }
 
-[data-theme='win11'] :is(.button-quiet, .theme-surprise):hover {
+[data-theme='win11'] .button-quiet:hover {
 	background: #e8eef7;
 	border-color: #9aa5b8;
 	color: var(--ink);

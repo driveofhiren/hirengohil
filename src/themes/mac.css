@@ -131,21 +131,21 @@
 	background-position: left center;
 }
 
-[data-theme='mac'] :is(.button, .theme-surprise) {
+[data-theme='mac'] .button {
 	padding: 0.4375rem 1.125rem;
 	border: 1px solid transparent;
 	border-radius: 8px;
 	font-weight: 500;
 }
 
-[data-theme='mac'] :is(.button-quiet, .theme-surprise) {
+[data-theme='mac'] .button-quiet {
 	border-color: #c9c9d0;
 	background: #ffffff;
 	color: var(--ink);
 	box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08);
 }
 
-[data-theme='mac'] :is(.button-quiet, .theme-surprise):hover {
+[data-theme='mac'] .button-quiet:hover {
 	border-color: #a9a9b4;
 	background: #ededf2;
 	color: var(--ink);
