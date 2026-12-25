@@ -5,6 +5,7 @@
 // "fonts" is loaded the first time a theme is used.
 // "sideways" makes the journey move across the screen as the page scrolls.
 // "voice" changes the sound of the bars.
+// "player" puts the songs in an old media player.
 // "group" is the theme's shelf in the picker.
 // "desktop" turns sections into windows (desktop.css), and with 'windows' adds a
 // taskbar and a Start menu. "clock" adds the time, and "windows" lets a mouse
@@ -23,6 +24,7 @@ import './quest.css'
 import './boot.css'
 import './desktop.css'
 import './xp.css'
+import './player.css'
 import './win7.css'
 import './win8.css'
 import './win10.css'
@@ -160,8 +162,9 @@ const themes = [
 		id: 'xp',
 		name: 'Windows XP',
 		group: 'PCs',
-		note: 'Green hills, a Start menu and a copy box that never lies',
+		note: 'Green hills, a Start menu and that media player',
 		keys: 'folders',
+		player: true,
 		desktop: 'windows',
 		clock: true,
 		windows: true,

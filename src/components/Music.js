@@ -1,10 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { FiArrowUpRight, FiPlay } from 'react-icons/fi'
 import { FaYoutube } from 'react-icons/fa6'
-
-// https://open.spotify.com/track/ID?si=... -> https://open.spotify.com/embed/track/ID
-const embedUrl = (url) =>
-	url.split('?')[0].replace('spotify.com/', 'spotify.com/embed/')
+import MediaPlayer from './MediaPlayer'
+import { embedUrl } from '../spotify'
 
 const Player = ({ track }) => (
 	<iframe
@@ -88,7 +86,7 @@ const Videos = ({ videos, playlist, channel }) => {
 	)
 }
 
-const Music = ({ resumeData }) => {
+const Music = ({ resumeData, theme }) => {
 	const [expanded, setExpanded] = useState(false)
 	const [track, setTrack] = useState(null)
 	const section = useRef(null)
@@ -107,7 +105,9 @@ const Music = ({ resumeData }) => {
 					<h2>Music</h2>
 					<p>
 						I produce as Spirit Toy. Listen here, or on{' '}
-						<Out href={`https://open.spotify.com/artist/${resumeData.spotifyId}`}>
+						<Out
+							href={`https://open.spotify.com/artist/${resumeData.spotifyId}`}
+						>
 							Spotify
 						</Out>
 						,{' '}
@@ -118,39 +118,43 @@ const Music = ({ resumeData }) => {
 					</p>
 				</div>
 
-				<div className="music-peek">
-					{!expanded && (
-						<ul className="track-names">
-							{resumeData.music.map((t) => (
-								<li key={t.id}>
-									<button
-										type="button"
-										aria-pressed={t === track}
-										onClick={() => setTrack(t === track ? null : t)}
-									>
-										<FiPlay aria-hidden="true" />
-										{t.name}
-									</button>
-								</li>
-							))}
-						</ul>
-					)}
-					<div className="tracks" aria-live="polite">
-						{(expanded ? resumeData.music : [track])
-							.filter(Boolean)
-							.map((t) => (
-								<Player key={t.id} track={t} />
-							))}
+				{theme.player ? (
+					<MediaPlayer tracks={resumeData.music} artist="Spirit Toy" />
+				) : (
+					<div className="music-peek">
+						{!expanded && (
+							<ul className="track-names">
+								{resumeData.music.map((t) => (
+									<li key={t.id}>
+										<button
+											type="button"
+											aria-pressed={t === track}
+											onClick={() => setTrack(t === track ? null : t)}
+										>
+											<FiPlay aria-hidden="true" />
+											{t.name}
+										</button>
+									</li>
+								))}
+							</ul>
+						)}
+						<div className="tracks" aria-live="polite">
+							{(expanded ? resumeData.music : [track])
+								.filter(Boolean)
+								.map((t) => (
+									<Player key={t.id} track={t} />
+								))}
+						</div>
+						<button
+							type="button"
+							className="button button-quiet expand"
+							aria-expanded={expanded}
+							onClick={toggle}
+						>
+							{expanded ? 'Show song names' : 'Show all players'}
+						</button>
 					</div>
-					<button
-						type="button"
-						className="button button-quiet expand"
-						aria-expanded={expanded}
-						onClick={toggle}
-					>
-						{expanded ? 'Show song names' : 'Show all players'}
-					</button>
-				</div>
+				)}
 
 				<Videos
 					videos={resumeData.videos}

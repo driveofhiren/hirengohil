@@ -1,0 +1,650 @@
+/* The media player: a black screen for the pictures, the playlist beside it, and
+   a deck with one big round play button. Skin mode folds it into a small hi-fi
+   with a green display. */
+
+.wmp {
+	--glow: #9be8ff;
+	--rim: #0c1a44;
+	grid-column: 1 / -1;
+	display: grid;
+	grid-template:
+		'top top' auto
+		'screen list' auto
+		'screen spotify' auto
+		'seek seek' auto
+		'deck deck' auto / minmax(0, 1fr) minmax(16rem, 21rem);
+	width: 100%;
+	max-width: 68rem;
+	margin: 0 auto;
+	border: 1px solid var(--rim);
+	border-radius: 14px 14px 30px 30px;
+	background: linear-gradient(#a9c4f0, #5f86cf 2.5rem, #3a5fae 60%, #2a4990);
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.75),
+		inset 0 0 0 1px rgba(255, 255, 255, 0.18),
+		0 10px 24px rgba(0, 0, 0, 0.45);
+	color: #ffffff;
+	font-size: 0.9375rem;
+	line-height: 1.3;
+}
+
+.wmp button {
+	border: 0;
+	color: inherit;
+	font: inherit;
+}
+
+.wmp :focus-visible {
+	outline: 2px solid #ffffff;
+	outline-offset: 2px;
+}
+
+.wmp-top {
+	grid-area: top;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	min-height: 2.75rem;
+	padding: 0.25rem 0.75rem 0.25rem 1.125rem;
+}
+
+.wmp-tab {
+	color: #0b1c4d;
+	font-weight: 700;
+}
+
+.wmp .wmp-skin {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.375rem 0.875rem;
+	border: 1px solid #1d3778;
+	border-radius: 1rem;
+	background: linear-gradient(#4a70bf, #1f3f8c);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.wmp .wmp-skin:hover {
+	background: linear-gradient(#5d86d8, #2a51ac);
+}
+
+.wmp-skin svg {
+	width: 0.8125rem;
+	height: 0.8125rem;
+}
+
+/* The screen */
+.wmp-screen {
+	grid-area: screen;
+	position: relative;
+	margin-left: 0.75rem;
+	border: 1px solid var(--rim);
+	background: #000000;
+	box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.28);
+	overflow: hidden;
+}
+
+.wmp-screen canvas {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+}
+
+.wmp-title {
+	position: relative;
+	margin: 0;
+	padding: 0.75rem 1rem 1.75rem;
+	background: linear-gradient(rgba(0, 0, 0, 0.8), transparent);
+	font-size: 1.125rem;
+	font-weight: 700;
+}
+
+.wmp-artist {
+	display: block;
+	color: #a9c8ff;
+	font-size: 0.875rem;
+	font-weight: 400;
+}
+
+.wmp-led {
+	display: none;
+}
+
+/* What is on the screen: two arrows in the corner */
+.wmp-mode {
+	grid-area: screen;
+	position: relative;
+	display: flex;
+	align-items: center;
+	align-self: end;
+	justify-self: start;
+	margin: 0 0 0.625rem 1.25rem;
+	padding-right: 0.75rem;
+	border-radius: 4px;
+	background: rgba(0, 0, 0, 0.6);
+}
+
+.wmp-mode button {
+	display: grid;
+	place-items: center;
+	width: 2.25rem;
+	height: 2rem;
+	padding: 0;
+	border-radius: 4px;
+	background: none;
+}
+
+.wmp-mode button:hover {
+	background: rgba(255, 255, 255, 0.2);
+}
+
+.wmp-mode span {
+	margin-left: 0.375rem;
+}
+
+/* The playlist */
+.wmp-list {
+	grid-area: list;
+	margin: 0 0.75rem;
+	padding: 0.375rem 0;
+	border: 1px solid var(--rim);
+	background: #0c1430;
+	box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.28);
+	list-style: none;
+}
+
+.wmp-list button {
+	display: flex;
+	justify-content: space-between;
+	gap: 1rem;
+	width: 100%;
+	padding: 0.375rem 0.75rem;
+	background: none;
+	text-align: left;
+}
+
+.wmp-time {
+	color: #a9bde6;
+	font-variant-numeric: tabular-nums;
+}
+
+.wmp-list button:hover {
+	background: #22356f;
+}
+
+.wmp-list [aria-current] {
+	background: #2b50ad;
+	color: #b9ff8a;
+	font-weight: 700;
+}
+
+.wmp-list [aria-current]:hover {
+	background: #2b50ad;
+}
+
+.wmp-list [aria-current] .wmp-time {
+	color: inherit;
+}
+
+.wmp-list button:focus-visible {
+	outline-offset: -2px;
+}
+
+/* Spotify's own bar has its seat kept, so nothing jumps when it comes */
+.wmp-spotify {
+	grid-area: spotify;
+	display: grid;
+	align-items: center;
+	height: 80px;
+	margin: 0.625rem 0.75rem 0;
+	border-radius: 12px;
+	background: rgba(8, 18, 54, 0.45);
+}
+
+.wmp-spotify > * {
+	grid-area: 1 / 1;
+	min-width: 0;
+}
+
+.wmp-spotify p {
+	margin: 0;
+	padding: 0 1rem;
+	color: #d3e0fb;
+	font-size: 0.875rem;
+}
+
+.wmp-spotify iframe {
+	position: relative;
+	display: block;
+	width: 100%;
+	height: 80px;
+	border: 0;
+	border-radius: 12px;
+}
+
+/* The seek bar */
+.wmp-seek {
+	grid-area: seek;
+	margin: 0.5rem 0.75rem 0;
+}
+
+.wmp-seek input {
+	--done: 0%;
+	display: block;
+	width: 100%;
+	height: 1.5rem;
+	margin: 0;
+	background: none;
+	cursor: pointer;
+	appearance: none;
+}
+
+.wmp-seek input:disabled {
+	cursor: default;
+}
+
+.wmp-seek input::-webkit-slider-runnable-track {
+	height: 0.5rem;
+	border: 1px solid var(--rim);
+	border-radius: 0.25rem;
+	background:
+		linear-gradient(var(--glow), #2f9be0) 0 / var(--done) 100% no-repeat,
+		#0f1f52;
+}
+
+.wmp-seek input::-moz-range-track {
+	height: 0.375rem;
+	border: 1px solid var(--rim);
+	border-radius: 0.25rem;
+	background:
+		linear-gradient(var(--glow), #2f9be0) 0 / var(--done) 100% no-repeat,
+		#0f1f52;
+}
+
+.wmp-seek input::-webkit-slider-thumb {
+	width: 0.875rem;
+	height: 1.25rem;
+	margin-top: -0.4375rem;
+	border: 1px solid var(--rim);
+	border-radius: 4px;
+	background: linear-gradient(90deg, #c4d2ee, #ffffff 45%, #8fa7d8);
+	appearance: none;
+}
+
+.wmp-seek input::-moz-range-thumb {
+	width: 0.75rem;
+	height: 1.125rem;
+	border: 1px solid var(--rim);
+	border-radius: 4px;
+	background: linear-gradient(90deg, #c4d2ee, #ffffff 45%, #8fa7d8);
+}
+
+.wmp-seek input:disabled::-webkit-slider-thumb {
+	visibility: hidden;
+}
+
+.wmp-seek input:disabled::-moz-range-thumb {
+	visibility: hidden;
+}
+
+/* The deck: one round button everybody knows, and a trough for the rest */
+.wmp-deck {
+	grid-area: deck;
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 0.25rem;
+	min-height: 3.25rem;
+	margin: 0.375rem 1rem 1.125rem 1.25rem;
+	padding: 0 1.25rem 0 5rem;
+	border: 1px solid var(--rim);
+	border-radius: 1.75rem;
+	background: linear-gradient(#152a66, #274892 55%, #3a62b8);
+	box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.wmp-deck > button {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 2.5rem;
+	height: 2.5rem;
+	padding: 0;
+	border-radius: 50%;
+	background: none;
+}
+
+.wmp-deck > button:hover {
+	background: rgba(255, 255, 255, 0.18);
+}
+
+.wmp-deck > button:active svg {
+	transform: scale(0.88);
+}
+
+.wmp-deck svg {
+	width: 1.125rem;
+	height: 1.125rem;
+}
+
+.wmp-deck > .wmp-play {
+	position: absolute;
+	top: 50%;
+	left: -0.375rem;
+	width: 4.75rem;
+	height: 4.75rem;
+	margin-top: -2.375rem;
+	border: 3px solid #dbe6fb;
+	background:
+		radial-gradient(
+				ellipse 62% 42% at 50% 20%,
+				rgba(255, 255, 255, 0.95),
+				rgba(255, 255, 255, 0.1) 90%,
+				transparent
+			)
+			no-repeat,
+		radial-gradient(circle at 50% 85%, #58c8ff, #1668d8 55%, #0a3a96);
+	box-shadow:
+		0 0 0 1px var(--rim),
+		0 3px 8px rgba(0, 0, 0, 0.5);
+}
+
+.wmp-deck > .wmp-play:hover {
+	background:
+		radial-gradient(
+				ellipse 62% 42% at 50% 20%,
+				#ffffff,
+				rgba(255, 255, 255, 0.15) 90%,
+				transparent
+			)
+			no-repeat,
+		radial-gradient(circle at 50% 85%, #8be0ff, #2a83f2 55%, #0f4ab4);
+}
+
+.wmp-play svg {
+	width: 1.75rem;
+	height: 1.75rem;
+	filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.6));
+}
+
+.wmp-play[aria-label='Play'] svg {
+	margin-left: 0.25rem;
+}
+
+.wmp-deck > .wmp-switch[aria-pressed='true'] {
+	background: #0a1a4a;
+	color: #b9ff8a;
+}
+
+.wmp-status {
+	display: flex;
+	flex: 1;
+	justify-content: flex-end;
+	gap: 0.25rem 1.25rem;
+	min-width: 0;
+	margin: 0;
+	font-size: 0.875rem;
+}
+
+.wmp-clock {
+	flex: none;
+	font-variant-numeric: tabular-nums;
+}
+
+/* Skin mode: brushed metal and green lights */
+.wmp[data-skin='mini'] {
+	--glow: #c2ff9c;
+	--rim: #0b0c12;
+	grid-template:
+		'top' auto
+		'screen' 7.25rem
+		'seek' auto
+		'deck' auto
+		'spotify' auto
+		'list' auto / minmax(0, 1fr);
+	max-width: 25rem;
+	padding-bottom: 0.75rem;
+	border-radius: 4px;
+	background: linear-gradient(
+		100deg,
+		#4b4e60,
+		#2f3140 40%,
+		#3d4052 70%,
+		#262835
+	);
+	box-shadow:
+		inset 1px 1px 0 #8f93aa,
+		inset -1px -1px 0 #14151c,
+		0 10px 24px rgba(0, 0, 0, 0.5);
+}
+
+[data-skin='mini'] .wmp-tab {
+	color: #ece3b8;
+}
+
+/* the stripes either side of the name */
+[data-skin='mini'] .wmp-tab::after {
+	content: '';
+	display: inline-block;
+	width: 6rem;
+	height: 0.5rem;
+	margin-left: 0.75rem;
+	background: repeating-linear-gradient(#ece3b8 0 1px, transparent 1px 3px);
+	opacity: 0.7;
+}
+
+.wmp[data-skin='mini'] .wmp-skin {
+	border-color: #14151c;
+	border-radius: 2px;
+	background: linear-gradient(#6b6f86, #3c3f51);
+}
+
+.wmp[data-skin='mini'] .wmp-skin:hover {
+	background: linear-gradient(#7f849e, #4b4f65);
+}
+
+[data-skin='mini'] :is(.wmp-screen, .wmp-list) {
+	margin: 0 0.75rem;
+	background: #000000;
+	box-shadow:
+		inset 0 0 0 1px #14151c,
+		1px 1px 0 #7a7e94;
+}
+
+[data-skin='mini'] .wmp-led {
+	position: absolute;
+	top: 0.75rem;
+	left: 0.875rem;
+	display: flex;
+	gap: 0.1875rem;
+	color: #35ff57;
+}
+
+.wmp-led svg {
+	height: 2.25rem;
+	fill: currentColor;
+}
+
+[data-skin='mini'] .wmp-screen canvas {
+	inset: auto 0.75rem 0.75rem 0.875rem;
+	width: calc(100% - 1.625rem);
+	height: 2.25rem;
+}
+
+/* the name goes by on the right */
+[data-skin='mini'] .wmp-title {
+	position: absolute;
+	top: 0.75rem;
+	right: 0.75rem;
+	left: 9.25rem;
+	padding: 0.4375rem 0.5rem;
+	border: 1px solid #2a2c38;
+	background: #05140a;
+	color: #35ff57;
+	font-size: 0.9375rem;
+	overflow: hidden;
+	white-space: nowrap;
+}
+
+[data-skin='mini'] .wmp-title > span {
+	display: inline-block;
+	min-width: 100%;
+}
+
+[data-skin='mini'] .wmp-artist {
+	display: inline;
+	color: inherit;
+	font: inherit;
+}
+
+[data-skin='mini'] .wmp-artist::after {
+	content: ' - ';
+}
+
+[data-skin='mini'][data-on] .wmp-title > span {
+	animation: wmp-by 9s linear infinite;
+}
+
+@keyframes wmp-by {
+	0%,
+	15% {
+		transform: none;
+	}
+
+	60% {
+		transform: translateX(-105%);
+	}
+
+	60.01% {
+		transform: translateX(100%);
+	}
+
+	85%,
+	100% {
+		transform: none;
+	}
+}
+
+[data-skin='mini'] .wmp-deck {
+	flex-wrap: wrap;
+	gap: 0.25rem;
+	margin: 0.25rem 0.75rem 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	box-shadow: none;
+}
+
+.wmp[data-skin='mini'] .wmp-deck > button {
+	position: static;
+	flex: 1;
+	width: auto;
+	height: 2.375rem;
+	margin: 0;
+	border: 1px solid #14151c;
+	border-radius: 2px;
+	background: linear-gradient(#d5d8e4, #9297ad);
+	box-shadow: inset 1px 1px 0 #ffffff;
+	color: #1a1c28;
+}
+
+.wmp[data-skin='mini'] .wmp-deck > button:hover {
+	background: linear-gradient(#ffffff, #abb0c6);
+}
+
+.wmp[data-skin='mini'] .wmp-deck > button svg {
+	width: 1rem;
+	height: 1rem;
+	filter: none;
+}
+
+.wmp[data-skin='mini'] .wmp-deck > .wmp-switch[aria-pressed='true'] {
+	background: #10301a;
+	box-shadow: none;
+	color: #35ff57;
+}
+
+/* under the buttons, in small green letters */
+[data-skin='mini'] .wmp-status {
+	flex: 1 0 100%;
+	justify-content: space-between;
+	margin-top: 0.375rem;
+	color: #dfe3f2;
+}
+
+[data-skin='mini'] .wmp-list {
+	margin-top: 0.625rem;
+	font-size: 0.875rem;
+}
+
+[data-skin='mini'] .wmp-list button {
+	color: #35ff57;
+}
+
+[data-skin='mini'] .wmp-time {
+	color: inherit;
+}
+
+[data-skin='mini'] .wmp-list button:hover {
+	background: #10301a;
+}
+
+.wmp[data-skin='mini'] .wmp-list [aria-current] {
+	background: #1423b8;
+	color: #ffffff;
+}
+
+@media (max-width: 900px) {
+	.wmp[data-skin='full'] {
+		grid-template:
+			'top' auto
+			'screen' clamp(13rem, 52vw, 24rem)
+			'seek' auto
+			'deck' auto
+			'spotify' auto
+			'list' auto / minmax(0, 1fr);
+		padding-bottom: 0.75rem;
+		border-radius: 14px;
+	}
+
+	[data-skin='full'] .wmp-screen {
+		margin-right: 0.75rem;
+	}
+
+	[data-skin='full'] .wmp-list {
+		margin-top: 0.625rem;
+	}
+
+	[data-skin='full'] .wmp-deck {
+		margin-bottom: 0.5rem;
+	}
+}
+
+@media (max-width: 760px) {
+	/* the words go under the buttons */
+	[data-skin='full'] .wmp-deck {
+		flex-wrap: wrap;
+		gap: 0;
+		margin: 0.5rem 0.75rem 0.25rem;
+		padding: 0.375rem 0.75rem 0.5rem 4.75rem;
+		border-radius: 1.75rem 1.75rem 1rem 1.75rem;
+	}
+
+	[data-skin='full'] .wmp-deck > button:not(.wmp-play) {
+		width: 2.375rem;
+	}
+
+	[data-skin='full'] .wmp-status {
+		flex: 1 0 100%;
+		justify-content: space-between;
+		padding-left: 0.625rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	[data-skin='mini'][data-on] .wmp-title > span {
+		animation: none;
+	}
+}

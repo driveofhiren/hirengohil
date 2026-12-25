@@ -1,0 +1,423 @@
+import React, { useEffect, useRef, useState } from 'react'
+import {
+	FaBackwardStep,
+	FaCaretLeft,
+	FaCaretRight,
+	FaCompress,
+	FaExpand,
+	FaForwardStep,
+	FaPause,
+	FaPlay,
+	FaRepeat,
+	FaShuffle,
+	FaStop,
+} from 'react-icons/fa6'
+import Visualizer, { MODES } from './Visualizer'
+import { embedUrl, loadSpotify, trackUri } from '../spotify'
+
+// The seven strokes of a digit on an old display, from the top, clockwise, with
+// the one in the middle last.
+const STROKES = [
+	'M2 1h8L8 3H4z',
+	'M10.500 1.500v8L8.500 8V3.500z',
+	'M10.500 10.500v8l-2-2V12z',
+	'M2 19h8l-2-2H4z',
+	'M1.500 10.500v8l2-2V12z',
+	'M1.500 1.500v8L3.500 8V3.500z',
+	'M2.500 10l1.500-1h4l1.500 1L8 11H4z',
+]
+const LIT = {
+	0: [0, 1, 2, 3, 4, 5],
+	1: [1, 2],
+	2: [0, 1, 6, 4, 3],
+	3: [0, 1, 6, 2, 3],
+	4: [5, 6, 1, 2],
+	5: [0, 5, 6, 2, 3],
+	6: [0, 5, 6, 4, 2, 3],
+	7: [0, 1, 2],
+	8: [0, 1, 2, 3, 4, 5, 6],
+	9: [0, 1, 2, 3, 5, 6],
+}
+
+const clock = (seconds) =>
+	`${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`
+
+const Led = ({ seconds }) => (
+	<span className="wmp-led" aria-hidden="true">
+		{clock(seconds)
+			.padStart(5, '0')
+			.split('')
+			.map((c, i) =>
+				c === ':' ? (
+					<svg key={i} viewBox="0 0 4 20">
+						<path d="M1 6h2v2H1zM1 12h2v2H1z" />
+					</svg>
+				) : (
+					<svg key={i} viewBox="0 0 12 20">
+						{STROKES.map((d, n) => (
+							<path key={d} d={d} opacity={LIT[c].includes(n) ? 1 : 0.14} />
+						))}
+					</svg>
+				)
+			)}
+	</span>
+)
+
+const SAYS = {
+	ready: 'Ready',
+	loading: 'Connecting to Spotify…',
+	buffering: 'Buffering…',
+	playing: 'Playing',
+	paused: 'Paused',
+	stopped: 'Stopped',
+	waiting: 'Press play on the Spotify bar to start',
+}
+
+const toSeconds = (time) => {
+	const [m, s] = time.split(':')
+	return m * 60 + Number(s)
+}
+
+// The media player everyone had. The buttons work Spotify's own player, which
+// sits under the screen, so the songs and the plays stay on Spotify.
+const MediaPlayer = ({ tracks, artist }) => {
+	const [at, setAt] = useState(0)
+	const [status, setStatus] = useState('ready')
+	const [position, setPosition] = useState(0)
+	// what Spotify says; people who are not signed in may get a short preview
+	const [length, setLength] = useState(null)
+	const [mode, setMode] = useState(0)
+	const [mini, setMini] = useState(false)
+	const [shuffle, setShuffle] = useState(false)
+	const [repeat, setRepeat] = useState(false)
+	// Spotify's script did not load: show its plain player instead
+	const [plain, setPlain] = useState(false)
+	const slot = useRef(null)
+	const spotify = useRef({ player: null, ready: false, uri: null, tries: 0 })
+	const nudge = useRef(0)
+	const finish = useRef(null)
+
+	const track = tracks[at]
+	const playing = status === 'playing'
+	const full = length || toSeconds(track.time)
+
+	useEffect(() => {
+		const s = spotify.current
+		return () => {
+			clearTimeout(nudge.current)
+			s.gone = true
+			try {
+				s.player?.destroy()
+			} catch (e) {
+				// it is already off the page
+			}
+		}
+	}, [])
+
+	// Spotify can miss a "play" that comes while it is still fetching the song, so
+	// it is asked again when it reports back, a few times at most.
+	const ask = () => {
+		const s = spotify.current
+		if (!s.ready || s.tries < 1) return
+		s.tries -= 1
+		s.player.play()
+	}
+
+	const onUpdate = ({ data }) => {
+		const s = spotify.current
+		// a last word about the song before this one
+		if (data.playingURI && data.playingURI === s.before) return
+		const waiting = data.isPaused && !data.isBuffering
+		if (waiting) ask()
+		// until the song is there, the numbers are all nought
+		if (!data.duration) return
+		const now = data.position / 1000
+		const end = data.duration / 1000
+		// Spotify does not say that a song is over: it stops at the end, or goes
+		// back to the start.
+		const over = now > end - 0.4 || (waiting && now < 1 && s.last > end - 2.5)
+		s.last = now
+		if (over) {
+			s.last = 0
+			if (s.over) return
+			s.over = true
+			finish.current()
+			return
+		}
+		setLength(end)
+		setPosition(now)
+		if (waiting) {
+			setStatus((was) =>
+				was === 'playing' || was === 'buffering' ? 'paused' : was
+			)
+			return
+		}
+		s.tries = 0
+		s.over = false
+		clearTimeout(nudge.current)
+		setStatus(data.isBuffering ? 'buffering' : 'playing')
+	}
+
+	const connect = (api) => {
+		const s = spotify.current
+		if (s.gone || s.player) return
+		// Spotify swaps this for its frame
+		const seat = document.createElement('div')
+		slot.current.appendChild(seat)
+		const { uri } = s
+		api.createController(seat, { uri, width: '100%', height: 80 }, (player) => {
+			s.player = player
+			player.addListener('ready', () => {
+				s.ready = true
+				// another song was picked in the meantime
+				if (s.uri !== uri) player.loadUri(s.uri)
+				ask()
+			})
+			player.addListener('playback_update', onUpdate)
+		})
+	}
+
+	const play = (i) => {
+		const s = spotify.current
+		const first = !s.uri
+		const uri = trackUri(tracks[i].url)
+		setAt(i)
+		setPosition(0)
+		setLength(null)
+		if (plain) return
+		s.before = s.uri === uri ? null : s.uri
+		s.uri = uri
+		s.tries = 6
+		s.last = 0
+		s.over = false
+		setStatus('loading')
+		// Some phones only start a sound when its own button is pressed.
+		clearTimeout(nudge.current)
+		nudge.current = setTimeout(() => setStatus('waiting'), 9000)
+		if (s.ready) {
+			s.player.loadUri(uri)
+			ask()
+		} else if (first) {
+			loadSpotify()
+				.then(connect)
+				.catch(() => {
+					if (s.gone) return
+					clearTimeout(nudge.current)
+					setPlain(true)
+					setStatus('waiting')
+				})
+		}
+	}
+
+	const step = (by) => {
+		if (shuffle && tracks.length > 1) {
+			const others = tracks.map((_, i) => i).filter((i) => i !== at)
+			return play(others[Math.floor(Math.random() * others.length)])
+		}
+		return play((at + by + tracks.length) % tracks.length)
+	}
+
+	const hush = () => {
+		const s = spotify.current
+		s.tries = 0
+		clearTimeout(nudge.current)
+		if (s.ready) s.player.pause()
+	}
+
+	const stop = () => {
+		if (plain || status === 'ready') return
+		hush()
+		spotify.current.last = 0
+		if (spotify.current.ready) spotify.current.player.seek(0)
+		setPosition(0)
+		setStatus('stopped')
+	}
+
+	const busy = playing || status === 'buffering' || status === 'loading'
+
+	const toggle = () => {
+		if (busy) {
+			hush()
+			setStatus('paused')
+		} else if (status === 'paused' && spotify.current.ready && length) {
+			spotify.current.player.resume()
+		} else play(at)
+	}
+
+	// what comes after the end of a song
+	finish.current = () => {
+		if (shuffle || repeat || at < tracks.length - 1) step(1)
+		else stop()
+	}
+
+	const seek = (seconds) => {
+		const s = spotify.current
+		setPosition(seconds)
+		s.last = seconds
+		s.over = false
+		s.player.seek(seconds)
+	}
+
+	const short = length && length < toSeconds(track.time) - 5
+	const says =
+		playing && short
+			? 'Playing a preview. Sign in to Spotify to hear it all'
+			: SAYS[status]
+
+	return (
+		<div
+			className="wmp"
+			data-skin={mini ? 'mini' : 'full'}
+			data-on={playing || undefined}
+		>
+			<div className="wmp-top">
+				<span className="wmp-tab">{mini ? 'Player' : 'Now playing'}</span>
+				<button
+					type="button"
+					className="wmp-skin"
+					onClick={() => setMini(!mini)}
+				>
+					{mini ? (
+						<FaExpand aria-hidden="true" />
+					) : (
+						<FaCompress aria-hidden="true" />
+					)}
+					{mini ? 'Full mode' : 'Skin mode'}
+				</button>
+			</div>
+
+			<div className="wmp-screen">
+				<Visualizer
+					mode={MODES[mode]}
+					mini={mini}
+					playing={playing}
+					idle={status === 'ready'}
+				/>
+				<Led seconds={position} />
+				<p className="wmp-title">
+					<span>
+						<span className="wmp-artist">{artist}</span> {track.name}
+					</span>
+				</p>
+			</div>
+
+			{!mini && (
+				<div className="wmp-mode">
+					<button
+						type="button"
+						aria-label="Previous picture"
+						onClick={() => setMode((mode + MODES.length - 1) % MODES.length)}
+					>
+						<FaCaretLeft aria-hidden="true" />
+					</button>
+					<button
+						type="button"
+						aria-label="Next picture"
+						onClick={() => setMode((mode + 1) % MODES.length)}
+					>
+						<FaCaretRight aria-hidden="true" />
+					</button>
+					<span aria-live="polite">{MODES[mode]}</span>
+				</div>
+			)}
+
+			<ol className="wmp-list">
+				{tracks.map((t, i) => (
+					<li key={t.id}>
+						<button
+							type="button"
+							aria-current={i === at ? 'true' : undefined}
+							onClick={() => play(i)}
+						>
+							<span className="wmp-song">{t.name}</span>
+							<span className="wmp-time">{t.time}</span>
+						</button>
+					</li>
+				))}
+			</ol>
+
+			<div className="wmp-spotify">
+				<p>The songs play from Spotify, right here.</p>
+				<div ref={slot}>
+					{plain && (
+						<iframe
+							key={track.id}
+							src={embedUrl(track.url)}
+							title={`${track.name} on Spotify`}
+							height="80"
+							allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+						/>
+					)}
+				</div>
+			</div>
+
+			<div className="wmp-seek">
+				<input
+					type="range"
+					min="0"
+					max={Math.max(1, Math.floor(full))}
+					value={Math.min(Math.floor(position), Math.floor(full))}
+					disabled={!length}
+					aria-label="Position in the song"
+					aria-valuetext={`${clock(position)} of ${clock(full)}`}
+					style={{ '--done': `${Math.min(100, (position / full) * 100)}%` }}
+					onChange={(e) => seek(Number(e.target.value))}
+				/>
+			</div>
+
+			<div className="wmp-deck">
+				<button
+					type="button"
+					className="wmp-play"
+					aria-label={busy ? 'Pause' : 'Play'}
+					onClick={toggle}
+				>
+					{busy ? (
+						<FaPause aria-hidden="true" />
+					) : (
+						<FaPlay aria-hidden="true" />
+					)}
+				</button>
+				<button type="button" aria-label="Stop" onClick={stop}>
+					<FaStop aria-hidden="true" />
+				</button>
+				<button
+					type="button"
+					aria-label="Previous song"
+					onClick={() => step(-1)}
+				>
+					<FaBackwardStep aria-hidden="true" />
+				</button>
+				<button type="button" aria-label="Next song" onClick={() => step(1)}>
+					<FaForwardStep aria-hidden="true" />
+				</button>
+				<button
+					type="button"
+					className="wmp-switch"
+					aria-label="Shuffle"
+					aria-pressed={shuffle}
+					onClick={() => setShuffle(!shuffle)}
+				>
+					<FaShuffle aria-hidden="true" />
+				</button>
+				<button
+					type="button"
+					className="wmp-switch"
+					aria-label="Repeat"
+					aria-pressed={repeat}
+					onClick={() => setRepeat(!repeat)}
+				>
+					<FaRepeat aria-hidden="true" />
+				</button>
+				<p className="wmp-status">
+					<span role="status">{says}</span>
+					<span className="wmp-clock">
+						{clock(position)} / {clock(full)}
+					</span>
+				</p>
+			</div>
+		</div>
+	)
+}
+
+export default MediaPlayer
