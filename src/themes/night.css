@@ -543,8 +543,8 @@
 		flex: 0.8;
 	}
 
-	[data-theme='night'] .tracks {
-		grid-template-columns: repeat(3, minmax(0, 1fr));
+	[data-theme='night'] .music-grid:not(.is-compact) .tracks {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 }
 
