@@ -561,8 +561,8 @@ const resumeData = {
 	],
 	// Every release on the Spotify artist page, newest first.
 	// A new song needs notes for the player's pictures: see scripts/beats.js.
-	// fullBeats: true says there are notes for the whole song too. Bluehour has none:
-	// the version on Spotify is not the latest one.
+	// fullBeats: true says there are notes for the whole song too. Bluehour's are from
+	// the remaster, which is 2 seconds shorter than the one on Spotify.
 	music: [
 		{
 			id: 1,
@@ -571,6 +571,7 @@ const resumeData = {
 			time: '4:46',
 			year: 2026,
 			cover: 'bluehour',
+			fullBeats: true,
 		},
 		{
 			id: 2,

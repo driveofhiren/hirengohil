@@ -31,7 +31,7 @@ it('has notes for what Spotify plays of every song', async () => {
 
 it('has notes for whole songs', async () => {
 	const whole = resumeData.music.filter((track) => track.fullBeats)
-	expect(whole).toHaveLength(9)
+	expect(whole).toHaveLength(10)
 	for (const track of whole) {
 		const [minutes, seconds] = track.time.split(':').map(Number)
 		const notes = await loadBeats(track, minutes * 60 + seconds)
