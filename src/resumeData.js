@@ -561,7 +561,8 @@ const resumeData = {
 	],
 	// Every release on the Spotify artist page, newest first.
 	// A new song needs notes for the player's pictures: see scripts/beats.js.
-	// fullBeats: true says there are notes for the whole song too.
+	// fullBeats: true says there are notes for the whole song too. Bluehour has none:
+	// the version on Spotify is not the latest one.
 	music: [
 		{
 			id: 1,
@@ -578,6 +579,7 @@ const resumeData = {
 			time: '3:33',
 			year: 2025,
 			cover: 'loopchild',
+			fullBeats: true,
 		},
 		{
 			id: 3,
@@ -586,6 +588,7 @@ const resumeData = {
 			time: '3:45',
 			year: 2024,
 			cover: 'neuroweave',
+			fullBeats: true,
 		},
 		{
 			id: 4,
@@ -594,6 +597,7 @@ const resumeData = {
 			time: '2:22',
 			year: 2024,
 			cover: 'tanha',
+			fullBeats: true,
 		},
 		{
 			id: 5,
@@ -602,6 +606,7 @@ const resumeData = {
 			time: '4:20',
 			year: 2024,
 			cover: 'mahiya',
+			fullBeats: true,
 		},
 		{
 			id: 6,
@@ -610,6 +615,7 @@ const resumeData = {
 			time: '3:17',
 			year: 2024,
 			cover: 'masters',
+			fullBeats: true,
 		},
 		{
 			id: 7,
@@ -618,6 +624,7 @@ const resumeData = {
 			time: '4:00',
 			year: 2024,
 			cover: 'masters',
+			fullBeats: true,
 		},
 		{
 			id: 8,
@@ -626,6 +633,7 @@ const resumeData = {
 			time: '3:33',
 			year: 2024,
 			cover: 'tranquil',
+			fullBeats: true,
 		},
 		{
 			id: 9,
@@ -634,6 +642,7 @@ const resumeData = {
 			time: '3:31',
 			year: 2021,
 			cover: 'ashle',
+			fullBeats: true,
 		},
 		{
 			id: 10,
@@ -642,6 +651,7 @@ const resumeData = {
 			time: '3:34',
 			year: 2021,
 			cover: 'osho-wave',
+			fullBeats: true,
 		},
 	],
 

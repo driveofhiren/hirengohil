@@ -131,6 +131,34 @@ it('pauses, goes on and stops', async () => {
 	expect(player.restart).toHaveBeenCalledTimes(1)
 })
 
+it('stays where you skip to while Spotify still tells the old place', async () => {
+	await startSong()
+	const bar = $('.wmp-seek input')
+	const value = Object.getOwnPropertyDescriptor(
+		HTMLInputElement.prototype,
+		'value'
+	)
+	act(() => {
+		value.set.call(bar, '90')
+		bar.dispatchEvent(new Event('input', { bubbles: true }))
+	})
+	expect(player.seek).toHaveBeenCalledWith(90)
+	await news({ position: 5200 })
+	expect(bar.value).toBe('90')
+	await news({ position: 91000 })
+	expect(bar.value).toBe('91')
+	// it did not skip after all
+	act(() => {
+		value.set.call(bar, '150')
+		bar.dispatchEvent(new Event('input', { bubbles: true }))
+	})
+	const later = Date.now() + 3000
+	const clock = jest.spyOn(Date, 'now').mockReturnValue(later)
+	await news({ position: 95000 })
+	clock.mockRestore()
+	expect(bar.value).toBe('95')
+})
+
 it('goes on to the next song, and stops after the last', async () => {
 	await startSong()
 	const first = { player, listeners }

@@ -22,9 +22,12 @@ const fetchNotes = (name) => {
 // another length are about other music
 export const loadBeats = async (track, length) => {
 	const id = trackUri(track.url).split(':').pop()
-	const names = [`${id}-preview`, ...(track.fullBeats ? [id] : [])]
-	const notes = await Promise.all(names.map(fetchNotes))
-	return notes.find((n) => n && Math.abs(n.seconds - length) < 1) || null
+	const fits = (notes) => notes && Math.abs(notes.seconds - length) < 1
+	const preview = await fetchNotes(`${id}-preview`)
+	if (fits(preview)) return preview
+	// known to be the whole song
+	const whole = length && track.fullBeats ? await fetchNotes(id) : null
+	return fits(whole) ? whole : null
 }
 
 // how much of the last hit is left at a moment: 1 as it lands, then fading
