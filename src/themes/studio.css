@@ -213,8 +213,6 @@
 /* Journey: a mixing timeline. Every stop is a track, and its clip starts and
    ends when the job did. The playhead follows the scroll. */
 [data-theme='studio'] .stops {
-	--first: 2014;
-	--span: 13;
 	position: relative;
 	border-radius: 16px;
 	background: #17191a;
@@ -312,9 +310,9 @@
 	[data-theme='studio'] .stop {
 		grid-template-columns: var(--head) minmax(0, 1fr);
 		grid-template-rows: auto auto auto auto 1fr;
-		/* a line for every year, 2014 to 2027 */
+		/* a line for every year */
 		background: linear-gradient(90deg, #2a2d2f 0 1px, transparent 1px)
-			var(--head) 0 / calc((100% - var(--head)) / 13) 100%;
+			var(--head) 0 / calc((100% - var(--head)) / var(--span)) 100%;
 	}
 
 	[data-theme='studio'] .stop-card > * {

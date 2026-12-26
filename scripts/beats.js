@@ -6,7 +6,7 @@
 //   node scripts/beats.js preview.mp3 public/beats/<spotify track id>-preview.json
 const { execFileSync } = require('child_process')
 const { writeFileSync } = require('fs')
-const listen = require('./listen')
+const listen = require('../src/listen')
 
 const [input, output, length] = process.argv.slice(2)
 if (!output) {

@@ -1,4 +1,5 @@
 import {
+	FaBriefcase,
 	FaBuildingColumns,
 	FaChartColumn,
 	FaClapperboard,
@@ -8,6 +9,7 @@ import {
 	FaFolderOpen,
 	FaGlobe,
 	FaGraduationCap,
+	FaHandHoldingHeart,
 	FaHeadset,
 	FaImages,
 	FaMusic,
@@ -17,8 +19,8 @@ import {
 	FaShieldHalved,
 } from 'react-icons/fa6'
 
-// One icon for every stop on the journey, by its id in resumeData.js.
-export const STOP_ICONS = {
+// One icon for every stop on the journey, by its id in content.json.
+const STOP_ICONS = {
 	shivam: FaComputer,
 	gtu: FaGraduationCap,
 	numerator: FaChartColumn,
@@ -30,6 +32,16 @@ export const STOP_ICONS = {
 	gatestone: FaBuildingColumns,
 	accenture: FaRobot,
 }
+
+// for stops added in the dashboard
+const KIND_ICONS = {
+	work: FaBriefcase,
+	freelance: FaCode,
+	volunteer: FaHandHoldingHeart,
+	study: FaGraduationCap,
+}
+
+export const stopIcon = ({ id, kind }) => STOP_ICONS[id] || KIND_ICONS[kind]
 
 // And one for every section, by its id on the page.
 export const SECTION_ICONS = {

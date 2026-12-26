@@ -290,7 +290,7 @@
 
 	/* what the chart is about */
 	[data-theme='news'] .bars::before {
-		content: 'Career, rising: ten stops, 2014 to 2026';
+		content: 'Career, rising: every stop so far';
 		position: absolute;
 		top: -2.5rem;
 		left: 0.75rem;

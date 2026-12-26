@@ -1,12 +1,31 @@
-import React from 'react';
-import ReactDOM from 'react-dom';
-import './index.css';
-import App from './App';
-import * as serviceWorker from './serviceWorker';
+import React, { lazy, Suspense } from 'react'
+import ReactDOM from 'react-dom'
+import './index.css'
+import App from './App'
+import { isDraft } from './resumeData'
+import * as serviceWorker from './serviceWorker'
 
-ReactDOM.render(<App />, document.getElementById('root'));
+// for the owner, to change what the site says
+const Admin = lazy(() => import('./admin/Admin'))
 
-// If you want your app to work offline and load faster, you can change
-// unregister() to register() below. Note this comes with some pitfalls.
-// Learn more about service workers: http://bit.ly/CRA-PWA
-serviceWorker.unregister();
+const admin = window.location.pathname.replace(/\/$/, '') === '/admin'
+
+ReactDOM.render(
+	admin ? (
+		<Suspense fallback={null}>
+			<Admin />
+		</Suspense>
+	) : (
+		<>
+			{isDraft && (
+				<p className="draft-note">
+					Only you see this. Go back to the dashboard to publish it.
+				</p>
+			)}
+			<App />
+		</>
+	),
+	document.getElementById('root')
+)
+
+serviceWorker.unregister()

@@ -795,6 +795,15 @@ a.tile:hover svg,
 	transform: scale(1.03);
 }
 
+/* sets made in the dashboard */
+.sheet-more {
+	grid-template-columns: repeat(auto-fill, minmax(min(11rem, 45%), 1fr));
+}
+
+.sheet-more .art {
+	aspect-ratio: 1;
+}
+
 /* one large post and six small ones fill 5 x 2 exactly */
 .sheet-nullzec {
 	grid-template-columns: repeat(5, 1fr);
@@ -1481,4 +1490,21 @@ input:focus-visible + .theme-thumb {
 	.project-row svg {
 		transition: none;
 	}
+}
+
+/* over a page that shows changes from the dashboard before they are published */
+.draft-note {
+	position: fixed;
+	z-index: 90;
+	bottom: 0.75rem;
+	left: 50%;
+	width: max-content;
+	max-width: calc(100% - 1.5rem);
+	padding: 0.5rem 1rem;
+	border-radius: 8px;
+	background: #1c2230;
+	color: #ffffff;
+	font: 600 0.9375rem/1.4 system-ui, sans-serif;
+	text-align: center;
+	transform: translateX(-50%);
 }
