@@ -28,6 +28,8 @@ const resumePdf = async (data, { lib, fontkit, fonts }) => {
 	doc.setTitle(`${data.name} - Resume`)
 	doc.setAuthor(data.name)
 	doc.setSubject(data.headline)
+	doc.setKeywords(data.targetRoles)
+	doc.setLanguage('en-CA')
 
 	let page
 	let y
@@ -141,21 +143,29 @@ const resumePdf = async (data, { lib, fontkit, fonts }) => {
 
 	heading('Summary')
 	write([{ text: data.summary }])
+	if (data.targetRoles.length) {
+		y -= 2
+		write([
+			{ text: 'Target roles: ', bold: true },
+			{ text: data.targetRoles.join(', ') },
+		])
+	}
 
 	heading('Skills')
-	data.skills.forEach(({ group, items }) => {
+	const skills = data.skills.filter((s) => s.resume)
+	skills.forEach(({ group, items }) => {
 		write([{ text: `${group}: `, bold: true }, { text: items.join(', ') }])
 	})
 
 	KINDS.forEach(([title, kinds]) => {
 		const jobs = data.jobs
-			.filter((job) => kinds.includes(job.kind))
+			.filter((job) => job.resume && kinds.includes(job.kind))
 			.sort(newest)
 		if (jobs.length) heading(title, 60)
 		jobs.forEach((job) => {
 			room(LINE * 4)
 			y -= 3
-			write([{ text: job.title, bold: true }])
+			write([{ text: job.resumeTitle || job.title, bold: true }])
 			write(
 				joined(
 					[job.legalName || job.org, job.place, job.when].map((text) => ({
@@ -163,9 +173,8 @@ const resumePdf = async (data, { lib, fontkit, fonts }) => {
 					}))
 				)
 			)
-			job.points.forEach((text) =>
-				write([{ text }], { indent: 14, bullet: true })
-			)
+			const points = job.resumePoints?.length ? job.resumePoints : job.points
+			points.forEach((text) => write([{ text }], { indent: 14, bullet: true }))
 		})
 	})
 
@@ -173,19 +182,22 @@ const resumePdf = async (data, { lib, fontkit, fonts }) => {
 	if (projects.length) heading('Projects')
 	projects.forEach((p) => {
 		// addresses that only a computer could love are left out
+		const tech = p.tech ? ` ${p.tech}.` : ''
 		const short = p.url && !/\d{6}/.test(p.url) && host(p.url)
 		write(
 			[
 				{ text: p.name, bold: true, ...(p.url && { url: p.url }) },
 				...(short ? [{ text: ` (${short})`, url: p.url }] : []),
 				{ text: `${p.when ? ` | ${p.when}` : ''}: ` },
-				{ text: `${p.description}${p.tech ? ` ${p.tech}.` : ''}` },
+				{ text: p.resumeText || `${p.description}${tech}` },
 			],
 			{ indent: 14, bullet: true }
 		)
 	})
 
-	const studies = data.jobs.filter((job) => job.kind === 'study').sort(newest)
+	const studies = data.jobs
+		.filter((job) => job.resume && job.kind === 'study')
+		.sort(newest)
 	if (studies.length) heading('Education')
 	studies.forEach((s) => {
 		room(LINE * 2)
@@ -193,7 +205,7 @@ const resumePdf = async (data, { lib, fontkit, fonts }) => {
 		write(joined([s.org, s.place, s.when].map((text) => ({ text }))))
 	})
 
-	if (data.certifications.length) heading('Certifications and Courses')
+	if (data.certifications.length) heading('Certifications')
 	data.certifications.forEach((c) => {
 		const courses = c.courses.map((course) => course.name).join('; ')
 		write(

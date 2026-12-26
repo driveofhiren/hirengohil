@@ -2,8 +2,15 @@
 	"name": "Hiren Gohil",
 	"role": "AI support and forward deployed engineering",
 	"intro": "I solve complex problems and explain the fix in simple terms. I support an enterprise AI platform at Accenture, and I build AI systems and pipelines of my own.",
-	"headline": "Technical Support Specialist | AI Systems | Forward Deployed Engineering",
-	"summary": "Technical Support Specialist and AI builder who works the forward deployed way: start with the customer, find the real problem, then build and ship the fix. Provides Tier 1 and Tier 2 support for an enterprise AI platform at Accenture, troubleshooting APIs, connectors and MCP integrations, handling SEV1 cases and helping developers as an official community forum moderator. Reduced engineering escalations by an estimated 30% using AI investigation agents. Builds AI systems and pipelines end to end in Python, from computer vision to audio, and full-stack web apps with React and Node.js. Google IT Support certified.",
+	"headline": "Technical Support Specialist | AI and API Support | Forward Deployed Engineering",
+	"summary": "Technical Support Specialist with experience in enterprise AI support, API troubleshooting and full-stack development. Provides Tier 1 and Tier 2 support for an enterprise AI platform at Accenture, covering APIs, connectors, Model Context Protocol (MCP) integrations and SEV1 incidents. Reduced engineering escalations by an estimated 30% with AI investigation agents, and designed and built a team platform that raised productivity by an estimated 15%. Builds AI pipelines in Python and web applications with React and Node.js, from problem discovery to deployment. Google IT Support certified.",
+	"targetRoles": [
+		"Technical Support Engineer",
+		"AI Support Engineer",
+		"Solutions Engineer",
+		"Implementation Specialist",
+		"Forward Deployed Engineer"
+	],
 	"location": "Ontario, Canada",
 	"phone": "+1-437-799-3689",
 	"email": "hirengohil7792@gmail.com",
@@ -58,7 +65,8 @@
 				"Resolved operating system errors, malware infections and application conflicts using Windows PE, MemTest86, Hiren's Boot CD and antivirus scanners.",
 				"Helped customers troubleshoot technical issues, with timely resolution and strong customer satisfaction."
 			],
-			"site": true
+			"site": true,
+			"resume": false
 		},
 		{
 			"id": "gtu",
@@ -73,7 +81,8 @@
 			"code": "BDQ",
 			"line": "In my last term I built TorpoDect, which spots a drowsy driver and sounds an alarm.",
 			"points": [],
-			"site": true
+			"site": true,
+			"resume": true
 		},
 		{
 			"id": "numerator",
@@ -96,7 +105,14 @@
 				"Managed daily targets and timelines for on-time client reports, escalating data issues to supervisors.",
 				"Followed data classification policies for sensitive, confidential and public data."
 			],
-			"site": true
+			"site": true,
+			"resume": true,
+			"resumePoints": [
+				"Managed US and Canadian consumer panel data that supports business insights and client reporting.",
+				"Analyzed, organized and classified large purchase datasets, applying consumer goods (FMCG) market knowledge.",
+				"Customized internal dashboards to track daily volume, targets and accuracy.",
+				"Performed quality control and data validation, escalating data issues to keep client reports accurate and on time."
+			]
 		},
 		{
 			"id": "freelance",
@@ -119,7 +135,15 @@
 				"Provide IT solutions for hardware, operating systems, software, Microsoft 365, networks and virtual machines.",
 				"Create and edit video, audio and graphics with Adobe Creative Suite and FL Studio."
 			],
-			"site": true
+			"site": true,
+			"resume": true,
+			"resumePoints": [
+				"Design, build and deploy full-stack web applications with React, Node.js, Express, MongoDB and Firebase.",
+				"Develop REST and GraphQL APIs and back-end services in Python and Node.js, hosted on Vercel and Google Cloud.",
+				"Build AI pipelines in Python end to end, combining computer vision, audio models and generative AI.",
+				"Build business websites and online stores with WordPress, PHP and MySQL.",
+				"Provide IT support for hardware, operating systems, Microsoft 365, networks and virtual machines."
+			]
 		},
 		{
 			"id": "conestoga",
@@ -134,7 +158,8 @@
 			"code": "YKF",
 			"line": "Built ShiftTime, an employee scheduling app, as the team capstone.",
 			"points": [],
-			"site": true
+			"site": true,
+			"resume": true
 		},
 		{
 			"id": "nullzec",
@@ -155,7 +180,13 @@
 				"Created website designs and user interfaces that improved user experience and engagement.",
 				"Managed and updated the company's social media presence on Instagram, Twitter and LinkedIn to grow engagement and brand awareness."
 			],
-			"site": true
+			"site": true,
+			"resume": true,
+			"resumeTitle": "Graphic Designer and Media Creator",
+			"resumePoints": [
+				"Researched phishing, ransomware, social engineering and DDoS attacks each week to plan security awareness content.",
+				"Wrote and designed posts that explain multi-factor authentication, patching, backups, supply chain risk and data privacy."
+			]
 		},
 		{
 			"id": "kellyconnect",
@@ -180,7 +211,15 @@
 				"Coordinated follow-up appointments for advanced troubleshooting and maintenance.",
 				"Investigated billing and fraud concerns, processed account requests and resolved customer complaints."
 			],
-			"site": true
+			"site": true,
+			"resume": true,
+			"resumePoints": [
+				"Provided remote technical support for smartphones, computers and other devices in a high-volume contact centre.",
+				"Diagnosed iOS and macOS hardware, software and application issues with remote diagnostics and screen sharing.",
+				"Logged, prioritized and escalated technical issues in the ticketing system to meet service level agreements (SLAs).",
+				"Isolated root causes step by step, documented recurring issues and worked with cross-functional teams on fixes.",
+				"Investigated billing and fraud concerns, processed account requests and resolved customer complaints."
+			]
 		},
 		{
 			"id": "canyon",
@@ -202,7 +241,13 @@
 				"Mixed and mastered tracks using EQ, reverb and delay automation, loudness balancing and stereo testing.",
 				"Created graphic designs for web and social content."
 			],
-			"site": true
+			"site": true,
+			"resume": true,
+			"resumeTitle": "Web and Media Intern",
+			"resumePoints": [
+				"Developed and maintained interactive web applications with React and Python (Flask, Django).",
+				"Customized and managed WordPress themes and plugins, integrating custom code and third-party APIs."
+			]
 		},
 		{
 			"id": "gatestone",
@@ -226,7 +271,13 @@
 				"Reviewed and updated client credit and account files, and completed required documentation.",
 				"Protected confidential customer, credit and account information in line with company and client policies."
 			],
-			"site": true
+			"site": true,
+			"resume": true,
+			"resumePoints": [
+				"Resolved customer concerns on past-due accounts and negotiated payments toward daily targets.",
+				"Evaluated financial status and credit information to propose payment plans, hardship programs and debt restructuring.",
+				"Protected confidential customer, credit and account information in line with company and client policies."
+			]
 		},
 		{
 			"id": "accenture",
@@ -255,7 +306,18 @@
 				"Designed and developed a centralized team platform with a ticket tracker, dashboards, schedule planner, shift swaps, SME requests and knowledge hub to improve engagement and raise productivity by an estimated 15%.",
 				"Work with cross-functional teams and share best practices that strengthen the team knowledge base."
 			],
-			"site": true
+			"site": true,
+			"resume": true,
+			"resumePoints": [
+				"Resolve Tier 1 and Tier 2 technical cases for enterprise customers of an AI platform in a 24/7 global operation.",
+				"Troubleshoot APIs, connectors and MCP integrations by analyzing network calls, logs and error codes.",
+				"Reduced engineering escalations by an estimated 30% by resolving complex issues with AI investigation agents.",
+				"Handle SEV1 incidents from enterprise and forum channels within required service level agreements (SLAs).",
+				"Reproduce issues, isolate the root cause and manage bugs end to end, escalating to engineering with clear evidence.",
+				"Designed and developed a team platform with ticket tracking, dashboards, scheduling, SME requests and a knowledge hub, raising productivity by an estimated 15%.",
+				"Moderate the official developer community forum, solving user issues and gathering feature requests and product feedback.",
+				"Investigate AI model behaviour issues, submit detailed reports and maintain high scores in internal quality reviews."
+			]
 		}
 	],
 	"skills": [
@@ -269,7 +331,8 @@
 				"API and MCP integrations",
 				"Product feedback to engineering",
 				"Technical communication"
-			]
+			],
+			"resume": true
 		},
 		{
 			"group": "AI systems and pipelines",
@@ -281,9 +344,10 @@
 				"AI connectors",
 				"Prompt engineering",
 				"Computer vision (YOLO, OpenCV)",
-				"Audio AI (source separation, audio to MIDI)",
+				"Audio AI (source separation, MIDI)",
 				"Model behaviour analysis"
-			]
+			],
+			"resume": true
 		},
 		{
 			"group": "Technical support",
@@ -291,13 +355,17 @@
 				"Tier 1 and Tier 2 support",
 				"Remote support",
 				"Troubleshooting",
-				"Root cause and log analysis",
-				"API and network call analysis",
-				"Issue reproduction, bug triage",
+				"Root cause analysis",
+				"Log analysis",
+				"API troubleshooting",
+				"Network call analysis",
+				"Issue reproduction",
+				"Bug triage",
 				"Incident management (SEV1)",
 				"Escalation management",
 				"SLA and KPI reporting"
-			]
+			],
+			"resume": true
 		},
 		{
 			"group": "Ticketing and CRM",
@@ -307,7 +375,8 @@
 				"Salesforce, CRM systems",
 				"Help desk ticketing",
 				"ITSM"
-			]
+			],
+			"resume": true
 		},
 		{
 			"group": "Data and insights",
@@ -317,17 +386,19 @@
 				"Dashboards",
 				"Data classification",
 				"Quality control",
-				"Advanced Excel (macros, pivot tables)"
-			]
+				"Excel (macros, pivot tables)"
+			],
+			"resume": true
 		},
 		{
 			"group": "Microsoft 365 and identity",
 			"items": [
-				"Exchange Online, SharePoint",
+				"Microsoft 365 administration (Exchange Online, SharePoint)",
 				"Teams, Intune",
 				"Active Directory (users, groups, Group Policy, OUs)",
 				"Google Workspace admin"
-			]
+			],
+			"resume": true
 		},
 		{
 			"group": "Networking",
@@ -337,9 +408,10 @@
 				"Routing and switching",
 				"RDP, SSH, HTTP/HTTPS",
 				"SMTP, POP3, IMAP",
-				"Firewall setup (Palo Alto, Cisco, Check Point)",
-				"Network monitoring"
-			]
+				"Basic firewall setup (Palo Alto, Cisco, Check Point)",
+				"Network troubleshooting and monitoring"
+			],
+			"resume": true
 		},
 		{
 			"group": "Cloud and virtualization",
@@ -347,7 +419,8 @@
 				"AWS, GCP, Vercel",
 				"Docker",
 				"VMware, Hyper-V (VM deployment, snapshots)"
-			]
+			],
+			"resume": true
 		},
 		{
 			"group": "Monitoring and security",
@@ -356,7 +429,8 @@
 				"SIEM integration",
 				"Endpoint security",
 				"Antivirus, EDR"
-			]
+			],
+			"resume": true
 		},
 		{
 			"group": "Systems and hardware",
@@ -367,7 +441,8 @@
 				"PC building, break/fix",
 				"Malware removal",
 				"Remote diagnostics (TeamViewer, AnyDesk)"
-			]
+			],
+			"resume": true
 		},
 		{
 			"group": "Web development",
@@ -379,18 +454,26 @@
 				"REST APIs, GraphQL",
 				"MongoDB, MySQL, Firebase",
 				"Git"
-			]
+			],
+			"resume": true
 		},
 		{
-			"group": "Collaboration and media",
+			"group": "Collaboration",
 			"items": [
 				"Slack, Zoom, Teams, Webex",
 				"DocuSign",
+				"Community moderation"
+			],
+			"resume": true
+		},
+		{
+			"group": "Design and media",
+			"items": [
 				"Figma, Photoshop, Illustrator",
 				"Premiere Pro, After Effects, Audition",
-				"FL Studio",
-				"Community moderation"
-			]
+				"FL Studio"
+			],
+			"resume": false
 		}
 	],
 	"certifications": [
@@ -460,7 +543,8 @@
 			"tech": "",
 			"url": "",
 			"featured": true,
-			"resume": true
+			"resume": true,
+			"resumeText": "Scheduling and live operations app for shift-based teams, with shift planning, swaps, task tracking and insights. New version of ShiftTime, a team capstone with Stripe payments built with React, Node.js and Flutter."
 		},
 		{
 			"name": "MusicAI",
@@ -470,7 +554,8 @@
 			"tech": "Python, YOLO, OpenCV, Places365, generative AI",
 			"url": "https://back-493224371746.us-east1.run.app/",
 			"featured": true,
-			"resume": true
+			"resume": true,
+			"resumeText": "Real-time AI application that analyzes live video with computer vision and generates audio from the objects, scenes and lighting it detects. Python, YOLO, OpenCV, Places365, generative AI."
 		},
 		{
 			"name": "Judgement",
@@ -480,7 +565,8 @@
 			"tech": "React, Node.js, WebSocket",
 			"url": "https://cardgame-alpha-inky.vercel.app/",
 			"featured": true,
-			"resume": true
+			"resume": true,
+			"resumeText": "Real-time multiplayer card game. React, Node.js, WebSocket."
 		},
 		{
 			"name": "Video2Sound",
@@ -490,7 +576,8 @@
 			"tech": "Python, Demucs, audio-to-MIDI models, FL Studio, Serum",
 			"url": "",
 			"featured": true,
-			"resume": true
+			"resume": true,
+			"resumeText": "AI pipeline that separates the audio of a song or video into its parts, detects notes, tempo and bars, and rebuilds it as an editable project. Python, Demucs, audio-to-MIDI models."
 		},
 		{
 			"name": "YourStars",
@@ -500,7 +587,8 @@
 			"tech": "React, Node.js, Express, MongoDB, Firebase",
 			"url": "https://yourstars.vercel.app/",
 			"featured": false,
-			"resume": true
+			"resume": true,
+			"resumeText": "Community with live chat. React, Node.js, MongoDB, Firebase."
 		},
 		{
 			"name": "ShiftTime",
@@ -510,7 +598,7 @@
 			"tech": "React, Node.js, Flutter",
 			"url": "https://shifttime.vercel.app/",
 			"featured": false,
-			"resume": true
+			"resume": false
 		},
 		{
 			"name": "TorpoDect",
@@ -520,7 +608,8 @@
 			"tech": "Python, Raspberry Pi",
 			"url": "https://github.com/driveofhiren/TorpoDect",
 			"featured": false,
-			"resume": true
+			"resume": false,
+			"resumeText": "Driver safety system that detects drowsiness through face and eye monitoring and sounds an alarm. Python, Raspberry Pi."
 		},
 		{
 			"name": "Employee Management Portal",
