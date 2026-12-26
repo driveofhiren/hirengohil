@@ -158,9 +158,14 @@ const MediaPlayer = ({ tracks, artist }) => {
 			if (!data.isBuffering) ask()
 			return
 		}
+		const now = data.position / 1000
+		// after a skip, the first report is still about the old place
+		if (s.aim && Date.now() < s.aim.until && Math.abs(now - s.aim.to) > 2) {
+			return
+		}
+		s.aim = null
 		const resting = data.isPaused && !data.isBuffering
 		if (resting) ask()
-		const now = data.position / 1000
 		const end = data.duration / 1000
 		// Spotify does not say that a song is over: it stops at the end, or goes
 		// back to the start.
@@ -223,6 +228,7 @@ const MediaPlayer = ({ tracks, artist }) => {
 		s.tries = 3
 		s.last = 0
 		s.over = false
+		s.aim = null
 		setStatus('loading')
 		// so they are here when the song is
 		loadBeats(tracks[i])
@@ -288,6 +294,7 @@ const MediaPlayer = ({ tracks, artist }) => {
 		heard.tell(seconds, false)
 		s.last = seconds
 		s.over = false
+		s.aim = { to: seconds, until: Date.now() + 2500 }
 		s.player.seek(seconds)
 	}
 

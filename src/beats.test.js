@@ -24,8 +24,22 @@ it('has notes for what Spotify plays of every song', async () => {
 			Math.floor(seconds * notes.fps) * notes.bands
 		)
 		expect(notes.kicks.length).toBeGreaterThan(10)
-		// the whole song is not the preview
-		expect(await loadBeats(track, 200)).toBe(null)
+		// some other length is some other music
+		expect(await loadBeats(track, 100)).toBe(null)
+	}
+})
+
+it('has notes for whole songs', async () => {
+	const whole = resumeData.music.filter((track) => track.fullBeats)
+	expect(whole).toHaveLength(9)
+	for (const track of whole) {
+		const [minutes, seconds] = track.time.split(':').map(Number)
+		const notes = await loadBeats(track, minutes * 60 + seconds)
+		expect(notes.kicks.length).toBeGreaterThan(100)
+		// all the way through, not only at the start
+		expect(notes.levels.length / notes.bands / notes.fps).toBeGreaterThan(
+			notes.seconds - 10
+		)
 	}
 })
 

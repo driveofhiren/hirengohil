@@ -126,8 +126,10 @@ const onTheBeat = (kicks, snaps, seconds) => {
 			(fit(kicks, sixteenth).size + fit(snaps, sixteenth).size) / total
 		if (score > tempo.score) tempo = { score, bpm, sixteenth }
 	}
+	// a few hits fit some tempo by luck, many do not
+	const sure = 0.3 + 2 / Math.sqrt(kicks.length + snaps.length)
 	const near = (hits) => {
-		if (tempo.score < 0.5) return hits
+		if (tempo.score < sure) return hits
 		const { sixteenth } = tempo
 		const { first } = fit(hits, sixteenth)
 		return hits.filter(([ms]) => {

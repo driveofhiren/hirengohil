@@ -204,9 +204,11 @@ const Visualizer = ({ look, playing, idle, style, notes, clock, stage }) => {
 		g.fillRect(0, 0, canvas.width, canvas.height)
 		frame = requestAnimationFrame(loop)
 		if (!window.IntersectionObserver) return () => cancelAnimationFrame(frame)
-		const watch = new IntersectionObserver(([entry]) => {
-			const back = entry.isIntersecting && !seen
-			seen = entry.isIntersecting
+		const watch = new IntersectionObserver((entries) => {
+			// a quick scroll can bring more than one; the last is how it is now
+			const { isIntersecting } = entries[entries.length - 1]
+			const back = isIntersecting && !seen
+			seen = isIntersecting
 			last = 0
 			if (back && !frame) frame = requestAnimationFrame(loop)
 		})
