@@ -341,7 +341,7 @@
 				"Delivered printables and digital content within tight deadlines, contributing to the successful execution of the tech fest"
 			],
 			"site": true,
-			"resume": true,
+			"resume": false,
 			"resumePoints": []
 		},
 		{
