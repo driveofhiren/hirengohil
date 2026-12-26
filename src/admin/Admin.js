@@ -3,7 +3,15 @@ import { FiArrowUpRight } from 'react-icons/fi'
 import bundled from '../content.json'
 import Fields, { Desk } from './Fields'
 import sections, { problems, tidy } from './sections'
-import { BRANCH, buildState, CONTENT, KEY_PAGE, load, publish } from './github'
+import {
+	BRANCH,
+	buildState,
+	checkKey,
+	CONTENT,
+	KEY_PAGE,
+	load,
+	publish,
+} from './github'
 import { makeResume } from './media'
 import './admin.css'
 
@@ -36,6 +44,7 @@ const SignIn = ({ onOpen, onLook }) => {
 		setState('Opening...')
 		try {
 			const site = await load(key.trim())
+			await checkKey(key.trim())
 			saveKey(key.trim(), stay)
 			onOpen(key.trim(), site)
 		} catch (error) {
@@ -309,9 +318,13 @@ const Admin = () => {
 			<div className="a-shell">
 				<header className="a-top">
 					<h1>Site dashboard</h1>
-					{BRANCH !== 'main' && (
-						<p className="a-branch">Preview: your live site does not change</p>
-					)}
+					<p className={key ? 'a-badge is-in' : 'a-badge'}>
+						{key
+							? `Signed in. Publish changes ${
+									BRANCH === 'main' ? 'your live site' : 'this preview only'
+								}`
+							: 'Just looking. Sign in to publish'}
+					</p>
 					<a href="/" target="_blank" rel="noopener noreferrer">
 						View site <FiArrowUpRight aria-hidden="true" />
 					</a>
@@ -321,7 +334,7 @@ const Admin = () => {
 						onClick={() => {
 							if (
 								changed.length &&
-								!window.confirm('Sign out and lose your changes?')
+								!window.confirm('Leave this page and lose your changes?')
 							) {
 								return
 							}
@@ -331,7 +344,7 @@ const Admin = () => {
 							setContent(null)
 						}}
 					>
-						Sign out
+						{key ? 'Sign out' : 'Sign in'}
 					</button>
 				</header>
 				<nav className="a-nav" aria-label="Parts of the site">
