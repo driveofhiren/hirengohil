@@ -19,6 +19,9 @@ const sections = [
 			area('intro', 'Intro on the site', must),
 			text('headline', 'Line under your name on the resume', must),
 			area('summary', 'Summary on the resume', must),
+			lines('targetRoles', 'Job titles you want, for the resume', {
+				help: 'One per line. Companies search resumes by job title.',
+			}),
 			text('location', 'Where you live', must),
 			text('phone', 'Phone', must),
 			text('email', 'Email', must),
@@ -50,7 +53,7 @@ const sections = [
 	{
 		id: 'jobs',
 		name: 'Jobs and studies',
-		note: 'They sort themselves by date. The site shows the ten latest, and the resume shows them all.',
+		note: 'They sort themselves by date. The site shows the ten latest.',
 		fields: [
 			list('journey', null, {
 				one: 'job or study',
@@ -68,6 +71,8 @@ const sections = [
 					line: '',
 					points: [],
 					site: true,
+					resume: true,
+					resumePoints: [],
 				}),
 				fields: [
 					{
@@ -88,9 +93,16 @@ const sections = [
 					{ key: 'end', label: 'Ended', type: 'date', open: 'Still going on' },
 					area('line', 'In one sentence, for the site', must),
 					lines('points', 'What you did', {
-						help: 'One per line. The resume shows them all.',
+						help: 'One per line.',
 					}),
-					tick('site', 'Show it on the site too, not only on the resume'),
+					tick('site', 'Show it on the site'),
+					tick('resume', 'Show it on the resume'),
+					text('resumeTitle', 'Job title on the resume', {
+						help: 'Only if it should be shorter there.',
+					}),
+					lines('resumePoints', 'What you did, on the resume', {
+						help: 'One per line. Leave it empty to use the list above. Start with what you did and end with the result.',
+					}),
 					text('brief', 'In two or three words', {
 						help: 'For the bars at the top of the site.',
 						hint: 'graphic designer',
@@ -120,10 +132,11 @@ const sections = [
 				one: 'group',
 				title: (s) => s.group,
 				sub: (s) => s.items.join(', '),
-				blank: () => ({ group: '', items: [] }),
+				blank: () => ({ group: '', items: [], resume: true }),
 				fields: [
 					text('group', 'Group', must),
 					lines('items', 'Skills', { ...must, help: 'One per line.' }),
+					tick('resume', 'Show them on the resume'),
 				],
 			}),
 		],
@@ -156,6 +169,9 @@ const sections = [
 					{ key: 'end', label: 'Ended', type: 'date', open: 'Still going on' },
 					tick('featured', 'Large tile'),
 					tick('resume', 'Show it on the resume'),
+					area('resumeText', 'What it does, on the resume', {
+						help: 'Leave it empty to use the text above.',
+					}),
 				],
 			}),
 		],

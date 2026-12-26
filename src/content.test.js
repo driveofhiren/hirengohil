@@ -68,6 +68,8 @@ it('lays out the resume', async () => {
 		setTitle: () => {},
 		setAuthor: () => {},
 		setSubject: () => {},
+		setKeywords: () => {},
+		setLanguage: () => {},
 		addPage: () => {
 			pages.push(1)
 			return page()
@@ -82,11 +84,15 @@ it('lays out the resume', async () => {
 	}
 	const data = derive(content)
 	expect(await resumePdf(data, { lib, fonts: {} })).toBe('saved')
-	expect(pages.length).toBeLessThan(5)
+	expect(pages.length).toBeLessThan(4)
 	const all = texts.join(' ').replace(/\s+/g, ' ')
 	const has = (text) => expect(all).toContain(text)
-	data.jobs.forEach((job) => has(job.title))
-	data.skills.forEach((s) => has(s.group))
+	const hasNot = (text) => expect(all).not.toContain(text)
+	data.jobs.forEach((job) =>
+		(job.resume ? has : hasNot)(job.resumeTitle || job.title)
+	)
+	data.skills.forEach((s) => (s.resume ? has : hasNot)(`${s.group}:`))
+	data.targetRoles.forEach(has)
 	data.portfolio.filter((p) => p.resume).forEach((p) => has(p.name))
 	data.certifications.forEach((c) => has(c.name))
 })
