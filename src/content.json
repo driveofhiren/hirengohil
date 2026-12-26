@@ -341,7 +341,7 @@
 				"Delivered printables and digital content within tight deadlines, contributing to the successful execution of the tech fest"
 			],
 			"site": true,
-			"resume": false,
+			"resume": true,
 			"resumePoints": []
 		},
 		{
@@ -366,7 +366,7 @@
 				"Built positive relationships with college reps, faculty, and student unions to expand reach and influence"
 			],
 			"site": true,
-			"resume": false,
+			"resume": true,
 			"resumePoints": []
 		}
 	],
