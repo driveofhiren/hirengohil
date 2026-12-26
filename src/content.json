@@ -343,6 +343,31 @@
 			"site": true,
 			"resume": true,
 			"resumePoints": []
+		},
+		{
+			"id": "new-my4g1cyn",
+			"kind": "volunteer",
+			"title": "Promotional Volunteer",
+			"org": "SVIT, Vasad Official",
+			"place": "Vasad, Gujarat",
+			"start": "2017-12",
+			"end": "2019-02",
+			"line": "Designed, built and promoted Prakarsh, a national-level tech fest, from the posters and website to the roadshows that filled it.",
+			"points": [
+				"Actively participated in promoting the event across multiple cities and colleges as part of the volunteer team",
+				"Conducted on-ground classroom promotions to generate awareness and increase event registrations",
+				"Approached college departments and student groups directly to explain event highlights and invite participation",
+				"Coordinated roadshow (RD) activities to promote the fest in nearby regions and institutions",
+				"Distributed printed materials such as posters, flyers, and banners across campuses and public locations",
+				"Managed physical and digital outreach strategies to ensure maximum event visibility",
+				"Played a key role in generating strong response and registrations from targeted cities and zones",
+				"Helped achieve good merchandise sales by promoting branded T-shirts, badges, and other items during pre-event campaigns",
+				"Assisted with logistic arrangements during promotional drives and volunteer-led events",
+				"Built positive relationships with college reps, faculty, and student unions to expand reach and influence"
+			],
+			"site": true,
+			"resume": false,
+			"resumePoints": []
 		}
 	],
 	"skills": [
