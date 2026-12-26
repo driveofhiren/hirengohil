@@ -318,6 +318,20 @@
 				"Moderate the official developer community forum, solving user issues and gathering feature requests and product feedback.",
 				"Investigate AI model behaviour issues, submit detailed reports and maintain high scores in internal quality reviews."
 			]
+		},
+		{
+			"id": "new-my4fw5zu",
+			"kind": "volunteer",
+			"title": "Web and Graphics Coordinator",
+			"org": "SVIT, Vasad Official",
+			"place": "Vasad, Gujrat",
+			"start": "2017-12",
+			"end": "2019-02",
+			"line": "Gave Prakarsh, a national-level tech fest, its whole look and its tech: posters, badges and T-shirts, plus the website and a mobile app with QR check-ins.",
+			"points": [],
+			"site": true,
+			"resume": true,
+			"resumePoints": []
 		}
 	],
 	"skills": [
