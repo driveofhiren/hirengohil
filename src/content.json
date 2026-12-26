@@ -328,7 +328,18 @@
 			"start": "2017-12",
 			"end": "2019-02",
 			"line": "Gave Prakarsh, a national-level tech fest, its whole look and its tech: posters, badges and T-shirts, plus the website and a mobile app with QR check-ins.",
-			"points": [],
+			"points": [
+				"Designed and printed promotional materials including posters, banners, flex boards, and standees for a national-level tech fest, Prakarsh",
+				"Created ID cards, badges, T-shirt designs, certificates, and other branding collaterals for volunteers, participants, and organizers",
+				"Developed a fully responsive event website with sections for registration, schedule, event details, team, gallery, and contact",
+				"Built a mobile application for event tracking, live updates, schedule viewing, and QR-based check-ins",
+				"Produced and edited a professional demo video showcasing the event; published and maintained it on YouTube for promotion",
+				"Ensured all print materials were high-resolution and print-ready in CMYK for large-scale production",
+				"Handled front-end and back-end web development, including database integration for participant registration and admin control",
+				"Maintained the event's digital presence before, during, and after the fest across web and media platforms",
+				"Coordinated visual identity across all digital and physical assets to ensure brand consistency",
+				"Delivered printables and digital content within tight deadlines, contributing to the successful execution of the tech fest"
+			],
 			"site": true,
 			"resume": true,
 			"resumePoints": []
