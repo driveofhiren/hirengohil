@@ -1,0 +1,826 @@
+{
+	"name": "Hiren Gohil",
+	"role": "AI support and forward deployed engineering",
+	"intro": "I solve complex problems and explain the fix in simple terms. I support an enterprise AI platform at Accenture, and I build AI systems and pipelines of my own.",
+	"headline": "Technical Support Specialist | AI Systems | Forward Deployed Engineering",
+	"summary": "Technical Support Specialist and AI builder who works the forward deployed way: start with the customer, find the real problem, then build and ship the fix. Provides Tier 1 and Tier 2 support for an enterprise AI platform at Accenture, troubleshooting APIs, connectors and MCP integrations, handling SEV1 cases and helping developers as an official community forum moderator. Reduced engineering escalations by an estimated 30% using AI investigation agents. Builds AI systems and pipelines end to end in Python, from computer vision to audio, and full-stack web apps with React and Node.js. Google IT Support certified.",
+	"location": "Ontario, Canada",
+	"phone": "+1-437-799-3689",
+	"email": "hirengohil7792@gmail.com",
+	"website": "https://hirengohil.vercel.app",
+	"pageTitle": "Hiren Gohil, AI Support and Forward Deployed Engineering",
+	"pageDescription": "Hiren Gohil supports enterprise AI and builds AI systems and pipelines in Ontario, Canada. Follow the journey from building PCs to forward deployed engineering, and see projects, skills and music.",
+	"journeyLine": "from building PCs in Vadodara to supporting enterprise AI in Ontario",
+	"socialLinks": [
+		{
+			"icon": "linkedin",
+			"label": "LinkedIn",
+			"url": "https://www.linkedin.com/in/gohiren/"
+		},
+		{
+			"icon": "github",
+			"label": "GitHub",
+			"url": "https://github.com/driveofhiren"
+		},
+		{
+			"icon": "instagram",
+			"label": "Instagram, personal",
+			"url": "https://www.instagram.com/h.gohil/"
+		},
+		{
+			"icon": "instagram",
+			"label": "Instagram, Spirit Toy",
+			"url": "https://www.instagram.com/spirit.toy/"
+		},
+		{
+			"icon": "youtube",
+			"label": "YouTube",
+			"url": "https://www.youtube.com/channel/UCRN6zHj_YuzDrH9qTw6FMIQ"
+		}
+	],
+	"soundcloudId": "spirittoy",
+	"youtubeId": "@spirittoy5420",
+	"spotifyId": "4G4Ko6bMdUf1hADOhCkd4c",
+	"journey": [
+		{
+			"id": "shivam",
+			"kind": "work",
+			"title": "Computer Technician (Internship)",
+			"org": "Shivam Computer",
+			"place": "Vadodara, India",
+			"start": "2014-03",
+			"end": "2014-06",
+			"brief": "computer technician",
+			"code": "BDQ",
+			"line": "Custom-built high-performance PCs to fit each client's budget, and cleared malware and operating system errors.",
+			"points": [
+				"Custom-built high-performance PCs, choosing CPUs, GPUs and cooling to fit each client's budget and usage.",
+				"Resolved operating system errors, malware infections and application conflicts using Windows PE, MemTest86, Hiren's Boot CD and antivirus scanners.",
+				"Helped customers troubleshoot technical issues, with timely resolution and strong customer satisfaction."
+			],
+			"site": true
+		},
+		{
+			"id": "gtu",
+			"kind": "study",
+			"title": "Bachelor of Engineering in Information & Technology",
+			"org": "Gujarat Technological University",
+			"short": "Gujarat Tech",
+			"place": "Vasad, India",
+			"start": "2016-05",
+			"end": "2020-06",
+			"brief": "IT engineering degree",
+			"code": "BDQ",
+			"line": "In my last term I built TorpoDect, which spots a drowsy driver and sounds an alarm.",
+			"points": [],
+			"site": true
+		},
+		{
+			"id": "numerator",
+			"kind": "work",
+			"title": "Data Associate, Panel (Data Management & Insights)",
+			"org": "Numerator",
+			"legalName": "Numerator India Pvt. Ltd.",
+			"place": "Vadodara, India",
+			"start": "2020-10",
+			"end": "2022-12",
+			"brief": "data associate",
+			"code": "BDQ",
+			"line": "Managed and checked the US and Canadian shopping data behind client insights.",
+			"points": [
+				"Managed US and Canadian consumer panel data that supports business insights for client reporting.",
+				"Analyzed purchase data from shopping receipts to deliver the accurate details behind client insights.",
+				"Managed and customized internal dashboards to track daily volume, targets and accuracy.",
+				"Performed quality control and data validation to protect accuracy, consistency and integrity.",
+				"Organized and classified large datasets, applying US and Canadian consumer goods (FMCG) market knowledge.",
+				"Managed daily targets and timelines for on-time client reports, escalating data issues to supervisors.",
+				"Followed data classification policies for sensitive, confidential and public data."
+			],
+			"site": true
+		},
+		{
+			"id": "freelance",
+			"kind": "freelance",
+			"title": "Freelance Software Developer and IT Support",
+			"org": "Self-employed",
+			"short": "Freelance",
+			"place": "Vadodara, India and Ontario, Canada",
+			"start": "2021",
+			"end": "",
+			"brief": "developer and IT support",
+			"code": "BDQ",
+			"line": "Design, build and deploy full-stack web apps, and look after hardware, networks and Microsoft 365.",
+			"points": [
+				"Design, build and deploy full-stack web applications with React, Node.js, Express, MongoDB and Firebase.",
+				"Develop REST and GraphQL APIs, and back-end services in Python and Node.js.",
+				"Build AI systems and pipelines in Python end to end, from video or audio input to finished music, as in MusicAI and Video2Sound.",
+				"Build websites and online stores with WordPress, PHP, MySQL, HTML and CSS.",
+				"Deploy and host applications on Vercel and Google Cloud.",
+				"Provide IT solutions for hardware, operating systems, software, Microsoft 365, networks and virtual machines.",
+				"Create and edit video, audio and graphics with Adobe Creative Suite and FL Studio."
+			],
+			"site": true
+		},
+		{
+			"id": "conestoga",
+			"kind": "study",
+			"title": "Post-Graduate Diploma in Web Development",
+			"org": "Conestoga College",
+			"short": "Conestoga",
+			"place": "Waterloo, ON",
+			"start": "2023-01",
+			"end": "2024-04",
+			"brief": "web development diploma",
+			"code": "YKF",
+			"line": "Built ShiftTime, an employee scheduling app, as the team capstone.",
+			"points": [],
+			"site": true
+		},
+		{
+			"id": "nullzec",
+			"kind": "volunteer",
+			"title": "Graphic Designer and Media Creator (Volunteer)",
+			"org": "Nullzec",
+			"legalName": "Nullzec (cybersecurity startup)",
+			"place": "Waterloo, ON",
+			"start": "2024-05",
+			"end": "2024-08",
+			"brief": "graphic designer",
+			"code": "YKF",
+			"line": "Researched cyber threats every week for a security startup, and designed posts that explain how to prevent them.",
+			"points": [
+				"Researched phishing, ransomware, malware, social engineering and DDoS attacks in depth each week to plan security awareness content.",
+				"Wrote and designed posts that explain cyber threats and how to prevent them, including multi-factor authentication, patching, backups, supply chain risk, IoT security and data privacy.",
+				"Designed logos, artwork, documents, branding materials and marketing assets that communicate the company's zero-trust security brand.",
+				"Created website designs and user interfaces that improved user experience and engagement.",
+				"Managed and updated the company's social media presence on Instagram, Twitter and LinkedIn to grow engagement and brand awareness."
+			],
+			"site": true
+		},
+		{
+			"id": "kellyconnect",
+			"kind": "work",
+			"title": "Customer Service Call Center Representative (Remote Technical Support)",
+			"org": "KellyConnect, Kelly Services",
+			"legalName": "KellyConnect, Kelly Services (Canada) Ltd.",
+			"short": "KellyConnect",
+			"place": "Remote, ON",
+			"start": "2024-08",
+			"end": "2025-07",
+			"brief": "remote technical support",
+			"code": "WFH",
+			"line": "Fixed iOS and macOS issues over remote diagnostics and screen sharing in a high-volume contact centre.",
+			"points": [
+				"Provided remote technical support for smartphones, computers and other devices in a high-volume contact centre.",
+				"Diagnosed iOS and macOS hardware, software and application issues using remote diagnostics and screen sharing.",
+				"Isolated root causes through step-by-step troubleshooting, guiding customers on fixes and product features.",
+				"Logged, prioritized and escalated technical issues in the ticketing system to meet service level agreements (SLAs).",
+				"Documented recurring system issues and worked with cross-functional teams on long-term fixes.",
+				"Researched knowledge base articles and work instructions, and recorded clear case notes and summaries.",
+				"Coordinated follow-up appointments for advanced troubleshooting and maintenance.",
+				"Investigated billing and fraud concerns, processed account requests and resolved customer complaints."
+			],
+			"site": true
+		},
+		{
+			"id": "canyon",
+			"kind": "volunteer",
+			"title": "Web, Music, Video Editing, Design and Film Intern (Unpaid)",
+			"org": "Canyon Entertainment Group",
+			"short": "Canyon",
+			"place": "Toronto, ON",
+			"start": "2025-03",
+			"end": "2025-09",
+			"brief": "web, music and film intern",
+			"code": "YYZ",
+			"line": "Built web apps, edited video, and produced, mixed and mastered remixes for the record label.",
+			"points": [
+				"Developed and maintained interactive web applications with React.js on the front end and Python (Flask, Django) on the back end.",
+				"Customized and managed WordPress themes and plugins, integrating custom code and third-party APIs.",
+				"Edited and produced video and music mixes for web and social platforms, with optimized playback, compression and responsive embedding.",
+				"Produced and arranged remixes for the record label, covering beat programming, chord progressions, sound design and vocal tuning.",
+				"Mixed and mastered tracks using EQ, reverb and delay automation, loudness balancing and stereo testing.",
+				"Created graphic designs for web and social content."
+			],
+			"site": true
+		},
+		{
+			"id": "gatestone",
+			"kind": "work",
+			"title": "Financial Services Representative",
+			"org": "Gatestone & Co.",
+			"legalName": "Gatestone & Co. Inc.",
+			"short": "Gatestone",
+			"place": "Toronto, ON",
+			"start": "2025-10",
+			"end": "2026-05",
+			"brief": "financial services",
+			"code": "YYZ",
+			"line": "Helped clients bring past-due accounts up to date with payment plans and hardship programs.",
+			"points": [
+				"Managed customer calls on past-due accounts, resolving concerns with empathy and efficiency.",
+				"Evaluated clients' financial status, credit information and ability to repay.",
+				"Assisted clients by proposing solutions for debt management and other financial goals, including payment plans, hardship programs and debt restructuring where eligible.",
+				"Negotiated payments to bring accounts up to date, working toward daily collection targets.",
+				"Reviewed delinquent accounts and forwarded irreconcilable accounts for further action.",
+				"Reviewed and updated client credit and account files, and completed required documentation.",
+				"Protected confidential customer, credit and account information in line with company and client policies."
+			],
+			"site": true
+		},
+		{
+			"id": "accenture",
+			"kind": "work",
+			"title": "Enterprise AI Support",
+			"org": "Accenture",
+			"place": "St. Catharines, ON",
+			"start": "2026-05",
+			"end": "",
+			"brief": "enterprise AI support",
+			"code": "YCM",
+			"line": "Tier 1 and Tier 2 support for an enterprise AI platform. With AI investigation agents, I cut engineering escalations by an estimated 30%.",
+			"points": [
+				"Provide Tier 1 and Tier 2 technical support for an enterprise AI platform in a 24/7 global operation.",
+				"Troubleshoot connectors and Model Context Protocol (MCP) integrations with external tools.",
+				"Diagnose API issues by analyzing network calls, requests, responses and error codes.",
+				"Support enterprise and premium workspaces with personalized technical assistance from first contact to resolution.",
+				"Swarm on SEV1 cases from enterprise and forum channels, handling them on time and within required SLAs.",
+				"Reproduce reported issues, review logs and check service status to isolate the root cause.",
+				"Resolve complex issues with AI investigation agents, reducing engineering escalations by an estimated 30%.",
+				"Manage the bug process end to end, escalating highly technical issues to engineering with clear evidence.",
+				"Investigate AI model behaviour issues and submit detailed model reports.",
+				"Serve as an official developer community forum moderator, engaging with real users to solve their issues.",
+				"Take part in forum discussions, gathering feature requests and product feedback for future improvements.",
+				"Maintain high quality scores in internal QA reviews while sustaining strong productivity.",
+				"Designed and developed a centralized team platform with a ticket tracker, dashboards, schedule planner, shift swaps, SME requests and knowledge hub to improve engagement and raise productivity by an estimated 15%.",
+				"Work with cross-functional teams and share best practices that strengthen the team knowledge base."
+			],
+			"site": true
+		}
+	],
+	"skills": [
+		{
+			"group": "Forward deployed engineering",
+			"items": [
+				"Customer problem discovery",
+				"Solution scoping and design",
+				"Rapid prototyping, MVPs",
+				"Production deployment",
+				"API and MCP integrations",
+				"Product feedback to engineering",
+				"Technical communication"
+			]
+		},
+		{
+			"group": "AI systems and pipelines",
+			"items": [
+				"Generative AI, AI agents",
+				"AI pipelines in Python",
+				"LLM API integration",
+				"Model Context Protocol (MCP)",
+				"AI connectors",
+				"Prompt engineering",
+				"Computer vision (YOLO, OpenCV)",
+				"Audio AI (source separation, audio to MIDI)",
+				"Model behaviour analysis"
+			]
+		},
+		{
+			"group": "Technical support",
+			"items": [
+				"Tier 1 and Tier 2 support",
+				"Remote support",
+				"Troubleshooting",
+				"Root cause and log analysis",
+				"API and network call analysis",
+				"Issue reproduction, bug triage",
+				"Incident management (SEV1)",
+				"Escalation management",
+				"SLA and KPI reporting"
+			]
+		},
+		{
+			"group": "Ticketing and CRM",
+			"items": [
+				"ServiceNow",
+				"Jira, Zendesk",
+				"Salesforce, CRM systems",
+				"Help desk ticketing",
+				"ITSM"
+			]
+		},
+		{
+			"group": "Data and insights",
+			"items": [
+				"Python (Pandas, NumPy)",
+				"SQL",
+				"Dashboards",
+				"Data classification",
+				"Quality control",
+				"Advanced Excel (macros, pivot tables)"
+			]
+		},
+		{
+			"group": "Microsoft 365 and identity",
+			"items": [
+				"Exchange Online, SharePoint",
+				"Teams, Intune",
+				"Active Directory (users, groups, Group Policy, OUs)",
+				"Google Workspace admin"
+			]
+		},
+		{
+			"group": "Networking",
+			"items": [
+				"TCP/IP, DNS, DHCP",
+				"LAN/WAN, VLANs, VPN (IPSec/SSL)",
+				"Routing and switching",
+				"RDP, SSH, HTTP/HTTPS",
+				"SMTP, POP3, IMAP",
+				"Firewall setup (Palo Alto, Cisco, Check Point)",
+				"Network monitoring"
+			]
+		},
+		{
+			"group": "Cloud and virtualization",
+			"items": [
+				"AWS, GCP, Vercel",
+				"Docker",
+				"VMware, Hyper-V (VM deployment, snapshots)"
+			]
+		},
+		{
+			"group": "Monitoring and security",
+			"items": [
+				"Splunk (logs, alerts)",
+				"SIEM integration",
+				"Endpoint security",
+				"Antivirus, EDR"
+			]
+		},
+		{
+			"group": "Systems and hardware",
+			"items": [
+				"Windows, macOS, Linux, iOS",
+				"Desktops, laptops, servers",
+				"Printers, VoIP, POS devices",
+				"PC building, break/fix",
+				"Malware removal",
+				"Remote diagnostics (TeamViewer, AnyDesk)"
+			]
+		},
+		{
+			"group": "Web development",
+			"items": [
+				"JavaScript, React, Flutter",
+				"Node.js, Express, WebSocket",
+				"Python (Flask, Django)",
+				"PHP, ASP.NET, WordPress",
+				"REST APIs, GraphQL",
+				"MongoDB, MySQL, Firebase",
+				"Git"
+			]
+		},
+		{
+			"group": "Collaboration and media",
+			"items": [
+				"Slack, Zoom, Teams, Webex",
+				"DocuSign",
+				"Figma, Photoshop, Illustrator",
+				"Premiere Pro, After Effects, Audition",
+				"FL Studio",
+				"Community moderation"
+			]
+		}
+	],
+	"certifications": [
+		{
+			"name": "Google IT Support Professional Certificate",
+			"url": "https://www.coursera.org/account/accomplishments/professional-cert/certificate/BRXD71VYCVAG",
+			"courses": [
+				{
+					"name": "The Bits and Bytes of Computer Networking",
+					"url": "https://www.coursera.org/account/accomplishments/records/RFHWYUX87FFE"
+				},
+				{
+					"name": "Operating Systems and You: Becoming a Power User",
+					"url": "https://www.coursera.org/account/accomplishments/records/1FVWIPBOHVVT"
+				},
+				{
+					"name": "System Administration and IT Infrastructure Services",
+					"url": "https://www.coursera.org/account/accomplishments/records/0UR64ZRW9WN2"
+				}
+			]
+		},
+		{
+			"name": "IBM",
+			"courses": [
+				{
+					"name": "Building Generative AI-Powered Applications with Python",
+					"url": "https://www.coursera.org/account/accomplishments/verify/65CFZLJ8VO4I"
+				},
+				{
+					"name": "Developing AI Applications with Python and Flask",
+					"url": "https://www.coursera.org/account/accomplishments/verify/7IQGSRTWIJZ1"
+				},
+				{
+					"name": "Python for Data Science, AI & Development",
+					"url": "https://www.coursera.org/account/accomplishments/verify/36WT38ZAKDWD"
+				},
+				{
+					"name": "Generative AI: Prompt Engineering Basics",
+					"url": "https://www.coursera.org/account/accomplishments/verify/INRHUEHBBS36"
+				}
+			]
+		},
+		{
+			"name": "OpenAI Academy",
+			"courses": [
+				{
+					"name": "AI Foundations"
+				},
+				{
+					"name": "Applied AI Foundations"
+				},
+				{
+					"name": "Agents and Workflows"
+				},
+				{
+					"name": "AI Leadership"
+				}
+			]
+		}
+	],
+	"portfolio": [
+		{
+			"name": "FloorPilot",
+			"start": "2026-11",
+			"end": "",
+			"description": "Scheduling and live operations for shift-based teams: shift planning, preference-based swaps, live task tracking, insights, quality and pay. The new version of ShiftTime.",
+			"tech": "",
+			"url": "",
+			"featured": true,
+			"resume": true
+		},
+		{
+			"name": "MusicAI",
+			"start": "2025-07",
+			"end": "",
+			"description": "Watches live video and turns it into music in real time, from the objects, scenes and lighting it sees.",
+			"tech": "Python, YOLO, OpenCV, Places365, generative AI",
+			"url": "https://back-493224371746.us-east1.run.app/",
+			"featured": true,
+			"resume": true
+		},
+		{
+			"name": "Judgement",
+			"start": "2024-08",
+			"end": "2026-12",
+			"description": "An online multiplayer card game of strategy, where you predict how many rounds you will win.",
+			"tech": "React, Node.js, WebSocket",
+			"url": "https://cardgame-alpha-inky.vercel.app/",
+			"featured": true,
+			"resume": true
+		},
+		{
+			"name": "Video2Sound",
+			"start": "2026-12",
+			"end": "",
+			"description": "An AI pipeline that takes a song or video, splits it into its parts, works out the notes, tempo and bars, and rebuilds it as an FL Studio project with playable instruments.",
+			"tech": "Python, Demucs, audio-to-MIDI models, FL Studio, Serum",
+			"url": "",
+			"featured": true,
+			"resume": true
+		},
+		{
+			"name": "YourStars",
+			"start": "2024-11",
+			"end": "2025-01",
+			"description": "A community that connects people through shared astrological placements, with live chat.",
+			"tech": "React, Node.js, Express, MongoDB, Firebase",
+			"url": "https://yourstars.vercel.app/",
+			"featured": false,
+			"resume": true
+		},
+		{
+			"name": "ShiftTime",
+			"start": "2024-01",
+			"end": "2024-04",
+			"description": "The original FloorPilot, a team capstone: employee scheduling and time management with Stripe payments.",
+			"tech": "React, Node.js, Flutter",
+			"url": "https://shifttime.vercel.app/",
+			"featured": false,
+			"resume": true
+		},
+		{
+			"name": "TorpoDect",
+			"start": "2020-01",
+			"end": "2020-04",
+			"description": "Watches a driver's face and eyes, and sounds an alarm if they start to fall asleep.",
+			"tech": "Python, Raspberry Pi",
+			"url": "https://github.com/driveofhiren/TorpoDect",
+			"featured": false,
+			"resume": true
+		},
+		{
+			"name": "Employee Management Portal",
+			"start": "",
+			"end": "",
+			"description": "Manages employee details.",
+			"tech": "React, GraphQL",
+			"url": "https://github.com/driveofhiren/ems",
+			"featured": false,
+			"resume": false
+		},
+		{
+			"name": "E-commerce Store",
+			"start": "",
+			"end": "",
+			"description": "A platform for buying and selling items.",
+			"tech": "PHP, MySQL",
+			"url": "https://github.com/driveofhiren/ecomphp",
+			"featured": false,
+			"resume": false
+		},
+		{
+			"name": "Book Store",
+			"start": "",
+			"end": "",
+			"description": "An online bookshop with user accounts, product management and order processing.",
+			"tech": "ASP.NET",
+			"url": "https://github.com/driveofhiren/Book-Store",
+			"featured": false,
+			"resume": false
+		},
+		{
+			"name": "Cosmetics Store",
+			"start": "",
+			"end": "",
+			"description": "A website for a cosmetics shop.",
+			"tech": "HTML, CSS",
+			"url": "https://github.com/driveofhiren/Cosmeticd",
+			"featured": false,
+			"resume": false
+		},
+		{
+			"name": "Bakery Store",
+			"start": "",
+			"end": "",
+			"description": "A simple, easy to use website for a bakery.",
+			"tech": "HTML, CSS",
+			"url": "https://github.com/driveofhiren/bakery",
+			"featured": false,
+			"resume": false
+		},
+		{
+			"name": "Musical Artist",
+			"start": "",
+			"end": "",
+			"description": "A website for a musician.",
+			"tech": "HTML, CSS, WordPress",
+			"url": "https://github.com/driveofhiren/Artist-Website",
+			"featured": false,
+			"resume": false
+		}
+	],
+	"music": [
+		{
+			"name": "Bluehour",
+			"url": "https://open.spotify.com/track/4esWXXqw4qOJfPJHyb6b8B",
+			"time": "4:46",
+			"year": 2026,
+			"cover": "bluehour",
+			"fullBeats": true,
+			"shift": 0
+		},
+		{
+			"name": "Loopchild",
+			"url": "https://open.spotify.com/track/5q8qBWksVF89iALJPs90Iq",
+			"time": "3:33",
+			"year": 2025,
+			"cover": "loopchild",
+			"fullBeats": true,
+			"shift": 0
+		},
+		{
+			"name": "NeuroWeave",
+			"url": "https://open.spotify.com/track/3lRcMdHsLOCc9ErTCbsUrL",
+			"time": "3:45",
+			"year": 2024,
+			"cover": "neuroweave",
+			"fullBeats": true,
+			"shift": 0
+		},
+		{
+			"name": "Tanha",
+			"url": "https://open.spotify.com/track/2ksraD1lL76YJyGGuhyBmk",
+			"time": "2:22",
+			"year": 2024,
+			"cover": "tanha",
+			"fullBeats": true,
+			"shift": 0
+		},
+		{
+			"name": "Mahiya",
+			"url": "https://open.spotify.com/track/0DtsHxErYCIiAfkRjZenDO",
+			"time": "4:20",
+			"year": 2024,
+			"cover": "mahiya",
+			"fullBeats": true,
+			"shift": 0
+		},
+		{
+			"name": "Masters",
+			"url": "https://open.spotify.com/track/1YzO9G2ubLqj6tBjWfY2jG",
+			"time": "3:17",
+			"year": 2024,
+			"cover": "masters",
+			"fullBeats": true,
+			"shift": 0
+		},
+		{
+			"name": "Masters (Slowed & Keyshift)",
+			"url": "https://open.spotify.com/track/49XBPjiXJqMNTtPhZIclwR",
+			"time": "4:00",
+			"year": 2024,
+			"cover": "masters",
+			"fullBeats": true,
+			"shift": 0
+		},
+		{
+			"name": "Tranquil",
+			"url": "https://open.spotify.com/track/0kY03hvGKov6olyWyg7wey",
+			"time": "3:33",
+			"year": 2024,
+			"cover": "tranquil",
+			"fullBeats": true,
+			"shift": 0
+		},
+		{
+			"name": "Ashle",
+			"url": "https://open.spotify.com/track/6ct4xQaoDpwIlJuKtvVcCL",
+			"time": "3:31",
+			"year": 2021,
+			"cover": "ashle",
+			"fullBeats": true,
+			"shift": 0
+		},
+		{
+			"name": "Osho Wave",
+			"url": "https://open.spotify.com/track/5hir7ObuJfhJsRfUk14FvR",
+			"time": "3:34",
+			"year": 2021,
+			"cover": "osho-wave",
+			"fullBeats": true,
+			"shift": 0
+		}
+	],
+	"youtubePlaylist": "PL1t6M0BZsk-SQUiaJHuA74pafr0Szq2NZ",
+	"videos": [
+		{
+			"by": "",
+			"id": "vdznU4z02Zc",
+			"name": "NeuroWeave"
+		},
+		{
+			"by": "",
+			"id": "rkAI5FGVVW0",
+			"name": "Tanha"
+		},
+		{
+			"by": "",
+			"id": "deOqq5G0L8c",
+			"name": "Mahiya"
+		},
+		{
+			"by": "",
+			"id": "GpqOtrueFNo",
+			"name": "Masters"
+		},
+		{
+			"by": "",
+			"id": "xW0UuiwSzeA",
+			"name": "Tranquil"
+		},
+		{
+			"by": "Remix of instupendo",
+			"id": "VuGeuNiaRNY",
+			"name": "Comfort Chain"
+		},
+		{
+			"by": "Remix of noll, Highland & Josh Rubin",
+			"id": "hlyKmEZdmfA",
+			"name": "Save My Life"
+		},
+		{
+			"by": "",
+			"id": "B2kL7K8I-ZI",
+			"name": "Ashle"
+		},
+		{
+			"by": "",
+			"id": "B_yM-hQAayo",
+			"name": "Osho Wave"
+		},
+		{
+			"by": "",
+			"id": "jWZ8grMFX9E",
+			"name": "Houdini"
+		},
+		{
+			"by": "",
+			"id": "4TsEiFWZyMY",
+			"name": "Ethnic"
+		}
+	],
+	"graphics": [
+		{
+			"id": "nullzec",
+			"title": "Nullzec",
+			"description": "Social media posts that explain security threats.",
+			"items": [
+				{
+					"file": "nullzec-grandoreiro",
+					"name": "Grandoreiro banking malware post",
+					"peek": true
+				},
+				{
+					"file": "nullzec-locky",
+					"name": "Locky ransomware post"
+				},
+				{
+					"file": "nullzec-mitm",
+					"name": "Man-in-the-middle attacks post",
+					"peek": true
+				},
+				{
+					"file": "nullzec-mamba",
+					"name": "Mamba ransomware post"
+				},
+				{
+					"file": "nullzec-exploits",
+					"name": "Software vulnerabilities post"
+				},
+				{
+					"file": "nullzec-hygiene",
+					"name": "Cyber hygiene post",
+					"peek": true
+				},
+				{
+					"file": "nullzec-tailgating",
+					"name": "Tailgating post"
+				}
+			]
+		},
+		{
+			"id": "prakarsh",
+			"title": "Prakarsh",
+			"description": "Branding for the technical symposium at SVIT, Vasad: logo, shirts, certificates, signs and Snapchat filters.",
+			"items": [
+				{
+					"file": "prakarsh-banner",
+					"name": "Welcome banner"
+				},
+				{
+					"file": "prakarsh-tshirt",
+					"name": "T-shirt",
+					"peek": true
+				},
+				{
+					"file": "prakarsh-logo",
+					"name": "Prakarsh XIII logo",
+					"peek": true
+				},
+				{
+					"file": "prakarsh-certificate-xiii",
+					"name": "Prakarsh XIII certificate",
+					"peek": true
+				},
+				{
+					"file": "prakarsh-certificate-xiv",
+					"name": "Prakarsh XIV certificate"
+				},
+				{
+					"file": "prakarsh-id-card",
+					"name": "Prakarsh XIV ID card"
+				},
+				{
+					"file": "prakarsh-memento",
+					"name": "Winner memento"
+				},
+				{
+					"file": "prakarsh-filter-feather",
+					"name": "Snapchat filter, feather"
+				},
+				{
+					"file": "prakarsh-filter-letters",
+					"name": "Snapchat filter, lettering"
+				},
+				{
+					"file": "svit-filter",
+					"name": "Snapchat filter, SVIT"
+				}
+			]
+		}
+	]
+}

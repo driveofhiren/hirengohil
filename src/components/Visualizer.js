@@ -174,7 +174,8 @@ const Visualizer = ({ look, playing, idle, style, notes, clock, stage }) => {
 				playing,
 				idle,
 				notes,
-				clock.now()
+				// shift: this many ms later than in the file that was listened to
+				clock.now() - (notes?.shift || 0) / 1000
 			)
 			s.kick = kick
 			if (!still) {

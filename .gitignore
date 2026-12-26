@@ -10,6 +10,8 @@
 
 # production
 /build
+# made from src/content.json, see scripts/site.js
+/public/Hiren-Gohil-Resume.pdf
 
 # misc
 .DS_Store

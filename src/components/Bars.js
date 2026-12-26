@@ -4,7 +4,7 @@ import React, {
 	useImperativeHandle,
 	useRef,
 } from 'react'
-import { STOP_ICONS } from '../icons'
+import { stopIcon } from '../icons'
 
 // Ten bars, one for each stop on the journey, playing ten notes of a C minor
 // pentatonic scale, low to high. Everything visual comes from the theme's css:
@@ -136,7 +136,7 @@ const Bars = forwardRef(({ stops, label, voice, onHit }, ref) => {
 			}}
 		>
 			{stops.map((stop, i) => {
-				const Icon = STOP_ICONS[stop.id]
+				const Icon = stopIcon(stop)
 				return (
 					<button
 						key={stop.id}

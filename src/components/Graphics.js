@@ -3,6 +3,9 @@ import React, { useEffect, useRef, useState } from 'react'
 const src = (file, small) =>
 	`${process.env.PUBLIC_URL}/images/graphics/${file}${small ? '-sm' : ''}.webp`
 
+// the sets with a layout of their own in index.css
+const LAID_OUT = ['nullzec', 'prakarsh']
+
 const Graphics = ({ resumeData }) => {
 	const all = resumeData.graphics.flatMap((set) => set.items)
 	const [index, setIndex] = useState(null)
@@ -46,13 +49,17 @@ const Graphics = ({ resumeData }) => {
 							<h3>{set.title}</h3>
 							<p>{set.description}</p>
 						</div>
-						<div className={`sheet sheet-${set.id}`}>{set.items.map(art)}</div>
+						<div
+							className={`sheet sheet-${
+								LAID_OUT.includes(set.id) ? set.id : 'more'
+							}`}
+						>
+							{set.items.map(art)}
+						</div>
 					</div>
 				))
 			) : (
-				<div className="peek">
-					{all.filter((item) => item.peek).map(art)}
-				</div>
+				<div className="peek">{all.filter((item) => item.peek).map(art)}</div>
 			)}
 
 			<button
@@ -92,10 +99,7 @@ const Graphics = ({ resumeData }) => {
 							<button type="button" onClick={() => step(1)}>
 								Next
 							</button>
-							<button
-								type="button"
-								onClick={() => dialog.current.close()}
-							>
+							<button type="button" onClick={() => dialog.current.close()}>
 								Close
 							</button>
 						</figcaption>

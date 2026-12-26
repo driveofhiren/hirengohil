@@ -1,8 +1,11 @@
 import React, { useRef, useState } from 'react'
 import { FaHeart, FaRegHeart } from 'react-icons/fa6'
 import Scenery from './Scenery'
-import { STOP_ICONS } from '../icons'
+import { stopIcon } from '../icons'
 import useProgress from '../useProgress'
+import inWords from '../inWords'
+
+const upper = (s) => s[0].toUpperCase() + s.slice(1)
 
 const GROUPS = [
 	['Experience', ['work', 'freelance']],
@@ -11,7 +14,7 @@ const GROUPS = [
 ]
 
 const Stop = ({ stop, index, open, likes }) => {
-	const Icon = STOP_ICONS[stop.id]
+	const Icon = stopIcon(stop)
 	const [liked, setLiked] = useState(false)
 	const like = likes ? () => setLiked(true) : undefined
 	return (
@@ -57,8 +60,10 @@ const Stop = ({ stop, index, open, likes }) => {
 				)}
 				<p className="stop-when">{stop.when}</p>
 				{/* the full list says it all when it is open from the start */}
-				{!(open && stop.points) && <p className="stop-line">{stop.line}</p>}
-				{stop.points && (
+				{!(open && stop.points.length) && (
+					<p className="stop-line">{stop.line}</p>
+				)}
+				{stop.points.length > 0 && (
 					<details className="stop-more" open={open}>
 						<summary>What I did</summary>
 						<ul>
@@ -89,7 +94,7 @@ const Journey = ({ resumeData, theme, onTheme }) => {
 					<div key={title} className="stop-group">
 						<h2>{title}</h2>
 						<ol className="stops">
-							{stops
+							{resumeData.jobs
 								.filter((stop) => kinds.includes(stop.kind))
 								.sort((a, b) => b.to - a.to || b.from - a.from)
 								.map((stop, i) => (
@@ -102,21 +107,27 @@ const Journey = ({ resumeData, theme, onTheme }) => {
 		)
 	}
 
+	const first = stops[0].year
+	const last = Math.ceil(Math.max(...stops.map((stop) => stop.to)))
+
 	return (
 		<section ref={section} id="journey" className="section journey">
 			<div className="journey-view">
 				<div className="journey-head">
 					<h2>Journey</h2>
 					<p>
-						Twelve years and ten stops, from building PCs in Vadodara to
-						supporting enterprise AI in Ontario.{' '}
+						{upper(inWords(last - first - 1))} years and {inWords(stops.length)}{' '}
+						stops, {resumeData.journeyLine}.{' '}
 						<button type="button" onClick={() => onTheme('hr')}>
 							In a hurry? Read it as a resume.
 						</button>
 					</p>
 				</div>
 				<Scenery theme={theme.id} part="journey" />
-				<ol className="stops">
+				<ol
+					className="stops"
+					style={{ '--first': first, '--span': last - first }}
+				>
 					{stops.map((stop, i) => (
 						<Stop
 							key={stop.id}

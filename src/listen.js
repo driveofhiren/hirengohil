@@ -184,14 +184,35 @@ const listen = (sound) => {
 			Math.max(0, Math.min(1, (v - bottom) / Math.max(6, top - bottom)))
 		)
 	})
-	let levels = ''
+	const levels = []
 	for (let n = 0; n < count; n += 1) {
-		heights.forEach((h) => {
-			levels += Math.round(h[n] * 35).toString(36)
-		})
+		levels.push(...heights.map((h) => Math.round(h[n] * 35).toString(36)))
 	}
-	const notes = { fps: FPS, bands: BANDS, kicks, snaps, levels }
+	const notes = {
+		fps: FPS,
+		bands: BANDS,
+		kicks,
+		snaps,
+		levels: levels.join(''),
+	}
 	return { notes: { seconds: Number(seconds.toFixed(2)), ...notes }, tempo }
+}
+
+// any channels at any rate -> what listen() takes
+listen.mono = (channels, rate) => {
+	const length = Math.floor((channels[0].length / rate) * RATE)
+	const ratio = rate / RATE
+	const all = channels[0].map(
+		(_, i) => channels.reduce((sum, c) => sum + c[i], 0) / channels.length
+	)
+	// each new sample is the mean of the ones it stands for
+	return Float32Array.from({ length }, (_, i) => {
+		const start = Math.floor(i * ratio)
+		const end = Math.max(start + 1, Math.floor((i + 1) * ratio))
+		let sum = 0
+		for (let k = start; k < end; k += 1) sum += all[k]
+		return sum / (end - start)
+	})
 }
 
 module.exports = listen

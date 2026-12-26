@@ -176,7 +176,7 @@ const Header = ({ resumeData, theme, onTheme }) => {
 									{stop.year}: {stop.short || stop.org}, {stop.brief}
 								</a>
 							) : (
-								`Ten ${theme.keys} for ten stops. Press one to hear it.`
+								`${stops.length} ${theme.keys} for ${stops.length} stops. Press one to hear it.`
 							)}
 						</p>
 					</div>

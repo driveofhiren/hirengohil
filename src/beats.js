@@ -18,16 +18,16 @@ const fetchNotes = (name) => {
 	return kept[name]
 }
 
-// length is how long Spotify says it plays, in seconds: notes about anything of
-// another length are about other music
+// length is how long Spotify says it plays, in seconds: it tells a preview from the
+// whole song. A preview has its own length, and a file of the whole song may be a
+// few seconds off the one on Spotify.
 export const loadBeats = async (track, length) => {
 	const id = trackUri(track.url).split(':').pop()
-	const fits = (notes) => notes && Math.abs(notes.seconds - length) < 1
+	const near = (notes, by) => notes && Math.abs(notes.seconds - length) < by
 	const preview = await fetchNotes(`${id}-preview`)
-	if (fits(preview)) return preview
-	// known to be the whole song
+	if (near(preview, 1)) return preview
 	const whole = length && track.fullBeats ? await fetchNotes(id) : null
-	return fits(whole) ? whole : null
+	return near(whole, 15) ? { ...whole, shift: track.shift } : null
 }
 
 // how much of the last hit is left at a moment: 1 as it lands, then fading
