@@ -60,6 +60,11 @@ export const load = async (key) => {
 	return { content: JSON.parse(readText(file.content)), version: file.sha }
 }
 
+// Any key can read a public repository. This one has to be able to write too, so it
+// leaves a scrap of text there that belongs to no version of the site.
+export const checkKey = (key) =>
+	call(key, '/git/blobs', { content: 'key check', encoding: 'utf-8' })
+
 // files: { path: { text } or { base64 } }, all in one commit
 export const publish = async (key, { files, message, version }) => {
 	const head = (await call(key, `/git/ref/heads/${BRANCH}`)).object.sha

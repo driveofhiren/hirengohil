@@ -166,12 +166,17 @@
 	color: var(--soft);
 }
 
-.a-branch {
+.a-badge {
 	padding: 0.125rem 0.625rem;
 	border-radius: 6px;
 	background: #fff1cc;
 	color: #5f4300;
 	font-size: 0.9375rem;
+}
+
+.a-badge.is-in {
+	background: #d9f2e1;
+	color: #0f5132;
 }
 
 .a-nav {
