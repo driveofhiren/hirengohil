@@ -63,26 +63,7 @@
 	font-size: clamp(1.375rem, 2.6vw, 2.25rem);
 }
 
-/* Projects with a picture come first, in the large tiles */
-[data-theme='spectrum'] .rebuild-player {
-	--note: #86dcd3;
-	--clap: #f5b8d8;
-	--kick: #eaf4f4;
-	border: 0;
-	background: #312244;
-	color: #eaf4f4;
-}
-
-[data-theme='spectrum'] .rebuild-play {
-	border-color: #eaf4f4;
-	background: #eaf4f4;
-	color: #312244;
-}
-
-[data-theme='spectrum'] .rebuild-place input {
-	accent-color: var(--note);
-}
-
+/* Projects */
 [data-theme='spectrum'] .tile {
 	overflow: hidden;
 }

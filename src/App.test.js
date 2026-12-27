@@ -127,14 +127,11 @@ it('tells the latest first, and HR mode shows everything', async () => {
 		resumeData.skills.length
 	)
 	click(button('more projects'))
-	const names = [
-		...root.querySelectorAll(
-			'#projects .rebuild h3, .tile h3, .project-row h4'
-		),
-	].map((h) => h.textContent)
+	const names = [...root.querySelectorAll('.tile h3, .project-row h4')].map(
+		(h) => h.textContent
+	)
 	expect(names.sort()).toEqual(resumeData.portfolio.map((p) => p.name).sort())
 	await pick(button('Read it as a resume'))
-	expect(root.querySelector('.rebuild')).toBeNull()
 	expect(root.querySelectorAll('.tile, .project-row')).toHaveLength(
 		resumeData.portfolio.length
 	)

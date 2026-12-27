@@ -9,8 +9,7 @@
 // "desktop" turns sections into windows (desktop.css), and with 'windows' adds a
 // taskbar and a Start menu. "clock" adds the time, and "windows" lets a mouse
 // move the window in the hero.
-// "newestFirst" turns the journey round, and "picturesFirst" puts the projects with
-// a picture before the others.
+// "newestFirst" turns the journey round.
 import './spectrum.css'
 
 const google = (families) =>
@@ -37,7 +36,6 @@ const themes = [
 		note: 'The original: ten bars that turn into stairs',
 		keys: 'bars',
 		newestFirst: true,
-		picturesFirst: true,
 	},
 	{
 		id: 'glass',

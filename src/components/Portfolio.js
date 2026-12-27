@@ -1,6 +1,5 @@
 import React, { useState } from 'react'
 import { FiArrowUpRight } from 'react-icons/fi'
-import Rebuild from './Rebuild'
 
 const Tile = ({ project: p }) => {
 	const body = (
@@ -48,7 +47,7 @@ const Tile = ({ project: p }) => {
 // the layouts have room for four large tiles
 const TILES = 4
 // and the rest of the list opens with a button
-const ROWS = 2
+const ROWS = 3
 
 const Row = ({ project: p }) => {
 	const body = (
@@ -77,22 +76,13 @@ const Portfolio = ({ resumeData, theme }) => {
 	const [all, setAll] = useState(false)
 	const { portfolio } = resumeData
 	const plain = theme.id === 'hr'
-	const demo = !plain && portfolio.find((p) => p.demo)
-	const songs = resumeData.music.filter((song) => song.fullBeats)
-	const large = portfolio
-		.filter((p) => p.featured && p !== demo)
-		.slice(0, TILES)
-	if (theme.picturesFirst) large.sort((a, b) => !!b.picture - !!a.picture)
-	const rest = portfolio.filter((p) => !large.includes(p) && p !== demo)
+	const large = portfolio.filter((p) => p.featured).slice(0, TILES)
+	const rest = portfolio.filter((p) => !large.includes(p))
 	const rows = all || plain ? rest : rest.slice(0, ROWS)
 
 	return (
 		<section id="projects" className="section">
 			<h2>Projects</h2>
-
-			{demo && songs.length > 0 && (
-				<Rebuild project={demo} songs={songs} theme={theme} />
-			)}
 
 			<ul className="tiles">
 				{large.map((p) => (

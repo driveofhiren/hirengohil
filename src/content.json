@@ -634,8 +634,7 @@
 			"url": "https://cardgame-alpha-inky.vercel.app/",
 			"featured": true,
 			"resume": true,
-			"resumeText": "Multiplayer card game. React, Node.js, WebSocket.",
-			"picture": "judgement"
+			"resumeText": "Multiplayer card game. React, Node.js, WebSocket."
 		},
 		{
 			"name": "Video2Sound",
@@ -646,8 +645,7 @@
 			"url": "",
 			"featured": true,
 			"resume": true,
-			"resumeText": "AI pipeline that separates the audio of a song or video into its parts, detects notes, tempo and bars, and rebuilds it as an editable project. Python, Demucs, audio-to-MIDI models.",
-			"demo": true
+			"resumeText": "AI pipeline that separates the audio of a song or video into its parts, detects notes, tempo and bars, and rebuilds it as an editable project. Python, Demucs, audio-to-MIDI models."
 		},
 		{
 			"name": "YourStars",
@@ -656,10 +654,9 @@
 			"description": "A community that connects people through shared astrological placements, with live chat.",
 			"tech": "React, Node.js, Express, MongoDB, Firebase",
 			"url": "https://yourstars.vercel.app/",
-			"featured": true,
+			"featured": false,
 			"resume": true,
-			"resumeText": "Community with live chat. React, Node.js, MongoDB, Firebase.",
-			"picture": "yourstars"
+			"resumeText": "Community with live chat. React, Node.js, MongoDB, Firebase."
 		},
 		{
 			"name": "ShiftTime",

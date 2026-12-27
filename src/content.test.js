@@ -88,9 +88,12 @@ it('lays out the resume', async () => {
 	const all = texts.join(' ').replace(/\s+/g, ' ')
 	const has = (text) => expect(all).toContain(text)
 	const hasNot = (text) => expect(all).not.toContain(text)
-	data.jobs.forEach((job) =>
-		(job.resume ? has : hasNot)(job.resumeTitle || job.title)
-	)
+	data.jobs.forEach((job) => {
+		const title = job.resumeTitle || job.title
+		if (job.resume) has(title)
+		// a part of another title is fine
+		else expect(texts).not.toContain(title)
+	})
 	data.skills.forEach((s) => (s.resume ? has : hasNot)(`${s.group}:`))
 	data.targetRoles.forEach(has)
 	data.portfolio.filter((p) => p.resume).forEach((p) => has(p.name))

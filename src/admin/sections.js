@@ -182,7 +182,6 @@ const sections = [
 					lines('steps', 'How it works, in steps', {
 						help: 'One per line. They show on the large tile.',
 					}),
-					tick('demo', 'Put the song demo with this project'),
 					tick('resume', 'Show it on the resume'),
 					area('resumeText', 'What it does, on the resume', {
 						help: 'Leave it empty to use the text above.',
