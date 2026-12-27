@@ -174,7 +174,8 @@
 	margin: -2.25rem 0 0 -2.25rem;
 	fill: #ffffff;
 	filter: drop-shadow(0 10px 8px rgba(6, 24, 42, 0.35));
-	transform: rotate(calc(180deg - cos(var(--turn)) * 28deg));
+	/* drawn nose down, the way the path goes */
+	transform: rotate(calc(cos(var(--turn)) * -28deg));
 }
 
 [data-theme='voyage'] .stops {
