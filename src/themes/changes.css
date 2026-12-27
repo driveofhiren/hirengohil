@@ -52,19 +52,19 @@
 
 /* mist on a window clears */
 [data-theme='glass'] {
-	--melt-filter: blur(28px) saturate(1.7);
+	--melt-filter: blur(calc(28px * var(--melt-blur, 1))) saturate(1.7);
 }
 
 /* light spreads from the low sun */
 [data-theme='night'] {
 	--melt-at: 72% 88%;
-	--melt-filter: brightness(1.7) blur(8px);
+	--melt-filter: brightness(1.7) blur(calc(8px * var(--melt-blur, 1)));
 	--melt-time: 1.6s;
 }
 
 /* colour soaks in */
 [data-theme='pop'] {
-	--melt-filter: saturate(1.9) blur(5px);
+	--melt-filter: saturate(1.9) blur(calc(5px * var(--melt-blur, 1)));
 	--melt-move: scale(1.025);
 }
 
@@ -76,7 +76,7 @@
 /* grows up from the ground */
 [data-theme='botanic'] {
 	--melt-at: 50% 115%;
-	--melt-filter: blur(6px) brightness(1.15);
+	--melt-filter: blur(calc(6px * var(--melt-blur, 1))) brightness(1.15);
 	--melt-time: 1.6s;
 }
 
@@ -88,36 +88,36 @@
 
 /* clouds pass the window */
 [data-theme='voyage'] {
-	--melt-filter: brightness(1.25) blur(10px);
+	--melt-filter: brightness(1.25) blur(calc(10px * var(--melt-blur, 1)));
 	--melt-move: translateX(-2.5%);
 	--melt-time: 1.6s;
 }
 
 /* along the line */
 [data-theme='metro'] {
-	--melt-filter: blur(3px);
+	--melt-filter: blur(calc(3px * var(--melt-blur, 1)));
 	--melt-move: translateX(-1.5%);
 }
 
 /* ink dries */
 [data-theme='news'] {
-	--melt-filter: blur(5px) contrast(0.6) sepia(0.6);
+	--melt-filter: blur(calc(5px * var(--melt-blur, 1))) contrast(0.6) sepia(0.6);
 }
 
 /* a tube warms up */
 [data-theme='boot'] {
-	--melt-filter: brightness(1.8) blur(4px);
+	--melt-filter: brightness(1.8) blur(calc(4px * var(--melt-blur, 1)));
 }
 
 /* the morning over the hills, from the Start button */
 [data-theme='xp'] {
 	--melt-at: 0% 100%;
-	--melt-filter: brightness(1.3) blur(6px);
+	--melt-filter: brightness(1.3) blur(calc(6px * var(--melt-blur, 1)));
 }
 
 /* frost on Aero */
 [data-theme='win7'] {
-	--melt-filter: blur(20px) brightness(1.2);
+	--melt-filter: blur(calc(20px * var(--melt-blur, 1))) brightness(1.2);
 }
 
 [data-theme='win8'] {
@@ -129,42 +129,42 @@
 /* light through the window */
 [data-theme='win10'] {
 	--melt-at: 78% 45%;
-	--melt-filter: brightness(1.6) blur(6px);
+	--melt-filter: brightness(1.6) blur(calc(6px * var(--melt-blur, 1)));
 }
 
 /* the bloom opens */
 [data-theme='win11'] {
 	--melt-at: 50% 100%;
-	--melt-filter: saturate(1.5) blur(10px);
+	--melt-filter: saturate(1.5) blur(calc(10px * var(--melt-blur, 1)));
 	--melt-move: scale(1.03);
 }
 
 [data-theme='mac'] {
 	--melt-at: 50% 100%;
-	--melt-filter: saturate(1.5) blur(12px);
+	--melt-filter: saturate(1.5) blur(calc(12px * var(--melt-blur, 1)));
 }
 
 /* unlocks */
 [data-theme='iphone'] {
-	--melt-filter: blur(18px);
+	--melt-filter: blur(calc(18px * var(--melt-blur, 1)));
 	--melt-move: scale(1.06);
 }
 
 /* the way its colours run */
 [data-theme='insta'] {
 	--melt-way: 45deg;
-	--melt-filter: saturate(1.6) blur(5px);
+	--melt-filter: saturate(1.6) blur(calc(5px * var(--melt-blur, 1)));
 }
 
 /* the lights go down */
 [data-theme='stream'] {
-	--melt-filter: brightness(0.25) blur(4px);
+	--melt-filter: brightness(0.25) blur(calc(4px * var(--melt-blur, 1)));
 	--melt-time: 1.6s;
 }
 
 [data-theme='code'] {
 	--melt-way: to bottom;
-	--melt-filter: blur(4px);
+	--melt-filter: blur(calc(4px * var(--melt-blur, 1)));
 }
 
 [data-theme='quest'] {

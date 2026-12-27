@@ -1550,11 +1550,18 @@ input:focus-visible + .theme-thumb {
 	animation: melt var(--melt-time, 1.3s) cubic-bezier(0.37, 0, 0.3, 1) both;
 }
 
+/* blur is the heavy part for a phone or a tablet, and a small screen needs less */
+@media (pointer: coarse) {
+	:root {
+		--melt-blur: 0.2;
+	}
+}
+
 @keyframes melt {
 	from {
 		--melt: 0%;
 		opacity: 0;
-		filter: var(--melt-filter, blur(6px));
+		filter: var(--melt-filter, blur(calc(6px * var(--melt-blur, 1))));
 		transform: var(--melt-move, none);
 	}
 	75% {

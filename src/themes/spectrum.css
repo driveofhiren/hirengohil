@@ -3,7 +3,7 @@
 /* The colours come up from the foot of the page, where the bars stand. How a theme
    comes in is in src/index.css. */
 [data-theme='spectrum'] {
-	--melt-filter: saturate(1.5) blur(6px);
+	--melt-filter: saturate(1.5) blur(calc(6px * var(--melt-blur, 1)));
 }
 
 [data-theme='spectrum']::view-transition-new(root) {
