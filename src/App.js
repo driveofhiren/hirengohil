@@ -8,7 +8,8 @@ import Graphics from './components/Graphics'
 import Music from './components/Music'
 import Footer from './components/Footer'
 import resumeData from './resumeData'
-import themes, { DEFAULT_THEME, loadStyles } from './themes'
+import themes, { DEFAULT_THEME } from './themes'
+import prepare from './themes/prepare'
 
 const find = (id) => themes.find((t) => t.id === id)
 
@@ -16,15 +17,6 @@ const find = (id) => themes.find((t) => t.id === id)
 // from a ?theme= link, on <html> before the first paint.
 const firstTheme = () =>
 	find(document.documentElement.dataset.theme) || find(DEFAULT_THEME)
-
-const loadFonts = ({ id, fonts }) => {
-	if (!fonts || document.getElementById(`fonts-${id}`)) return
-	const link = document.createElement('link')
-	link.id = `fonts-${id}`
-	link.rel = 'stylesheet'
-	link.href = fonts
-	document.head.appendChild(link)
-}
 
 // The section being read, if the page has been scrolled. Layouts differ in
 // height, so a new theme has to scroll back to it.
@@ -41,13 +33,24 @@ const currentSection = () => {
 				.find((s) => s.getBoundingClientRect().top < window.innerHeight / 2)
 }
 
-// The new theme comes up the page the way the bars do (index.css). A browser that
-// can't do that, or a visitor who wants less motion, just gets the theme.
+// A theme can bring its parts in one by one when the page opens. When it takes over
+// from another one they are already there, so that only one thing moves.
+const settle = () =>
+	(document.getAnimations?.() || []).forEach((a) => {
+		if (a.effect?.getComputedTiming().endTime !== Infinity) a.finish()
+	})
+
+// The new theme melts in over the last one (index.css). A browser that can't do that,
+// or a visitor who wants less motion, just gets the theme.
 const change = (update) => {
 	const calm = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 	if (document.startViewTransition && !calm) {
+		const melt = document.startViewTransition(() => {
+			update()
+			settle()
+		})
 		// a quicker second choice skips the first one's motion
-		document.startViewTransition(update).ready.catch(() => {})
+		melt.ready.catch(() => {})
 	} else update()
 }
 
@@ -61,7 +64,7 @@ const App = () => {
 		html.dataset.theme = theme.id
 		if (theme.desktop) html.dataset.desktop = theme.desktop
 		else delete html.dataset.desktop
-		loadFonts(theme)
+		prepare(theme.id).catch(() => {})
 		const bar = document.querySelector('meta[name="theme-color"]')
 		if (bar) {
 			bar.content = getComputedStyle(html)
@@ -73,7 +76,7 @@ const App = () => {
 	const choose = async (id) => {
 		wanted.current = id
 		try {
-			await loadStyles(id)
+			await prepare(id)
 		} catch (e) {
 			// Offline, most likely. The theme that is on stays.
 			return

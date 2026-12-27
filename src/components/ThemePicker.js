@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { LuPalette } from 'react-icons/lu'
 import ThemeThumb from './ThemeThumb'
+import prepare from '../themes/prepare'
 import themes, { GROUPS, loadStyles, surprise } from '../themes'
 import useDismiss from '../useDismiss'
 
@@ -48,7 +49,11 @@ const ThemePicker = ({ theme, onChange }) => {
 								{themes
 									.filter((t) => t.group === group)
 									.map((t) => (
-										<label key={t.id} className="theme-option">
+										<label
+											key={t.id}
+											className="theme-option"
+											onPointerEnter={() => prepare(t.id).catch(() => {})}
+										>
 											<input
 												type="radio"
 												name="theme"

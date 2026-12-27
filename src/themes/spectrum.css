@@ -1,5 +1,24 @@
 /* Spectrum, the default. src/index.css has the rest of it. */
 
+/* The colours come up from the foot of the page, where the bars stand. How a theme
+   comes in is in src/index.css. */
+[data-theme='spectrum'] {
+	--melt-filter: saturate(1.5) blur(6px);
+}
+
+[data-theme='spectrum']::view-transition-new(root) {
+	-webkit-mask-image: linear-gradient(
+		20deg,
+		#000 calc(var(--melt) * 1.8 - 80%),
+		transparent calc(var(--melt) * 1.8)
+	);
+	mask-image: linear-gradient(
+		20deg,
+		#000 calc(var(--melt) * 1.8 - 80%),
+		transparent calc(var(--melt) * 1.8)
+	);
+}
+
 /* The bars from the hero, laid on their side with the latest first: every stop
    further back is a step shorter, and its bar fills when the visitor gets there. */
 [data-theme='spectrum'] .stop {

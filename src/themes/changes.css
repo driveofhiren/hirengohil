@@ -1,0 +1,173 @@
+/* How each theme comes in over the last one. src/index.css has the soft fade that
+   they share: --melt-filter is how the theme looks before it settles, --melt-move
+   where it comes from, and --melt-at the point it spreads from. All edges are wide,
+   so there is no line to follow. */
+
+/* spreads from one point */
+[data-theme='night']::view-transition-new(root),
+[data-theme='botanic']::view-transition-new(root),
+[data-theme='pop']::view-transition-new(root),
+[data-theme='xp']::view-transition-new(root),
+[data-theme='win10']::view-transition-new(root),
+[data-theme='win11']::view-transition-new(root),
+[data-theme='mac']::view-transition-new(root),
+[data-theme='quest']::view-transition-new(root) {
+	-webkit-mask-image: radial-gradient(
+		circle at var(--melt-at, 50% 50%),
+		#000 calc(var(--melt) * 1.8 - 80%),
+		transparent calc(var(--melt) * 1.8)
+	);
+	mask-image: radial-gradient(
+		circle at var(--melt-at, 50% 50%),
+		#000 calc(var(--melt) * 1.8 - 80%),
+		transparent calc(var(--melt) * 1.8)
+	);
+}
+
+/* drifts across */
+[data-theme='swiss']::view-transition-new(root),
+[data-theme='studio']::view-transition-new(root),
+[data-theme='voyage']::view-transition-new(root),
+[data-theme='metro']::view-transition-new(root),
+[data-theme='win8']::view-transition-new(root),
+[data-theme='insta']::view-transition-new(root),
+[data-theme='code']::view-transition-new(root) {
+	-webkit-mask-image: linear-gradient(
+		var(--melt-way, to right),
+		#000 calc(var(--melt) * 1.8 - 80%),
+		transparent calc(var(--melt) * 1.8)
+	);
+	mask-image: linear-gradient(
+		var(--melt-way, to right),
+		#000 calc(var(--melt) * 1.8 - 80%),
+		transparent calc(var(--melt) * 1.8)
+	);
+}
+
+/* paper, no show */
+[data-theme='hr'] {
+	--melt-filter: none;
+	--melt-time: 0.8s;
+}
+
+/* mist on a window clears */
+[data-theme='glass'] {
+	--melt-filter: blur(28px) saturate(1.7);
+}
+
+/* light spreads from the low sun */
+[data-theme='night'] {
+	--melt-at: 72% 88%;
+	--melt-filter: brightness(1.7) blur(8px);
+	--melt-time: 1.6s;
+}
+
+/* colour soaks in */
+[data-theme='pop'] {
+	--melt-filter: saturate(1.9) blur(5px);
+	--melt-move: scale(1.025);
+}
+
+[data-theme='swiss'] {
+	--melt-way: 135deg;
+	--melt-filter: none;
+}
+
+/* grows up from the ground */
+[data-theme='botanic'] {
+	--melt-at: 50% 115%;
+	--melt-filter: blur(6px) brightness(1.15);
+	--melt-time: 1.6s;
+}
+
+/* a fader going up */
+[data-theme='studio'] {
+	--melt-way: to top;
+	--melt-filter: brightness(1.2);
+}
+
+/* clouds pass the window */
+[data-theme='voyage'] {
+	--melt-filter: brightness(1.25) blur(10px);
+	--melt-move: translateX(-2.5%);
+	--melt-time: 1.6s;
+}
+
+/* along the line */
+[data-theme='metro'] {
+	--melt-filter: blur(3px);
+	--melt-move: translateX(-1.5%);
+}
+
+/* ink dries */
+[data-theme='news'] {
+	--melt-filter: blur(5px) contrast(0.6) sepia(0.6);
+}
+
+/* a tube warms up */
+[data-theme='boot'] {
+	--melt-filter: brightness(1.8) blur(4px);
+}
+
+/* the morning over the hills, from the Start button */
+[data-theme='xp'] {
+	--melt-at: 0% 100%;
+	--melt-filter: brightness(1.3) blur(6px);
+}
+
+/* frost on Aero */
+[data-theme='win7'] {
+	--melt-filter: blur(20px) brightness(1.2);
+}
+
+[data-theme='win8'] {
+	--melt-way: to left;
+	--melt-filter: none;
+	--melt-move: translateX(3%);
+}
+
+/* light through the window */
+[data-theme='win10'] {
+	--melt-at: 78% 45%;
+	--melt-filter: brightness(1.6) blur(6px);
+}
+
+/* the bloom opens */
+[data-theme='win11'] {
+	--melt-at: 50% 100%;
+	--melt-filter: saturate(1.5) blur(10px);
+	--melt-move: scale(1.03);
+}
+
+[data-theme='mac'] {
+	--melt-at: 50% 100%;
+	--melt-filter: saturate(1.5) blur(12px);
+}
+
+/* unlocks */
+[data-theme='iphone'] {
+	--melt-filter: blur(18px);
+	--melt-move: scale(1.06);
+}
+
+/* the way its colours run */
+[data-theme='insta'] {
+	--melt-way: 45deg;
+	--melt-filter: saturate(1.6) blur(5px);
+}
+
+/* the lights go down */
+[data-theme='stream'] {
+	--melt-filter: brightness(0.25) blur(4px);
+	--melt-time: 1.6s;
+}
+
+[data-theme='code'] {
+	--melt-way: to bottom;
+	--melt-filter: blur(4px);
+}
+
+[data-theme='quest'] {
+	--melt-at: 22% 78%;
+	--melt-filter: saturate(1.5) brightness(1.15);
+}
