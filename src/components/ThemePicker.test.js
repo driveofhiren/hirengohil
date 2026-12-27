@@ -2,7 +2,7 @@ import React from 'react'
 import ReactDOM from 'react-dom'
 import { act, Simulate } from 'react-dom/test-utils'
 import App from '../App'
-import themes from '../themes'
+import themes, { loadStyles } from '../themes'
 
 const html = document.documentElement
 let root
@@ -37,13 +37,15 @@ it('starts on the default look, even when the saved one is unknown', () => {
 	expect(html.dataset.theme).toBe('spectrum')
 })
 
-it('applies and remembers the look a visitor picks', () => {
+it('applies and remembers the look a visitor picks', async () => {
 	start()
 	press('.theme-toggle')
-	act(() => {
+	await act(async () => {
 		Simulate.change(root.querySelector('input[value="hr"]'), {
 			target: { value: 'hr', checked: true },
 		})
+		// it waits for its css
+		await loadStyles()
 	})
 	expect(html.dataset.theme).toBe('hr')
 	expect(localStorage.getItem('theme')).toBe('hr')
@@ -62,14 +64,15 @@ it('shows a drawing for every theme and closes on Escape', () => {
 	expect(root.querySelector('.theme-panel')).toBeNull()
 })
 
-it('has Surprise me in the list, which picks another theme', () => {
+it('has Surprise me in the list, which picks another theme', async () => {
 	start()
 	press('.theme-toggle')
 	const before = html.dataset.theme
 	const last = [...root.querySelectorAll('.theme-options > *')].pop()
 	expect(last.textContent).toBe('Surprise me')
-	act(() => {
+	await act(async () => {
 		last.click()
+		await loadStyles()
 	})
 	expect(html.dataset.theme).not.toBe(before)
 	expect(themes.map((t) => t.id)).toContain(html.dataset.theme)

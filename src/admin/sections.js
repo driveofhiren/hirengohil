@@ -92,6 +92,9 @@ const sections = [
 					{ key: 'start', label: 'Started', type: 'date', required: true },
 					{ key: 'end', label: 'Ended', type: 'date', open: 'Still going on' },
 					area('line', 'In one sentence, for the site', must),
+					lines('wins', 'Your best results', {
+						help: 'One or two, one per line. They show without opening the list.',
+					}),
 					lines('points', 'What you did', {
 						help: 'One per line.',
 					}),
@@ -168,6 +171,18 @@ const sections = [
 					{ key: 'start', label: 'Started', type: 'date' },
 					{ key: 'end', label: 'Ended', type: 'date', open: 'Still going on' },
 					tick('featured', 'Large tile'),
+					{
+						key: 'picture',
+						label: 'Picture',
+						type: 'picture',
+						folder: 'projects',
+						sizes: [['', 1280]],
+						help: 'A wide screenshot looks best. It shows on the large tile.',
+					},
+					lines('steps', 'How it works, in steps', {
+						help: 'One per line. They show on the large tile.',
+					}),
+					tick('demo', 'Put the song demo with this project'),
 					tick('resume', 'Show it on the resume'),
 					area('resumeText', 'What it does, on the resume', {
 						help: 'Leave it empty to use the text above.',

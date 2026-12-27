@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Page not found</title>
+    <link rel="icon" href="/favicon.ico">
+    <style>
+      @font-face {
+        font-family: 'Syne';
+        font-weight: 400 800;
+        src: url('/fonts/syne.woff2') format('woff2');
+      }
+      html { color-scheme: light dark; }
+      body {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        margin: 0;
+        background: light-dark(#eaf4f4, #13212d);
+        color: light-dark(#212f45, #eaf4f4);
+        font: 1.125rem/1.6 'Segoe UI', system-ui, sans-serif;
+      }
+      main { padding: clamp(2rem, 8vw, 6rem) clamp(1.25rem, 5vw, 5rem); }
+      h1 {
+        max-width: 14ch;
+        margin: 0 0 1rem;
+        font: 800 clamp(2.5rem, 8vw, 6rem)/1 'Syne', sans-serif;
+        letter-spacing: -0.03em;
+      }
+      a { color: inherit; font-weight: 600; text-underline-offset: 0.25em; }
+      div { display: flex; align-items: flex-end; height: 34vh; margin-top: auto; }
+      i { flex: 1; height: var(--h); background: var(--c); }
+      /* the one that is missing */
+      i:nth-child(7) { height: 3%; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>There is no stop here</h1>
+      <p>The address may be old or misspelt. <a href="/">Go to the start of the journey</a></p>
+    </main>
+    <div aria-hidden="true">
+      <i style="--h:20%;--c:#006466"></i><i style="--h:30%;--c:#065a60"></i><i style="--h:26%;--c:#0b525b"></i><i style="--h:42%;--c:#144552"></i><i style="--h:36%;--c:#1b3a4b"></i><i style="--h:55%;--c:#212f45"></i><i style="--h:3%;--c:#a45aa0"></i><i style="--h:62%;--c:#312244"></i><i style="--h:80%;--c:#3e1f47"></i><i style="--h:100%;--c:#4d194d"></i>
+    </div>
+  </body>
+</html>

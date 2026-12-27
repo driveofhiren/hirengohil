@@ -56,11 +56,81 @@ const preview = async ({ name, url }) => {
 	}
 }
 
+const plain = (text) =>
+	text
+		.replace(/&/g, '&amp;')
+		.replace(/"/g, '&quot;')
+		.replace(/</g, '&lt;')
+		// react-scripts would read it as a pattern
+		.replace(/\$/g, '&#36;')
+
+const site = data.website.replace(/\/$/, '')
+
+// the page for a browser or a search engine that runs no scripts
+const page = () => {
+	const list = (items) =>
+		`<ul>${items.map((i) => `<li>${i}</li>`).join('')}</ul>`
+	const a = (url, text) => `<a href="${plain(url)}">${plain(text)}</a>`
+	return `<main style="max-width:44rem;margin:0 auto;padding:2rem 1.25rem">
+<h1>${plain(data.name)}</h1>
+<p>${plain(data.role)}</p>
+<p>${plain(data.intro)}</p>
+<p>${a(`mailto:${data.email}`, data.email)}, ${a(data.cv, 'resume (PDF)')}</p>
+<h2>Journey</h2>
+${[...data.journey]
+	.reverse()
+	.map(
+		(j) =>
+			`<h3>${plain(j.title)}, ${plain(j.org)}</h3><p>${plain(j.when)}</p><p>${plain(j.line)}</p>`
+	)
+	.join('\n')}
+<h2>Projects</h2>
+${list(data.portfolio.map((p) => `${p.url ? a(p.url, p.name) : plain(p.name)}: ${plain(p.description)}`))}
+<h2>Skills</h2>
+${list(data.skills.map((s) => `${plain(s.group)}: ${plain(s.items.join(', '))}`))}
+<h2>Profiles</h2>
+${list(data.socialLinks.map((s) => a(s.url, s.label)))}
+</main>`
+}
+
+// the same facts for search engines
+const person = () => {
+	const job = data.jobs
+		.filter((j) => j.kind === 'work' && !j.end)
+		.sort((x, y) => y.from - x.from)[0]
+	return JSON.stringify({
+		'@context': 'https://schema.org',
+		'@type': 'Person',
+		name: data.name,
+		url: `${site}/`,
+		jobTitle: job && job.title,
+		worksFor: job && { '@type': 'Organization', name: job.org },
+		description: data.pageDescription,
+		knowsAbout: data.skills.slice(0, 3).flatMap((s) => s.items),
+		alumniOf: data.jobs
+			.filter((j) => j.kind === 'study')
+			.map((j) => ({ '@type': 'CollegeOrUniversity', name: j.org })),
+		sameAs: data.socialLinks.map((s) => s.url),
+	})
+		.replace(/</g, '\\u003c')
+		.replace(/\$/g, '\\u0024')
+}
+
+const forSearch = () => {
+	writeFileSync(
+		'public/robots.txt',
+		`User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`
+	)
+	writeFileSync(
+		'public/sitemap.xml',
+		`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${plain(site)}/</loc></url></urlset>\n`
+	)
+}
+
 const run = async () => {
 	await resume()
+	forSearch()
 	await Promise.all(data.music.map(preview))
-	const plain = (text) =>
-		text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 	const { status } = spawnSync(
 		process.execPath,
 		[
@@ -74,6 +144,9 @@ const run = async () => {
 				REACT_APP_NAME: plain(data.name),
 				REACT_APP_TITLE: plain(data.pageTitle),
 				REACT_APP_DESCRIPTION: plain(data.pageDescription),
+				REACT_APP_WEBSITE: plain(site),
+				REACT_APP_PLAIN: page(),
+				REACT_APP_PERSON: person(),
 				// where the dashboard saves: a preview changes only its own branch
 				REACT_APP_BRANCH: process.env.VERCEL_GIT_COMMIT_REF || 'main',
 			},

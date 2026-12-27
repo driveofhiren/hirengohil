@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { FaGithub, FaInstagram, FaLinkedin, FaYoutube } from 'react-icons/fa6'
 
 export const SOCIAL_ICONS = {
@@ -6,6 +6,25 @@ export const SOCIAL_ICONS = {
 	instagram: FaInstagram,
 	linkedin: FaLinkedin,
 	youtube: FaYoutube,
+}
+
+// Many computers have no mail app that a mailto link could open.
+const CopyEmail = ({ email }) => {
+	const [state, setState] = useState('Copy email')
+	const copy = async () => {
+		try {
+			await navigator.clipboard.writeText(email)
+			setState('Email copied')
+		} catch (e) {
+			setState('Could not copy it')
+		}
+		setTimeout(() => setState('Copy email'), 2500)
+	}
+	return (
+		<button type="button" onClick={copy} aria-live="polite">
+			{state}
+		</button>
+	)
 }
 
 const Footer = ({ resumeData }) => (
@@ -21,6 +40,12 @@ const Footer = ({ resumeData }) => (
 			>
 				{resumeData.phone}
 			</a>
+			<div className="contact-more">
+				<CopyEmail email={resumeData.email} />
+				<a href={resumeData.cv} target="_blank" rel="noopener noreferrer">
+					View resume
+				</a>
+			</div>
 			<ul className="social">
 				{resumeData.socialLinks.map(({ icon, label, url }) => {
 					const Icon = SOCIAL_ICONS[icon]

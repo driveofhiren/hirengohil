@@ -1,5 +1,6 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { FiArrowUpRight } from 'react-icons/fi'
+import Rebuild from './Rebuild'
 
 const Tile = ({ project: p }) => {
 	const body = (
@@ -10,11 +11,29 @@ const Tile = ({ project: p }) => {
 			</h3>
 			<div>
 				<p>{p.description}</p>
+				{/* the themes with room for these turn them on in their css */}
+				{p.steps?.length > 0 && (
+					<ol className="tile-steps">
+						{p.steps.map((step) => (
+							<li key={step}>{step}</li>
+						))}
+					</ol>
+				)}
 				<p className="tech">
 					<span className="tile-when">{p.when}</span>
 					{p.tech}
 				</p>
 			</div>
+			{p.picture && (
+				<img
+					className="tile-picture"
+					src={`${process.env.PUBLIC_URL}/images/projects/${p.picture}.webp`}
+					alt=""
+					width="1280"
+					height="800"
+					loading="lazy"
+				/>
+			)}
 		</>
 	)
 	return p.url ? (
@@ -28,6 +47,8 @@ const Tile = ({ project: p }) => {
 
 // the layouts have room for four large tiles
 const TILES = 4
+// and the rest of the list opens with a button
+const ROWS = 2
 
 const Row = ({ project: p }) => {
 	const body = (
@@ -52,11 +73,26 @@ const Row = ({ project: p }) => {
 	)
 }
 
-const Portfolio = ({ resumeData }) => {
-	const large = resumeData.portfolio.filter((p) => p.featured).slice(0, TILES)
+const Portfolio = ({ resumeData, theme }) => {
+	const [all, setAll] = useState(false)
+	const { portfolio } = resumeData
+	const plain = theme.id === 'hr'
+	const demo = !plain && portfolio.find((p) => p.demo)
+	const songs = resumeData.music.filter((song) => song.fullBeats)
+	const large = portfolio
+		.filter((p) => p.featured && p !== demo)
+		.slice(0, TILES)
+	if (theme.picturesFirst) large.sort((a, b) => !!b.picture - !!a.picture)
+	const rest = portfolio.filter((p) => !large.includes(p) && p !== demo)
+	const rows = all || plain ? rest : rest.slice(0, ROWS)
+
 	return (
 		<section id="projects" className="section">
 			<h2>Projects</h2>
+
+			{demo && songs.length > 0 && (
+				<Rebuild project={demo} songs={songs} theme={theme} />
+			)}
 
 			<ul className="tiles">
 				{large.map((p) => (
@@ -68,14 +104,24 @@ const Portfolio = ({ resumeData }) => {
 
 			<h3 className="list-title">More projects</h3>
 			<ul className="rows">
-				{resumeData.portfolio
-					.filter((p) => !large.includes(p))
-					.map((p) => (
-						<li key={p.name}>
-							<Row project={p} />
-						</li>
-					))}
+				{rows.map((p) => (
+					<li key={p.name}>
+						<Row project={p} />
+					</li>
+				))}
 			</ul>
+			{!plain && rest.length > ROWS && (
+				<button
+					type="button"
+					className="button button-quiet expand"
+					aria-expanded={all}
+					onClick={() => setAll(!all)}
+				>
+					{all
+						? 'Show fewer projects'
+						: `Show ${rest.length - ROWS} more projects`}
+				</button>
+			)}
 		</section>
 	)
 }

@@ -650,3 +650,8 @@
 		animation: none;
 	}
 }
+
+[data-theme='voyage'] #projects .expand:not(:hover) {
+	border-color: #ffffff;
+	color: #ffffff;
+}

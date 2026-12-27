@@ -102,61 +102,7 @@ const HERO = {
 	),
 }
 
-// The painted truck, seen from above.
-const Truck = () => (
-	<svg className="truck" viewBox="0 0 60 132">
-		<rect x="3" y="18" width="5" height="16" rx="2" fill="#111" />
-		<rect x="52" y="18" width="5" height="16" rx="2" fill="#111" />
-		<rect x="3" y="98" width="5" height="16" rx="2" fill="#111" />
-		<rect x="52" y="98" width="5" height="16" rx="2" fill="#111" />
-		<rect
-			x="6"
-			y="2"
-			width="48"
-			height="88"
-			rx="4"
-			fill="#c8102e"
-			stroke="#ffc91f"
-			strokeWidth="3"
-		/>
-		<rect
-			x="12"
-			y="8"
-			width="36"
-			height="76"
-			rx="2"
-			fill="#00754a"
-			stroke="#fff"
-			strokeWidth="1.5"
-		/>
-		<g fill="#ff5fa2" stroke="#fff" strokeWidth="1">
-			<circle cx="30" cy="25" r="10" />
-			<circle cx="30" cy="66" r="10" />
-		</g>
-		<g fill="#ffc91f">
-			<circle cx="30" cy="25" r="4" />
-			<circle cx="30" cy="66" r="4" />
-			<path d="M30 38l5 8-5 8-5-8z" />
-		</g>
-		<rect
-			x="8"
-			y="93"
-			width="44"
-			height="34"
-			rx="7"
-			fill="#ff8a1f"
-			stroke="#ffc91f"
-			strokeWidth="3"
-		/>
-		<path d="M13 113h34l-3 9H16z" fill="#bfe6ff" />
-		<rect x="17" y="98" width="26" height="9" rx="2" fill="#0057b8" />
-		<circle cx="14" cy="128" r="3" fill="#fff7c2" />
-		<circle cx="46" cy="128" r="3" fill="#fff7c2" />
-	</svg>
-)
-
 const JOURNEY = {
-	truck: Truck,
 	quest: () => (
 		<div className="walker">
 			<Walker />

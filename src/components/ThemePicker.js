@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { LuPalette } from 'react-icons/lu'
 import ThemeThumb from './ThemeThumb'
-import themes, { GROUPS, surprise } from '../themes'
+import themes, { GROUPS, loadStyles, surprise } from '../themes'
 import useDismiss from '../useDismiss'
 
 const ThemePicker = ({ theme, onChange }) => {
@@ -12,6 +12,8 @@ const ThemePicker = ({ theme, onChange }) => {
 
 	useEffect(() => {
 		if (!open) return
+		// so that the first choice shows at once
+		loadStyles().catch(() => {})
 		const picked = root.current.querySelector('input:checked')
 		const panel = root.current.querySelector('.theme-panel')
 		picked.focus({ preventScroll: true })

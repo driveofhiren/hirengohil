@@ -1,42 +1,62 @@
-import React from 'react'
+import React, { useState } from 'react'
 
-const Resume = ({ resumeData }) => (
-	<section id="skills" className="section">
-		<h2>Skills</h2>
-		<div className="skills">
-			{resumeData.skills.map((s) => (
-				<div key={s.group}>
-					<h3>{s.group}</h3>
-					<ul>
-						{s.items.map((item) => (
-							<li key={item}>{item}</li>
-						))}
-					</ul>
-				</div>
-			))}
-		</div>
+// the rest opens with a button
+const GROUPS = 4
 
-		<div className="certs">
-			<h3 className="certs-title">Certifications</h3>
-			<ul className="certs-list">
-				{resumeData.certifications.map((c) => (
-					<li key={c.name}>
-						<h4>
-							<Certificate {...c} />
-						</h4>
+const Resume = ({ resumeData, theme }) => {
+	const [all, setAll] = useState(false)
+	const { skills } = resumeData
+	const plain = theme.id === 'hr'
+	return (
+		<section id="skills" className="section">
+			<h2>Skills</h2>
+			<div className="skills">
+				{(all || plain ? skills : skills.slice(0, GROUPS)).map((s) => (
+					<div key={s.group}>
+						<h3>{s.group}</h3>
 						<ul>
-							{c.courses.map((course) => (
-								<li key={course.name}>
-									<Certificate {...course} />
-								</li>
+							{s.items.map((item) => (
+								<li key={item}>{item}</li>
 							))}
 						</ul>
-					</li>
+					</div>
 				))}
-			</ul>
-		</div>
-	</section>
-)
+			</div>
+			{!plain && skills.length > GROUPS && (
+				<button
+					type="button"
+					className="button button-quiet expand"
+					aria-expanded={all}
+					onClick={() => setAll(!all)}
+				>
+					{all
+						? 'Show fewer skills'
+						: `Show all ${skills.length} groups of skills`}
+				</button>
+			)}
+
+			<div className="certs">
+				<h3 className="certs-title">Certifications</h3>
+				<ul className="certs-list">
+					{resumeData.certifications.map((c) => (
+						<li key={c.name}>
+							<h4>
+								<Certificate {...c} />
+							</h4>
+							<ul>
+								{c.courses.map((course) => (
+									<li key={course.name}>
+										<Certificate {...course} />
+									</li>
+								))}
+							</ul>
+						</li>
+					))}
+				</ul>
+			</div>
+		</section>
+	)
+}
 
 const Certificate = ({ name, url }) =>
 	url ? (

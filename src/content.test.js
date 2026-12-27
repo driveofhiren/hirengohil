@@ -41,7 +41,7 @@ it('works out the dates, the order and the ten stops', () => {
 		site: true,
 	})
 	const data = derive(more, new Date(2027, 2, 1))
-	expect(data.jobs).toHaveLength(11)
+	expect(data.jobs).toHaveLength(content.journey.length + 1)
 	expect(data.journey).toHaveLength(10)
 	const last = data.journey[9]
 	expect(last.when).toBe('Feb 2027 – Present')

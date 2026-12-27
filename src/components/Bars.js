@@ -40,41 +40,26 @@ function getAudio() {
 	return audio
 }
 
-function playNote(freq, voice) {
+function playNote(freq) {
 	const a = getAudio()
 	if (!a) return
 	const now = a.ctx.currentTime
-	const horn = voice === 'horn'
 	const filter = a.ctx.createBiquadFilter()
 	const amp = a.ctx.createGain()
+	const osc = a.ctx.createOscillator()
+	osc.type = 'triangle'
+	osc.frequency.value = freq
 	filter.type = 'lowpass'
 	filter.frequency.setValueAtTime(freq * 8, now)
-	filter.frequency.exponentialRampToValueAtTime(
-		freq * (horn ? 5 : 2),
-		now + 0.5
-	)
+	filter.frequency.exponentialRampToValueAtTime(freq * 2, now + 0.5)
 	amp.gain.setValueAtTime(0.0001, now)
-	if (horn) {
-		// holds the note, the way a truck does
-		amp.gain.exponentialRampToValueAtTime(0.22, now + 0.03)
-		amp.gain.setValueAtTime(0.22, now + 0.32)
-		amp.gain.exponentialRampToValueAtTime(0.0001, now + 0.5)
-	} else {
-		amp.gain.exponentialRampToValueAtTime(0.9, now + 0.01)
-		amp.gain.exponentialRampToValueAtTime(0.0001, now + 0.9)
-	}
+	amp.gain.exponentialRampToValueAtTime(0.9, now + 0.01)
+	amp.gain.exponentialRampToValueAtTime(0.0001, now + 0.9)
+	osc.connect(filter)
 	filter.connect(amp)
 	amp.connect(a.out)
-	// a horn is two notes, a third apart
-	const parts = horn ? [freq * 1.5, freq * 1.89] : [freq]
-	parts.forEach((f) => {
-		const osc = a.ctx.createOscillator()
-		osc.type = horn ? 'sawtooth' : 'triangle'
-		osc.frequency.value = f
-		osc.connect(filter)
-		osc.start(now)
-		osc.stop(now + 1)
-	})
+	osc.start(now)
+	osc.stop(now + 1)
 }
 
 function flash(el) {
@@ -83,14 +68,14 @@ function flash(el) {
 	el.classList.add('is-hit')
 }
 
-const Bars = forwardRef(({ stops, label, voice, onHit }, ref) => {
+const Bars = forwardRef(({ stops, label, onHit }, ref) => {
 	const dragging = useRef(false)
 	const tapping = useRef(false)
 	const root = useRef(null)
 
 	const hit = (i) => {
 		flash(root.current.children[i])
-		playNote(NOTES[i], voice)
+		playNote(NOTES[i])
 		onHit(i)
 	}
 

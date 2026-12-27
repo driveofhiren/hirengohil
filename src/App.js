@@ -1,4 +1,5 @@
 import React, { useLayoutEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import Header from './components/Header'
 import Journey from './components/Journey'
 import Portfolio from './components/Portfolio'
@@ -7,7 +8,7 @@ import Graphics from './components/Graphics'
 import Music from './components/Music'
 import Footer from './components/Footer'
 import resumeData from './resumeData'
-import themes, { DEFAULT_THEME } from './themes'
+import themes, { DEFAULT_THEME, loadStyles } from './themes'
 
 const find = (id) => themes.find((t) => t.id === id)
 
@@ -40,9 +41,20 @@ const currentSection = () => {
 				.find((s) => s.getBoundingClientRect().top < window.innerHeight / 2)
 }
 
+// The new theme comes up the page the way the bars do (index.css). A browser that
+// can't do that, or a visitor who wants less motion, just gets the theme.
+const change = (update) => {
+	const calm = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+	if (document.startViewTransition && !calm) {
+		// a quicker second choice skips the first one's motion
+		document.startViewTransition(update).ready.catch(() => {})
+	} else update()
+}
+
 const App = () => {
 	const [theme, setTheme] = useState(firstTheme)
 	const kept = useRef(null)
+	const wanted = useRef(null)
 
 	useLayoutEffect(() => {
 		const html = document.documentElement
@@ -58,7 +70,18 @@ const App = () => {
 		}
 	}, [theme])
 
-	const choose = (id) => {
+	const choose = async (id) => {
+		wanted.current = id
+		try {
+			await loadStyles(id)
+		} catch (e) {
+			// Offline, most likely. The theme that is on stays.
+			return
+		}
+		if (wanted.current === id) change(() => show(id))
+	}
+
+	const show = (id) => {
 		// Near the end of a page a section can't scroll all the way up, so while
 		// nobody scrolls, it stays the one that was kept for the last theme.
 		const last = kept.current
@@ -66,12 +89,11 @@ const App = () => {
 			last && Math.abs(window.scrollY - last.y) < 80
 				? last.section
 				: currentSection()
-		setTheme(find(id))
-		requestAnimationFrame(() => {
-			if (section) section.scrollIntoView({ behavior: 'instant' })
-			else window.scrollTo({ top: 0, behavior: 'instant' })
-			kept.current = { section, y: window.scrollY }
-		})
+		flushSync(() => setTheme(find(id)))
+		// before the next picture is taken, so that it is of the right place
+		if (section) section.scrollIntoView({ behavior: 'instant' })
+		else window.scrollTo({ top: 0, behavior: 'instant' })
+		kept.current = { section, y: window.scrollY }
 		try {
 			localStorage.setItem('theme', id)
 		} catch (e) {
@@ -90,8 +112,8 @@ const App = () => {
 			<Header resumeData={resumeData} theme={theme} onTheme={choose} />
 			<main>
 				<Journey resumeData={resumeData} theme={theme} onTheme={choose} />
-				<Portfolio resumeData={resumeData} />
-				<Resume resumeData={resumeData} />
+				<Portfolio resumeData={resumeData} theme={theme} />
+				<Resume resumeData={resumeData} theme={theme} />
 				<Graphics resumeData={resumeData} />
 				<Music resumeData={resumeData} theme={theme} />
 			</main>

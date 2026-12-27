@@ -63,6 +63,14 @@ const Stop = ({ stop, index, open, likes }) => {
 				{!(open && stop.points.length) && (
 					<p className="stop-line">{stop.line}</p>
 				)}
+				{/* the themes with room for these turn them on in their css */}
+				{!open && stop.wins?.length > 0 && (
+					<ul className="stop-wins">
+						{stop.wins.map((win) => (
+							<li key={win}>{win}</li>
+						))}
+					</ul>
+				)}
 				{stop.points.length > 0 && (
 					<details className="stop-more" open={open}>
 						<summary>What I did</summary>
@@ -109,6 +117,10 @@ const Journey = ({ resumeData, theme, onTheme }) => {
 
 	const first = stops[0].year
 	const last = Math.ceil(Math.max(...stops.map((stop) => stop.to)))
+	const list = stops.map((stop, i) => (
+		<Stop key={stop.id} stop={stop} index={i} likes={theme.id === 'insta'} />
+	))
+	if (theme.newestFirst) list.reverse()
 
 	return (
 		<section ref={section} id="journey" className="section journey">
@@ -128,14 +140,7 @@ const Journey = ({ resumeData, theme, onTheme }) => {
 					className="stops"
 					style={{ '--first': first, '--span': last - first }}
 				>
-					{stops.map((stop, i) => (
-						<Stop
-							key={stop.id}
-							stop={stop}
-							index={i}
-							likes={theme.id === 'insta'}
-						/>
-					))}
+					{list}
 				</ol>
 			</div>
 		</section>

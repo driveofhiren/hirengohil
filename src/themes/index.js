@@ -4,39 +4,14 @@
 // "keys" is what the playable bars look like in that theme, for the hint.
 // "fonts" is loaded the first time a theme is used.
 // "sideways" makes the journey move across the screen as the page scrolls.
-// "voice" changes the sound of the bars.
 // "player" puts the songs in an old media player.
 // "group" is the theme's shelf in the picker.
 // "desktop" turns sections into windows (desktop.css), and with 'windows' adds a
 // taskbar and a Start menu. "clock" adds the time, and "windows" lets a mouse
 // move the window in the hero.
-import './hr.css'
+// "newestFirst" turns the journey round, and "picturesFirst" puts the projects with
+// a picture before the others.
 import './spectrum.css'
-import './glass.css'
-import './night.css'
-import './pop.css'
-import './swiss.css'
-import './botanic.css'
-import './studio.css'
-import './voyage.css'
-import './metro.css'
-import './quest.css'
-import './boot.css'
-import './desktop.css'
-import './xp.css'
-import './player.css'
-import './skins.css'
-import './win7.css'
-import './win8.css'
-import './win10.css'
-import './win11.css'
-import './mac.css'
-import './iphone.css'
-import './insta.css'
-import './stream.css'
-import './code.css'
-import './news.css'
-import './truck.css'
 
 const google = (families) =>
 	`https://fonts.googleapis.com/css2?${families
@@ -61,6 +36,8 @@ const themes = [
 		group: 'Looks',
 		note: 'The original: ten bars that turn into stairs',
 		keys: 'bars',
+		newestFirst: true,
+		picturesFirst: true,
 	},
 	{
 		id: 'glass',
@@ -129,15 +106,6 @@ const themes = [
 		note: 'My career as a subway map',
 		keys: 'stations',
 		fonts: google(['Jost:wght@400;500;600;700']),
-	},
-	{
-		id: 'truck',
-		name: 'Truck art',
-		group: 'Worlds',
-		note: 'Horn OK please: a painted Indian truck on the highway',
-		keys: 'horns',
-		voice: 'horn',
-		fonts: google(['Shrikhand', 'Hind+Vadodara:wght@400;500;600;700']),
 	},
 	{
 		id: 'news',
@@ -270,6 +238,19 @@ const themes = [
 ]
 
 export const DEFAULT_THEME = 'spectrum'
+
+let others
+// The css of every theme but the default one, which most visitors never need.
+export const loadStyles = (id) => {
+	if (id === DEFAULT_THEME) return Promise.resolve()
+	others =
+		others ||
+		import('./others').catch((error) => {
+			others = null
+			throw error
+		})
+	return others
+}
 
 export const GROUPS = ['Looks', 'Worlds', 'PCs', 'Apps and gadgets']
 

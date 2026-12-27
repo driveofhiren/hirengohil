@@ -1,10 +1,10 @@
 /* Spectrum, the default. src/index.css has the rest of it. */
 
-/* The bars from the hero, laid on their side: every stop starts a step further
-   in, and its bar fills when the visitor gets there. */
+/* The bars from the hero, laid on their side with the latest first: every stop
+   further back is a step shorter, and its bar fills when the visitor gets there. */
 [data-theme='spectrum'] .stop {
 	display: grid;
-	grid-template-columns: calc(11% + var(--i) * 4%) minmax(0, 1fr);
+	grid-template-columns: calc(13% + var(--i) * 3.8%) minmax(0, 1fr);
 	min-height: 11rem;
 }
 
@@ -43,13 +43,122 @@
 	padding: 1.625rem 0 1.625rem clamp(1.25rem, 2.6vw, 2.5rem);
 }
 
+[data-theme='spectrum'] .stop-wins {
+	display: block;
+	max-width: 36rem;
+	margin-top: 0.5rem;
+}
+
+[data-theme='spectrum'] .stop-wins li + li {
+	margin-top: 0.5rem;
+}
+
+/* the job of today, a little louder */
+[data-theme='spectrum'] .stop:first-child :is(.stop-line, .stop-wins) {
+	max-width: 42rem;
+	font-size: 1.1875rem;
+}
+
+[data-theme='spectrum'] .stop:first-child h3 {
+	font-size: clamp(1.375rem, 2.6vw, 2.25rem);
+}
+
+/* Projects with a picture come first, in the large tiles */
+[data-theme='spectrum'] .rebuild-player {
+	--note: #86dcd3;
+	--clap: #f5b8d8;
+	--kick: #eaf4f4;
+	border: 0;
+	background: #312244;
+	color: #eaf4f4;
+}
+
+[data-theme='spectrum'] .rebuild-play {
+	border-color: #eaf4f4;
+	background: #eaf4f4;
+	color: #312244;
+}
+
+[data-theme='spectrum'] .rebuild-place input {
+	accent-color: var(--note);
+}
+
+[data-theme='spectrum'] .tile {
+	overflow: hidden;
+}
+
+[data-theme='spectrum'] .tile:has(.tile-picture) {
+	justify-content: flex-start;
+	gap: 1rem;
+	padding-bottom: 0;
+}
+
+[data-theme='spectrum'] .tile-picture {
+	display: block;
+	width: 100%;
+	height: clamp(13rem, 24vw, 21rem);
+	margin-top: auto;
+	object-fit: cover;
+	object-position: top;
+}
+
+[data-theme='spectrum'] .tile-steps {
+	display: block;
+	max-width: 34rem;
+	margin-top: 1rem;
+	padding-left: 1.25rem;
+	list-style: decimal;
+}
+
+[data-theme='spectrum'] .tile-steps li {
+	display: list-item;
+	padding: 0.125rem 0 0.125rem 0.25rem;
+}
+
 @media (max-width: 900px) {
 	[data-theme='spectrum'] .stop {
-		grid-template-columns: calc(4rem + var(--i) * 1.6%) minmax(0, 1fr);
+		grid-template-columns: calc(5rem + var(--i) * 0.8%) minmax(0, 1fr);
 	}
 
 	[data-theme='spectrum'] .stop-year {
-		padding: 1.75rem 0.625rem;
+		padding: 1.75rem 0.5rem;
+		font-size: 1.125rem;
+	}
+}
+
+/* At night the same ten steps, on dark water. */
+@media (prefers-color-scheme: dark) {
+	html[data-theme='spectrum'] {
+		color-scheme: dark;
+		--ground: #13212d;
+		--paper: #1b2d3b;
+		--ink: #eaf4f4;
+		--ink-soft: #b4c6cf;
+		--line: #34495a;
+		--accent: #79d5cc;
+		--accent-hover: #e0b3e2;
+		--on-accent: #13212d;
+		--nav-solid: #13212d;
+
+		--c0: #0a7d7f;
+		--c1: #0c757c;
+		--c2: #146c7b;
+		--c3: #1f637a;
+		--c4: #2b5a78;
+		--c5: #3a5175;
+		--c6: #4d4a78;
+		--c7: #5f457a;
+		--c8: #71417b;
+		--c9: #823d7c;
+		--bar-ink: #ffffff;
+		--hit: brightness(1.6);
+
+		--t1: #6b2f6b;
+		--t3: #245069;
+	}
+
+	html[data-theme='spectrum'] .button-quiet:hover {
+		color: var(--on-accent);
 	}
 }
 
@@ -71,6 +180,15 @@
 
 /* the letters are wide */
 @media (max-width: 480px) {
+	/* a long list becomes a few lines */
+	[data-theme='spectrum'] .skills li {
+		display: inline;
+	}
+
+	[data-theme='spectrum'] .skills li:not(:last-child)::after {
+		content: ', ';
+	}
+
 	[data-theme='spectrum'] :is(.stop, .skills) h3 {
 		font-size: 1rem;
 	}

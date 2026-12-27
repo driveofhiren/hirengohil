@@ -1,7 +1,7 @@
 {
 	"name": "Hiren Gohil",
 	"role": "AI support and forward deployed engineering",
-	"intro": "I solve complex problems and explain the fix in simple terms. I support an enterprise AI platform at Accenture, and I build AI systems and pipelines of my own.",
+	"intro": "I support an enterprise AI platform at Accenture, where AI investigation agents helped me cut engineering escalations by an estimated 30%. I also build AI pipelines of my own, from live video to music and from a song to its notes.",
 	"headline": "Technical Support Specialist | AI and API Support | Forward Deployed Engineering",
 	"summary": "Technical Support Specialist with experience in enterprise AI support, API troubleshooting and full-stack development. Provides Tier 1 and Tier 2 support for an enterprise AI platform at Accenture, covering APIs, connectors, Model Context Protocol (MCP) integrations and SEV1 incidents. Reduced engineering escalations by an estimated 30% with AI investigation agents, and designed and built a team platform that raised productivity by an estimated 15%. Builds AI pipelines in Python and web applications with React and Node.js, from problem discovery to deployment. Google IT Support certified.",
 	"targetRoles": [
@@ -16,8 +16,8 @@
 	"email": "hirengohil7792@gmail.com",
 	"website": "https://hirengohil.vercel.app",
 	"pageTitle": "Hiren Gohil, AI Support and Forward Deployed Engineering",
-	"pageDescription": "Hiren Gohil supports enterprise AI and builds AI systems and pipelines in Ontario, Canada. Follow the journey from building PCs to forward deployed engineering, and see projects, skills and music.",
-	"journeyLine": "from building PCs in Vadodara to supporting enterprise AI in Ontario",
+	"pageDescription": "Hiren Gohil supports enterprise AI and builds AI systems and pipelines in Ontario, Canada. Follow the journey from a college tech fest to forward deployed engineering, and see projects, skills and music.",
+	"journeyLine": "from a college tech fest in Vasad to supporting enterprise AI in Ontario",
 	"socialLinks": [
 		{
 			"icon": "linkedin",
@@ -317,14 +317,18 @@
 				"Designed and developed a team platform with ticket tracking, dashboards, scheduling, SME requests and a knowledge hub, raising productivity by an estimated 15%.",
 				"Moderate the official developer community forum, solving user issues and gathering feature requests and product feedback.",
 				"Investigate AI model behaviour issues, submit detailed reports and maintain high scores in internal quality reviews."
+			],
+			"wins": [
+				"Designed and built a team platform for tickets, dashboards and shift swaps, which raised productivity by an estimated 15%.",
+				"Handle SEV1 cases, and moderate the official developer community forum."
 			]
 		},
 		{
 			"id": "new-my4fw5zu",
 			"kind": "volunteer",
 			"title": "Web and Graphics Coordinator",
-			"org": "SVIT, Vasad Official",
-			"place": "Vasad, Gujrat",
+			"org": "SVIT",
+			"place": "Vasad, Gujarat",
 			"start": "2017-12",
 			"end": "2019-02",
 			"line": "Gave Prakarsh, a national-level tech fest, its whole look and its tech: posters, badges and T-shirts, plus the website and a mobile app with QR check-ins.",
@@ -342,13 +346,19 @@
 			],
 			"site": true,
 			"resume": true,
-			"resumePoints": []
+			"resumePoints": [
+				"Built the website and a mobile app with QR check-ins for Prakarsh, a national-level tech fest.",
+				"Designed its posters, badges and T-shirts, and promoted it at colleges across several cities."
+			],
+			"brief": "tech fest web and graphics",
+			"code": "BDQ",
+			"resumeTitle": "Web and Graphics Coordinator, Promotional Volunteer"
 		},
 		{
 			"id": "new-my4g1cyn",
 			"kind": "volunteer",
 			"title": "Promotional Volunteer",
-			"org": "SVIT, Vasad Official",
+			"org": "SVIT",
 			"place": "Vasad, Gujarat",
 			"start": "2017-12",
 			"end": "2019-02",
@@ -366,8 +376,10 @@
 				"Built positive relationships with college reps, faculty, and student unions to expand reach and influence"
 			],
 			"site": true,
-			"resume": true,
-			"resumePoints": []
+			"resume": false,
+			"resumePoints": [],
+			"brief": "tech fest promoter",
+			"code": "BDQ"
 		}
 	],
 	"skills": [
@@ -605,7 +617,13 @@
 			"url": "https://back-493224371746.us-east1.run.app/",
 			"featured": true,
 			"resume": true,
-			"resumeText": "Real-time AI application that analyzes live video with computer vision and generates audio from the objects, scenes and lighting it detects. Python, YOLO, OpenCV, Places365, generative AI."
+			"resumeText": "Real-time AI application that analyzes live video with computer vision and generates audio from the objects, scenes and lighting it detects. Python, YOLO, OpenCV, Places365, generative AI.",
+			"steps": [
+				"YOLO finds the objects in the live video",
+				"Places365 names the scene",
+				"OpenCV reads the light",
+				"Generative AI turns all of it into music"
+			]
 		},
 		{
 			"name": "Judgement",
@@ -616,7 +634,8 @@
 			"url": "https://cardgame-alpha-inky.vercel.app/",
 			"featured": true,
 			"resume": true,
-			"resumeText": "Real-time multiplayer card game. React, Node.js, WebSocket."
+			"resumeText": "Multiplayer card game. React, Node.js, WebSocket.",
+			"picture": "judgement"
 		},
 		{
 			"name": "Video2Sound",
@@ -627,7 +646,8 @@
 			"url": "",
 			"featured": true,
 			"resume": true,
-			"resumeText": "AI pipeline that separates the audio of a song or video into its parts, detects notes, tempo and bars, and rebuilds it as an editable project. Python, Demucs, audio-to-MIDI models."
+			"resumeText": "AI pipeline that separates the audio of a song or video into its parts, detects notes, tempo and bars, and rebuilds it as an editable project. Python, Demucs, audio-to-MIDI models.",
+			"demo": true
 		},
 		{
 			"name": "YourStars",
@@ -636,9 +656,10 @@
 			"description": "A community that connects people through shared astrological placements, with live chat.",
 			"tech": "React, Node.js, Express, MongoDB, Firebase",
 			"url": "https://yourstars.vercel.app/",
-			"featured": false,
+			"featured": true,
 			"resume": true,
-			"resumeText": "Community with live chat. React, Node.js, MongoDB, Firebase."
+			"resumeText": "Community with live chat. React, Node.js, MongoDB, Firebase.",
+			"picture": "yourstars"
 		},
 		{
 			"name": "ShiftTime",

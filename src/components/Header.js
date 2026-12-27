@@ -187,7 +187,6 @@ const Header = ({ resumeData, theme, onTheme }) => {
 					ref={bars}
 					stops={stops}
 					label="Stops on my journey"
-					voice={theme.voice}
 					onHit={onHit}
 				/>
 			</header>

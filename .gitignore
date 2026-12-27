@@ -12,6 +12,8 @@
 /build
 # made from src/content.json, see scripts/site.js
 /public/Hiren-Gohil-Resume.pdf
+/public/robots.txt
+/public/sitemap.xml
 
 # misc
 .DS_Store
