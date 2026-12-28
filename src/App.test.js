@@ -47,6 +47,12 @@ it('has a bar and a stop for every part of the journey', () => {
 	})
 })
 
+it('keeps the phone number for the resume', () => {
+	expect(resumeData.phone).toBeTruthy()
+	expect(root.textContent).not.toContain(resumeData.phone)
+	expect(root.querySelector('a[href^="tel:"]')).toBe(null)
+})
+
 it('starts with a few graphics and folds the rest away again', () => {
 	const count = () => root.querySelectorAll('#graphics .art').length
 	const all = resumeData.graphics.flatMap((set) => set.items)

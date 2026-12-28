@@ -34,12 +34,6 @@ const Footer = ({ resumeData }) => (
 			<a className="contact-email" href={`mailto:${resumeData.email}`}>
 				{resumeData.email}
 			</a>
-			<a
-				className="contact-phone"
-				href={`tel:${resumeData.phone.replace(/[^+\d]/g, '')}`}
-			>
-				{resumeData.phone}
-			</a>
 			<div className="contact-more">
 				<CopyEmail email={resumeData.email} />
 				<a href={resumeData.cv} target="_blank" rel="noopener noreferrer">

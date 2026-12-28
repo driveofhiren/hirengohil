@@ -130,11 +130,6 @@ const Header = ({ resumeData, theme, onTheme }) => {
 							<a href={`mailto:${resumeData.email}`}>{resumeData.email}</a>
 						</li>
 						<li>
-							<a href={`tel:${resumeData.phone.replace(/[^+\d]/g, '')}`}>
-								{resumeData.phone}
-							</a>
-						</li>
-						<li>
 							<a
 								href={resumeData.socialLinks[0].url}
 								target="_blank"

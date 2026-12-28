@@ -23,7 +23,7 @@ const sections = [
 				help: 'One per line. Companies search resumes by job title.',
 			}),
 			text('location', 'Where you live', must),
-			text('phone', 'Phone', must),
+			text('phone', 'Phone, only on the resume', must),
 			text('email', 'Email', must),
 			link('website', 'Website', must),
 			list('socialLinks', 'Profiles', {
