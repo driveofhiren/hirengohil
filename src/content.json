@@ -402,12 +402,31 @@
 				"Generative AI, AI agents",
 				"AI pipelines in Python",
 				"LLM API integration",
+				"OpenAI API",
+				"Codex (GPT-6.3 Astra)",
+				"Music and audio APIs",
 				"Model Context Protocol (MCP)",
 				"AI connectors",
 				"Prompt engineering",
 				"Computer vision (YOLO, OpenCV)",
 				"Audio AI (source separation, MIDI)",
 				"Model behaviour analysis"
+			],
+			"resume": true
+		},
+		{
+			"group": "AWS AI foundations",
+			"items": [
+				"Amazon Bedrock",
+				"Amazon SageMaker AI",
+				"Bedrock Knowledge Bases (RAG)",
+				"Bedrock Agents",
+				"AI, ML and generative AI fundamentals",
+				"Foundation model applications",
+				"Responsible AI",
+				"AI security, compliance and governance",
+				"IAM and shared responsibility model",
+				"EC2, S3, Lambda"
 			],
 			"resume": true
 		},
