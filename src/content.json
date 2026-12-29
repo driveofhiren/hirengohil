@@ -2,7 +2,7 @@
 	"name": "Hiren Gohil",
 	"role": "AI support and forward deployed engineering",
 	"intro": "I support an enterprise AI platform at Accenture, solving technical problems and explaining the fix in simple terms. I also design and build my own AI tools and web apps.",
-	"headline": "Technical Support Specialist | AI and API Support | Forward Deployed Engineering",
+	"headline": "AI and IT Service Management | AI and API Support | Forward Deployed Engineering",
 	"summary": "Technical Support Specialist with experience in enterprise AI support, API troubleshooting and full-stack development. Provides Tier 1 and Tier 2 support for an enterprise AI platform at Accenture, covering APIs, connectors, Model Context Protocol (MCP) integrations and SEV1 incidents. Reduced engineering escalations by an estimated 30% with AI investigation agents, and designed and built a team platform that raised productivity by an estimated 15%. Builds AI pipelines in Python and web applications with React and Node.js, from problem discovery to deployment. Google IT Support certified.",
 	"targetRoles": [
 		"Technical Support Engineer",
@@ -399,15 +399,37 @@
 		{
 			"group": "AI systems and pipelines",
 			"items": [
-				"Generative AI, AI agents",
+				"Generative AI, agentic AI, AI agents",
+				"Retrieval-augmented generation (RAG)",
+				"Multimodal AI APIs (text, vision, speech, audio, music, live video)",
+				"Local LLMs",
 				"AI pipelines in Python",
 				"LLM API integration",
+				"OpenAI API",
+				"Codex (GPT-6.3 Astra)",
+				"Music and audio APIs",
 				"Model Context Protocol (MCP)",
 				"AI connectors",
 				"Prompt engineering",
 				"Computer vision (YOLO, OpenCV)",
 				"Audio AI (source separation, MIDI)",
 				"Model behaviour analysis"
+			],
+			"resume": true
+		},
+		{
+			"group": "AWS AI foundations",
+			"items": [
+				"Amazon Bedrock",
+				"Amazon SageMaker AI",
+				"Bedrock Knowledge Bases (RAG)",
+				"Bedrock Agents",
+				"AI, ML and generative AI fundamentals",
+				"Foundation model applications",
+				"Responsible AI",
+				"AI security, compliance and governance",
+				"IAM and shared responsibility model",
+				"EC2, S3, Lambda"
 			],
 			"resume": true
 		},
