@@ -497,6 +497,10 @@
 	margin-right: auto;
 }
 
+[data-theme='night'] .contact-more {
+	justify-content: center;
+}
+
 [data-theme='night'] .social {
 	justify-content: center;
 }

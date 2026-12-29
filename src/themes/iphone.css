@@ -702,6 +702,29 @@
 	border-radius: 0 0 14px 14px;
 }
 
+[data-theme='iphone'] .contact-more {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0;
+	margin: 0;
+	border-radius: 0 0 14px 14px;
+	overflow: hidden;
+}
+
+[data-theme='iphone'] .contact-more > * {
+	justify-content: flex-start;
+	padding: 0.875rem 1.125rem;
+	border: 0;
+	border-radius: 0;
+	background: #ffffff;
+	color: var(--accent);
+	font: 400 1.0625rem/1.4 var(--body);
+}
+
+[data-theme='iphone'] .contact-more > * + * {
+	border-top: 1px solid var(--line);
+}
+
 [data-theme='iphone'] .social {
 	display: grid;
 	gap: 0;

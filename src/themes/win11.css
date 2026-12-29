@@ -137,6 +137,19 @@
 	color: var(--ink-soft);
 }
 
+[data-theme='win11'] .contact-more > * {
+	border-color: #c4ccd9 #c4ccd9 #9aa5b8;
+	border-radius: 5px;
+	background: var(--card);
+	font-weight: 400;
+}
+
+[data-theme='win11'] .contact-more > :hover {
+	border-color: #9aa5b8;
+	background: #e8eef7;
+	box-shadow: none;
+}
+
 @media (min-width: 901px) {
 	[data-theme='win11'] .hero {
 		display: grid;

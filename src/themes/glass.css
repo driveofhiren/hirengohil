@@ -72,6 +72,7 @@
 		.music-grid,
 		.contact-email,
 		.contact-phone,
+		.contact-more > *,
 		.social a
 	) {
 	border: 1px solid var(--rim);
@@ -324,7 +325,7 @@
 	font-size: clamp(1.375rem, 2vw, 1.75rem);
 }
 
-[data-theme='glass'] :is(a.tile, .project-row, .social a, .contact a):hover {
+[data-theme='glass'] :is(a.tile, .project-row, .social a, .contact a, .contact-more button):hover {
 	background: rgba(255, 255, 255, 0.72);
 }
 
@@ -432,6 +433,19 @@
 [data-theme='glass'] .contact-phone {
 	grid-column: span 2;
 	font-size: clamp(1.125rem, 2vw, 1.75rem);
+}
+
+[data-theme='glass'] .contact-more {
+	grid-column: span 2;
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1rem;
+	margin: 0;
+}
+
+[data-theme='glass'] .contact-more > * {
+	min-width: 0;
+	padding: 1rem 0.75rem;
 }
 
 [data-theme='glass'] .social {

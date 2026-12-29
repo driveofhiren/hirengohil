@@ -243,6 +243,21 @@
 	display: none;
 }
 
+[data-theme='pop'] .contact-more > * {
+	border: var(--edge);
+	background: #ffffff;
+	box-shadow: 4px 4px 0 #111111;
+	transition:
+		transform 0.12s,
+		box-shadow 0.12s;
+}
+
+[data-theme='pop'] .contact-more > :hover {
+	background: #ff8fd0;
+	box-shadow: 0 0 0 #111111;
+	transform: translate(4px, 4px);
+}
+
 @media (min-width: 901px) {
 	[data-theme='pop'] .stops {
 		grid-template-columns: repeat(3, minmax(0, 1fr));

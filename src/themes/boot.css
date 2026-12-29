@@ -462,6 +462,10 @@
 	margin-right: auto;
 }
 
+[data-theme='boot'] .contact-more {
+	justify-content: center;
+}
+
 [data-theme='boot'] .contact-email {
 	font-weight: 400;
 	letter-spacing: 0;

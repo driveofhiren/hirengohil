@@ -188,6 +188,17 @@
 	color: #111111;
 }
 
+[data-theme='xp'] .contact-more > * {
+	border-color: #003c74;
+	border-radius: 3px;
+	background: linear-gradient(#ffffff, #f4f3ee 80%, #dcd8cb);
+	font-weight: 400;
+}
+
+[data-theme='xp'] .contact-more > :hover {
+	box-shadow: inset 0 0 0 2px #f8b636;
+}
+
 @media (min-width: 901px) {
 	[data-theme='xp'] .hero {
 		display: grid;

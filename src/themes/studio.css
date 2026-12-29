@@ -302,6 +302,19 @@
 	color: #aeb6b6;
 }
 
+[data-theme='studio'] .contact-more > * {
+	border: 0;
+	border-radius: 9px;
+	background: #f1f3f2;
+	color: #17191a;
+	box-shadow: 0 3px 0 #7d2a07;
+}
+
+[data-theme='studio'] .contact-more > :hover {
+	background: #ffffff;
+	box-shadow: 0 3px 0 #7d2a07;
+}
+
 @media (min-width: 901px) {
 	[data-theme='studio'] .stops {
 		--head: 21rem;

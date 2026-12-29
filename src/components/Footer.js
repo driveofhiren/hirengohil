@@ -1,5 +1,13 @@
 import React, { useState } from 'react'
-import { FaGithub, FaInstagram, FaLinkedin, FaYoutube } from 'react-icons/fa6'
+import {
+	FaCheck,
+	FaFileLines,
+	FaGithub,
+	FaInstagram,
+	FaLinkedin,
+	FaRegCopy,
+	FaYoutube,
+} from 'react-icons/fa6'
 
 export const SOCIAL_ICONS = {
 	github: FaGithub,
@@ -20,8 +28,10 @@ const CopyEmail = ({ email }) => {
 		}
 		setTimeout(() => setState('Copy email'), 2500)
 	}
+	const Icon = state === 'Email copied' ? FaCheck : FaRegCopy
 	return (
 		<button type="button" onClick={copy} aria-live="polite">
+			<Icon aria-hidden="true" />
 			{state}
 		</button>
 	)
@@ -37,6 +47,7 @@ const Footer = ({ resumeData }) => (
 			<div className="contact-more">
 				<CopyEmail email={resumeData.email} />
 				<a href={resumeData.cv} target="_blank" rel="noopener noreferrer">
+					<FaFileLines aria-hidden="true" />
 					View resume
 				</a>
 			</div>

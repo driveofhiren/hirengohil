@@ -544,6 +544,10 @@
 	font-size: 1.1875rem;
 }
 
+[data-theme='botanic'] .contact-more {
+	grid-row: 3;
+}
+
 [data-theme='botanic'] .social {
 	grid-row: 4;
 	display: block;

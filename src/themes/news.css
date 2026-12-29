@@ -585,6 +585,10 @@
 	margin-right: auto;
 }
 
+[data-theme='news'] .contact-more {
+	justify-content: center;
+}
+
 [data-theme='news'] .contact .social {
 	justify-content: center;
 }

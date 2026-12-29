@@ -176,6 +176,17 @@
 	outline-offset: 2px;
 }
 
+[data-theme='win10'] .contact-more > * {
+	border: 2px solid transparent;
+	background: #4a4a4a;
+	font-weight: 400;
+}
+
+[data-theme='win10'] .contact-more > :hover {
+	border-color: #ffffff;
+	box-shadow: none;
+}
+
 @media (min-width: 901px) {
 	[data-theme='win10'] .hero {
 		display: grid;
