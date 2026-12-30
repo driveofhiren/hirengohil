@@ -64,6 +64,25 @@ it('shows a drawing for every theme and closes on Escape', () => {
 	expect(root.querySelector('.theme-panel')).toBeNull()
 })
 
+it('closes once a look is pressed, and not while the arrow keys try them', async () => {
+	start()
+	press('.theme-toggle')
+	await act(async () => {
+		// what an arrow key does
+		root.querySelector('input[value="hr"]').click()
+		await loadStyles()
+	})
+	expect(html.dataset.theme).toBe('hr')
+	expect(root.querySelector('.theme-panel')).not.toBeNull()
+	await act(async () => {
+		root.querySelector('input[value="pop"]').parentNode.lastChild.click()
+		await loadStyles()
+	})
+	expect(html.dataset.theme).toBe('pop')
+	expect(root.querySelector('.theme-panel')).toBeNull()
+	expect(document.activeElement).toBe(root.querySelector('.theme-toggle'))
+})
+
 it('has Surprise me in the list, which picks another theme', async () => {
 	start()
 	press('.theme-toggle')

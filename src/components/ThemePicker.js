@@ -21,6 +21,17 @@ const ThemePicker = ({ theme, onChange }) => {
 		panel.scrollTop = picked.parentNode.offsetTop - panel.clientHeight / 2
 	}, [open])
 
+	const close = () => {
+		setOpen(false)
+		toggle.current.focus({ preventScroll: true })
+	}
+
+	// The menu has done its job once a theme is picked.
+	const pick = (id) => {
+		close()
+		if (id !== theme.id) onChange(id)
+	}
+
 	return (
 		<div ref={root} className="themes">
 			<button
@@ -53,6 +64,13 @@ const ThemePicker = ({ theme, onChange }) => {
 											key={t.id}
 											className="theme-option"
 											onPointerEnter={() => prepare(t.id).catch(() => {})}
+											// The arrow keys land on the input and only change the
+											// theme, so that the list can be tried out one by one.
+											onClick={(e) => {
+												if (e.target.tagName === 'INPUT') return
+												e.preventDefault()
+												pick(t.id)
+											}}
 										>
 											<input
 												type="radio"
@@ -60,6 +78,11 @@ const ThemePicker = ({ theme, onChange }) => {
 												value={t.id}
 												checked={t.id === theme.id}
 												onChange={() => onChange(t.id)}
+												onKeyDown={(e) => {
+													if (e.key !== 'Enter') return
+													e.preventDefault()
+													close()
+												}}
 											/>
 											<ThemeThumb id={t.id} />
 											<span>{t.name}</span>
@@ -70,7 +93,7 @@ const ThemePicker = ({ theme, onChange }) => {
 									<button
 										type="button"
 										className="theme-option"
-										onClick={() => onChange(surprise(theme.id))}
+										onClick={() => pick(surprise(theme.id))}
 									>
 										<ThemeThumb id="surprise" />
 										<span>Surprise me</span>

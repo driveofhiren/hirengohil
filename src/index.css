@@ -1281,6 +1281,8 @@ a.tile:hover svg,
 .theme-option input {
 	position: absolute;
 	opacity: 0;
+	/* a press goes to the option around it */
+	pointer-events: none;
 }
 
 .theme-thumb {
