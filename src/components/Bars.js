@@ -68,7 +68,7 @@ function flash(el) {
 	el.classList.add('is-hit')
 }
 
-const Bars = forwardRef(({ stops, label, onHit }, ref) => {
+const Bars = forwardRef(({ stops, label, onHit, onOpen }, ref) => {
 	const dragging = useRef(false)
 	const tapping = useRef(false)
 	const root = useRef(null)
@@ -154,6 +154,7 @@ const Bars = forwardRef(({ stops, label, onHit }, ref) => {
 							// detail is 0 when the click came from the keyboard
 							if (e.detail === 0 || tapping.current) hit(i)
 							tapping.current = false
+							onOpen?.(i)
 						}}
 					>
 						<span className="bar-fill" />

@@ -98,6 +98,16 @@ it('turns the journey into a resume', async () => {
 	expect(root.querySelector('details:not([open])')).toBeNull()
 })
 
+it('goes to the whole stop from an icon on the Mac', async () => {
+	click(root.querySelector('.theme-toggle'))
+	await pick(root.querySelector('input[value="mac"]'))
+	const at = resumeData.journey.findIndex((s) => s.points.length)
+	click(root.querySelectorAll('.bar')[at])
+	const stop = root.querySelector(`#stop-${resumeData.journey[at].id}`)
+	expect(document.activeElement).toBe(stop)
+	expect(stop.querySelector('details').open).toBe(true)
+})
+
 it('lets a visitor like a stop on the Instagram theme', async () => {
 	expect(root.querySelector('.stop-like')).toBeNull()
 	click(root.querySelector('.theme-toggle'))

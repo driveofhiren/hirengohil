@@ -8,6 +8,7 @@
 // "os" replaces the page with a computer that has a desktop and windows (src/os).
 // "desktop" turns sections into windows (desktop.css). "clock" adds the time, and
 // "windows" lets a mouse move the window in the hero.
+// "opens" makes a press on an icon in the hero go to its stop, as an app would.
 // "newestFirst" turns the journey round.
 import './spectrum.css'
 
@@ -169,6 +170,7 @@ const themes = [
 		name: 'Mac',
 		group: 'Apps and gadgets',
 		note: 'A dock that grows, and a trip back through time',
+		opens: true,
 		keys: 'dock icons',
 		desktop: 'mac',
 		clock: true,
@@ -180,6 +182,7 @@ const themes = [
 		name: 'iPhone',
 		group: 'Apps and gadgets',
 		note: 'A home screen, and a career told in text messages',
+		opens: true,
 		keys: 'apps',
 		fonts: INTER,
 	},

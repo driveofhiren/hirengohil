@@ -37,6 +37,17 @@ const Header = ({ resumeData, theme, onTheme }) => {
 		setHits((n) => n + 1)
 	}
 
+	// To the stop itself, with all there is to say about it unfolded.
+	const goTo = (i) => {
+		setPlaying(false)
+		const card = document.getElementById(`stop-${stops[i].id}`)
+		const more = card.querySelector('details')
+		if (more) more.open = true
+		card.tabIndex = -1
+		card.focus({ preventScroll: true })
+		card.scrollIntoView()
+	}
+
 	useEffect(() => {
 		if (!playing) return undefined
 		let i = 0
@@ -162,7 +173,11 @@ const Header = ({ resumeData, theme, onTheme }) => {
 									{stop.year}: {stop.short || stop.org}, {stop.brief}
 								</a>
 							) : (
-								`${stops.length} ${theme.keys} for ${stops.length} stops. Press one to hear it.`
+								`${stops.length} ${theme.keys} for ${stops.length} stops. ${
+									theme.opens
+										? 'Press one to open it.'
+										: 'Press one to hear it.'
+								}`
 							)}
 						</p>
 					</div>
@@ -174,6 +189,7 @@ const Header = ({ resumeData, theme, onTheme }) => {
 					stops={stops}
 					label="Stops on my journey"
 					onHit={onHit}
+					onOpen={theme.opens ? goTo : undefined}
 				/>
 			</header>
 		</div>
