@@ -287,7 +287,7 @@
 			"place": "St. Catharines, ON",
 			"start": "2026-05",
 			"end": "",
-			"brief": "enterprise AI support",
+			"brief": "Enterprise AI support",
 			"code": "YCM",
 			"line": "Tier 1 and Tier 2 support for an enterprise AI platform. With AI investigation agents, I cut engineering escalations by an estimated 30%.",
 			"points": [
@@ -304,7 +304,8 @@
 				"Take part in forum discussions, gathering feature requests and product feedback for future improvements.",
 				"Maintain high quality scores in internal QA reviews while sustaining strong productivity.",
 				"Designed and developed a centralized team platform with a ticket tracker, dashboards, schedule planner, shift swaps, SME requests and knowledge hub to improve engagement and raise productivity by an estimated 15%.",
-				"Work with cross-functional teams and share best practices that strengthen the team knowledge base."
+				"Work with cross-functional teams and share best practices that strengthen the team knowledge base.",
+				"Delivered structured shadowing, hands-on coaching, and performance assessments for new hires during the training and nesting phases, evaluating practical competencies, providing constructive feedback, and ensuring operational readiness to independently manage customer interactions in accordance with quality and SLA standards."
 			],
 			"site": true,
 			"resume": true,
@@ -316,7 +317,8 @@
 				"Reproduce issues, isolate the root cause and manage bugs end to end, escalating to engineering with clear evidence.",
 				"Designed and developed a team platform with ticket tracking, dashboards, scheduling, SME requests and a knowledge hub, raising productivity by an estimated 15%.",
 				"Moderate the official developer community forum, solving user issues and gathering feature requests and product feedback.",
-				"Investigate AI model behaviour issues, submit detailed reports and maintain high scores in internal quality reviews."
+				"Investigate AI model behaviour issues, submit detailed reports and maintain high scores in internal quality reviews.",
+				"Delivered structured shadowing, hands-on coaching, and performance assessments for new hires during the training and nesting phases, evaluating practical competencies, providing constructive feedback, and ensuring operational readiness to independently manage customer interactions in accordance with quality and SLA standards."
 			],
 			"wins": [
 				"Designed and built a team platform for tickets, dashboards and shift swaps, which raised productivity by an estimated 15%.",
