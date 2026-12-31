@@ -15,10 +15,10 @@
 	--bar-ink: #ffffff;
 	--hit: brightness(1.2);
 
-	--t1: linear-gradient(150deg, #4430c8, #8a2be0);
-	--t2: linear-gradient(150deg, #c2185b, #d8432a);
-	--t3: linear-gradient(150deg, #00695c, #0a7f46);
-	--t4: linear-gradient(150deg, #14264f, #3f4fb8);
+	--t1: #0a58d0;
+	--t2: #c2203f;
+	--t3: #167a3a;
+	--t4: #1c1c1e;
 	--t1-ink: #ffffff;
 	--t2-ink: #ffffff;
 	--t3-ink: #ffffff;
@@ -468,7 +468,7 @@
 
 /* the question, sent by you */
 [data-theme='iphone'] .stop::before {
-	content: 'How did it all start?';
+	content: 'What came next?';
 	grid-column: 1 / -1;
 	grid-row: 2;
 	justify-self: end;
@@ -481,31 +481,41 @@
 	line-height: 1.35;
 }
 
-[data-theme='iphone'] .stop:nth-child(2)::before {
+/* a stop added later just gets asked about */
+[data-theme='iphone'] #stop-shivam::before {
+	content: 'How did it all start?';
+}
+[data-theme='iphone'] #stop-gtu::before {
 	content: 'Did you study it too?';
 }
-[data-theme='iphone'] .stop:nth-child(3)::before {
+[data-theme='iphone'] #stop-new-my4fw5zu::before {
+	content: 'Did you make things at college?';
+}
+[data-theme='iphone'] #stop-new-my4g1cyn::before {
+	content: 'Did people show up?';
+}
+[data-theme='iphone'] #stop-numerator::before {
 	content: 'And your first big job?';
 }
-[data-theme='iphone'] .stop:nth-child(4)::before {
+[data-theme='iphone'] #stop-freelance::before {
 	content: 'Do you build things on your own?';
 }
-[data-theme='iphone'] .stop:nth-child(5)::before {
+[data-theme='iphone'] #stop-conestoga::before {
 	content: 'What did you do in Canada first?';
 }
-[data-theme='iphone'] .stop:nth-child(6)::before {
+[data-theme='iphone'] #stop-nullzec::before {
 	content: 'Wait, you design as well?';
 }
-[data-theme='iphone'] .stop:nth-child(7)::before {
+[data-theme='iphone'] #stop-kellyconnect::before {
 	content: 'Can you fix my phone?';
 }
-[data-theme='iphone'] .stop:nth-child(8)::before {
+[data-theme='iphone'] #stop-canyon::before {
 	content: 'And what about the music?';
 }
-[data-theme='iphone'] .stop:nth-child(9)::before {
+[data-theme='iphone'] #stop-gatestone::before {
 	content: 'Are you good with difficult calls?';
 }
-[data-theme='iphone'] .stop:nth-child(10)::before {
+[data-theme='iphone'] #stop-accenture::before {
 	content: 'So where are you now?';
 }
 
@@ -570,7 +580,6 @@
 [data-theme='iphone'] .tile {
 	min-height: clamp(17rem, 30vw, 25rem);
 	border-radius: 20px;
-	box-shadow: 0 0.75rem 2rem rgba(20, 20, 60, 0.2);
 	transition: transform 0.25s;
 }
 

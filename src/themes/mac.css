@@ -152,19 +152,8 @@
 }
 
 [data-theme='mac'] .hero h1 {
-	width: fit-content;
 	margin: 0 0 0 -0.04em;
-	padding-right: 0.05em;
-	background: linear-gradient(
-		95deg,
-		#2f5fe0,
-		#a457d8 45%,
-		#e4589a 75%,
-		#f0703a
-	);
-	-webkit-background-clip: text;
-	background-clip: text;
-	color: transparent;
+	color: var(--ink);
 	font-size: clamp(3.25rem, min(9vw, 16vh), 8rem);
 	line-height: 1.02;
 	letter-spacing: -0.055em;
@@ -435,7 +424,7 @@
 	width: 3.25rem;
 	height: 3.25rem;
 	border-radius: 24%;
-	background: linear-gradient(#7a5cff, #c03c98);
+	background: #5b3fd6;
 	color: #ffffff;
 }
 
@@ -482,10 +471,10 @@
 
 /* Projects: four coloured cards, then a striped list */
 [data-theme='mac'] {
-	--t1: linear-gradient(140deg, #2f5fe0, #6a34a8);
-	--t2: linear-gradient(140deg, #8b3fb4, #c02f6e);
-	--t3: linear-gradient(140deg, #0f6f8f, #1b4fb8);
-	--t4: linear-gradient(140deg, #b03a1f, #a82463);
+	--t1: #1f4fc4;
+	--t2: #a3275c;
+	--t3: #0f6580;
+	--t4: #a5391b;
 	--t1-ink: #ffffff;
 	--t2-ink: #ffffff;
 	--t3-ink: #ffffff;

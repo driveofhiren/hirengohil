@@ -2,22 +2,32 @@ import React, { useState } from 'react'
 
 // the rest opens with a button
 const GROUPS = 4
+const ITEMS = 6
+// nobody should have to press a button for one more
+const short = (items) =>
+	items.length > ITEMS + 1 ? items.slice(0, ITEMS) : items
 
 const Resume = ({ resumeData, theme }) => {
 	const [all, setAll] = useState(false)
 	const { skills } = resumeData
 	const plain = theme.id === 'hr'
+	const open = all || plain
 	return (
 		<section id="skills" className="section">
 			<h2>Skills</h2>
 			<div className="skills">
-				{(all || plain ? skills : skills.slice(0, GROUPS)).map((s) => (
+				{(open ? skills : skills.slice(0, GROUPS)).map((s) => (
 					<div key={s.group}>
 						<h3>{s.group}</h3>
 						<ul>
-							{s.items.map((item) => (
+							{(open ? s.items : short(s.items)).map((item) => (
 								<li key={item}>{item}</li>
 							))}
+							{!open && short(s.items) !== s.items && (
+								<li className="skills-rest">
+									and {s.items.length - ITEMS} more
+								</li>
+							)}
 						</ul>
 					</div>
 				))}

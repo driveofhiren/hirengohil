@@ -78,8 +78,11 @@
 	) {
 	border: 0;
 	border-radius: 0;
-	box-shadow: 0 calc(-1 * var(--px)) 0 var(--edge), 0 var(--px) 0 var(--edge),
-		calc(-1 * var(--px)) 0 0 var(--edge), var(--px) 0 0 var(--edge);
+	box-shadow:
+		0 calc(-1 * var(--px)) 0 var(--edge),
+		0 var(--px) 0 var(--edge),
+		calc(-1 * var(--px)) 0 0 var(--edge),
+		var(--px) 0 0 var(--edge);
 }
 
 [data-theme='quest'] .hero .button {
@@ -116,12 +119,13 @@
 [data-theme='quest'] .hero,
 [data-theme='quest'] .journey-view {
 	--walk: 0px;
-	background: url('./art/ground.svg') var(--walk) 100% / auto var(--earth)
+	background:
+		url('./art/ground.svg') var(--walk) 100% / auto var(--earth) repeat-x,
+		url('./art/hills-near.svg') calc(var(--walk) * 0.35)
+			calc(100% - var(--earth) + 2px) / calc(104 * var(--px)) auto repeat-x,
+		url('./art/hills-far.svg') calc(var(--walk) * 0.14)
+			calc(100% - var(--earth) + 2px) / calc(120 * var(--px) * 1.5) auto
 			repeat-x,
-		url('./art/hills-near.svg') calc(var(--walk) * 0.35) calc(100% - var(--earth) + 2px) /
-			calc(104 * var(--px)) auto repeat-x,
-		url('./art/hills-far.svg') calc(var(--walk) * 0.14) calc(100% - var(--earth) + 2px) /
-			calc(120 * var(--px) * 1.5) auto repeat-x,
 		url('./art/clouds.svg') calc(var(--walk) * 0.06) 3rem /
 			calc(160 * var(--px)) auto repeat-x,
 		linear-gradient(#6fd3e6, #c3f3ee 75%);
@@ -135,8 +139,12 @@
 
 [data-theme='quest'] .hero h1 span {
 	color: #ffffff;
-	text-shadow: 0.05em 0.05em 0 #1b1436, -0.022em 0 0 #1b1436,
-		0 -0.022em 0 #1b1436, 0.05em 0 0 #1b1436, 0 0.05em 0 #1b1436;
+	text-shadow:
+		0.05em 0.05em 0 #1b1436,
+		-0.022em 0 0 #1b1436,
+		0 -0.022em 0 #1b1436,
+		0.05em 0 0 #1b1436,
+		0 0.05em 0 #1b1436;
 }
 
 /* Ten blocks to jump at */
@@ -151,8 +159,9 @@
 
 [data-theme='quest'] .bar-fill {
 	right: 0;
-	background: linear-gradient(#1b1436, #1b1436) var(--px) var(--px) / var(--px)
-			var(--px) no-repeat,
+	background:
+		linear-gradient(#1b1436, #1b1436) var(--px) var(--px) / var(--px) var(--px)
+			no-repeat,
 		linear-gradient(#1b1436, #1b1436) calc(100% - var(--px)) var(--px) /
 			var(--px) var(--px) no-repeat,
 		linear-gradient(#1b1436, #1b1436) var(--px) calc(100% - var(--px)) /
@@ -160,8 +169,11 @@
 		linear-gradient(#1b1436, #1b1436) calc(100% - var(--px))
 			calc(100% - var(--px)) / var(--px) var(--px) no-repeat,
 		var(--color);
-	box-shadow: 0 calc(-1 * var(--px)) 0 #1b1436, 0 var(--px) 0 #1b1436,
-		calc(-1 * var(--px)) 0 0 #1b1436, var(--px) 0 0 #1b1436,
+	box-shadow:
+		0 calc(-1 * var(--px)) 0 #1b1436,
+		0 var(--px) 0 #1b1436,
+		calc(-1 * var(--px)) 0 0 #1b1436,
+		var(--px) 0 0 #1b1436,
 		inset 0 calc(-1 * var(--px)) 0 rgba(150, 70, 0, 0.45),
 		inset 0 var(--px) 0 rgba(255, 255, 255, 0.55);
 	animation-name: pop-in;
@@ -239,11 +251,7 @@
 	position: absolute;
 	top: 0;
 	bottom: 0;
-	left: clamp(
-		var(--tall) / 2,
-		(var(--at) + 0.5) * 10%,
-		100% - var(--tall) / 2
-	);
+	left: clamp(var(--tall) / 2, (var(--at) + 0.5) * 10%, 100% - var(--tall) / 2);
 	transition: left 0.22s linear;
 }
 
@@ -328,14 +336,15 @@
 	right: var(--gutter);
 	width: 17.5rem;
 	height: 1.5rem;
-	background: linear-gradient(
-				90deg,
-				transparent calc(var(--p) * 100%),
-				rgba(255, 255, 255, 0.75) 0
-			),
+	background:
+		linear-gradient(
+			90deg,
+			transparent calc(var(--p) * 100%),
+			rgba(255, 255, 255, 0.75) 0
+		),
 		#ffc845;
-	-webkit-mask: linear-gradient(90deg, #000 1.125rem, transparent 0) 0 0 / 1.75rem
-		100%;
+	-webkit-mask: linear-gradient(90deg, #000 1.125rem, transparent 0) 0 0 /
+		1.75rem 100%;
 	mask: linear-gradient(90deg, #000 1.125rem, transparent 0) 0 0 / 1.75rem 100%;
 }
 
@@ -369,7 +378,12 @@
 	z-index: -1;
 	width: 1rem;
 	height: calc(var(--tall) + 1.5rem);
-	background: linear-gradient(90deg, #1b1436 4px, #a5512f 0 calc(100% - 4px), #1b1436 0);
+	background: linear-gradient(
+		90deg,
+		#1b1436 4px,
+		#a5512f 0 calc(100% - 4px),
+		#1b1436 0
+	);
 }
 
 [data-theme='quest'] .stop-year {
@@ -379,7 +393,10 @@
 	margin: 0 0 0.25rem 1.25rem;
 	padding: 0.25rem 0.75rem 0.3125rem;
 	background: #ffffff;
-	box-shadow: 0 -4px 0 #1b1436, -4px 0 0 #1b1436, 4px 0 0 #1b1436;
+	box-shadow:
+		0 -4px 0 #1b1436,
+		-4px 0 0 #1b1436,
+		4px 0 0 #1b1436;
 	font-size: 1.625rem;
 	line-height: 1;
 	transition: background-color 0.2s;
@@ -396,9 +413,7 @@
 [data-theme='quest'] .stop-card {
 	--accent: #7a3fd0;
 	--ink-soft: #4a4166;
-	max-height: calc(
-		100svh - var(--nav) - var(--earth) - var(--tall) - 5.5rem
-	);
+	max-height: calc(100svh - var(--nav) - var(--earth) - var(--tall) - 5.5rem);
 	padding: 1rem 1.25rem 0.625rem;
 	background: #fff3d6;
 	overflow-y: auto;
@@ -464,14 +479,10 @@
 	content: '';
 	margin: 0 -1.25rem 0.5rem;
 	height: 12rem;
-	background: var(--item) 50% 50% / 7.5rem 7.5rem no-repeat,
-		conic-gradient(
-				#b9a6ff 25%,
-				#a48df5 0 50%,
-				#b9a6ff 0 75%,
-				#a48df5 0
-			)
-			50% 0 / 3rem 3rem;
+	background:
+		var(--item) 50% 50% / 7.5rem 7.5rem no-repeat,
+		conic-gradient(#b9a6ff 25%, #a48df5 0 50%, #b9a6ff 0 75%, #a48df5 0) 50% 0 /
+			3rem 3rem;
 	image-rendering: pixelated;
 }
 
@@ -481,7 +492,9 @@
 
 @keyframes hop {
 	to {
-		background-position: 50% calc(50% - 0.75rem), 50% 0;
+		background-position:
+			50% calc(50% - 0.75rem),
+			50% 0;
 	}
 }
 
@@ -644,6 +657,12 @@
 	border-top: 1.5rem solid #1b1436;
 }
 
+@media (min-width: 761px) {
+	[data-theme='quest'] .skills {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
 @media (min-width: 901px) {
 	[data-theme='quest'] {
 		/* the first blocks hang just over the walker, below the words */
@@ -661,9 +680,6 @@
 	}
 
 	/* the last of the eleven is double width, so they fill 4 by 3 */
-	[data-theme='quest'] .skills > div:last-child {
-		grid-column: span 2;
-	}
 }
 
 @media (min-width: 901px) {
@@ -772,9 +788,7 @@
 	}
 
 	[data-theme='quest'] .stop-card {
-		max-height: calc(
-			100svh - var(--nav) - var(--earth) - var(--tall) - 5rem
-		);
+		max-height: calc(100svh - var(--nav) - var(--earth) - var(--tall) - 5rem);
 	}
 
 	[data-theme='quest'] .tiles {
@@ -794,7 +808,9 @@
 
 	[data-theme='quest'] .tile::before {
 		height: 9rem;
-		background-size: 6rem 6rem, 3rem 3rem;
+		background-size:
+			6rem 6rem,
+			3rem 3rem;
 	}
 
 	[data-theme='quest'] .journey-head p {

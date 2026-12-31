@@ -46,11 +46,11 @@
 	position: fixed;
 	inset: 0;
 	z-index: -1;
-	background: radial-gradient(55% 60% at 8% 12%, #6fa8ff 0%, transparent 70%),
+	background:
+		radial-gradient(55% 60% at 8% 12%, #6fa8ff 0%, transparent 70%),
 		radial-gradient(50% 55% at 92% 8%, #ff8fc0 0%, transparent 70%),
 		radial-gradient(55% 60% at 88% 88%, #ffb765 0%, transparent 70%),
-		radial-gradient(55% 60% at 12% 92%, #4fdcc8 0%, transparent 70%),
-		#c9b8ff;
+		radial-gradient(55% 60% at 12% 92%, #4fdcc8 0%, transparent 70%), #c9b8ff;
 }
 
 /* One kind of pane for every widget */
@@ -65,7 +65,7 @@
 		.stop-card,
 		.tile,
 		.project-row,
-		.skills > div,
+		.skills,
 		.certs-list > li,
 		.peek,
 		.set,
@@ -80,7 +80,8 @@
 	background: var(--pane);
 	-webkit-backdrop-filter: blur(22px) saturate(1.5);
 	backdrop-filter: blur(22px) saturate(1.5);
-	box-shadow: 0 10px 34px rgba(24, 34, 84, 0.13),
+	box-shadow:
+		0 10px 34px rgba(24, 34, 84, 0.13),
 		inset 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
@@ -225,14 +226,17 @@
 [data-theme='glass'] .stops::after {
 	height: calc(var(--p) * 100%);
 	min-height: var(--tube);
-	background: linear-gradient(
+	background:
+		linear-gradient(
 			90deg,
 			rgba(255, 255, 255, 0.55),
 			transparent 35%,
 			rgba(18, 26, 51, 0.12)
 		),
 		linear-gradient(#1a3fc4, #7a35c9 45%, #d8327e 75%, #f0782c);
-	background-size: 100% 100%, 100% 100vh;
+	background-size:
+		100% 100%,
+		100% 100vh;
 	background-attachment: scroll, fixed;
 }
 
@@ -268,7 +272,8 @@
 }
 
 [data-theme='glass'] [data-reached] .stop-mark {
-	box-shadow: 0 1px 4px rgba(18, 26, 51, 0.4),
+	box-shadow:
+		0 1px 4px rgba(18, 26, 51, 0.4),
 		0 0 0 0.375rem rgba(255, 255, 255, 0.45);
 }
 
@@ -325,7 +330,8 @@
 	font-size: clamp(1.375rem, 2vw, 1.75rem);
 }
 
-[data-theme='glass'] :is(a.tile, .project-row, .social a, .contact a, .contact-more button):hover {
+[data-theme='glass']
+	:is(a.tile, .project-row, .social a, .contact a, .contact-more button):hover {
 	background: rgba(255, 255, 255, 0.72);
 }
 
@@ -359,11 +365,8 @@
 }
 
 [data-theme='glass'] .skills {
-	gap: 1rem;
-}
-
-[data-theme='glass'] .skills > div {
-	padding: 1.5rem;
+	gap: 2.25rem 2rem;
+	padding: clamp(1.25rem, 2.5vw, 2.25rem);
 }
 
 [data-theme='glass'] .certs {
@@ -561,10 +564,6 @@
 	}
 
 	/* the last of the eleven is double width, so they fill 4 by 3 */
-	[data-theme='glass'] .skills > div:last-child {
-		grid-column: span 2;
-	}
-
 	[data-theme='glass'] .contact .section {
 		padding-bottom: 7rem;
 	}
@@ -645,14 +644,6 @@
 
 	[data-theme='glass'] .skills {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
-
-	[data-theme='glass'] .skills > div:last-child {
-		grid-column: 1 / -1;
-	}
-
-	[data-theme='glass'] .skills > div {
-		padding: 1rem;
 	}
 }
 

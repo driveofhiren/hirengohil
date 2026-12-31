@@ -26,10 +26,10 @@
 	--c7: linear-gradient(160deg, #a03ad0, #2b0a45);
 	--c8: linear-gradient(160deg, #a88414, #382703);
 	--c9: linear-gradient(160deg, #e0402e, #42080a);
-	--t1: linear-gradient(200deg, #24489f, #0f1330 70%);
-	--t2: linear-gradient(200deg, #9a2fc0, #210a35 70%);
-	--t3: linear-gradient(200deg, #b03a22, #2c0a0a 70%);
-	--t4: linear-gradient(200deg, #0c7a78, #06262b 70%);
+	--t1: #1b3574;
+	--t2: #5c1d5a;
+	--t3: #7d2513;
+	--t4: #0b4f4e;
 	--t1-ink: #ffffff;
 	--t2-ink: #ffffff;
 	--t3-ink: #ffffff;

@@ -156,14 +156,21 @@
 	position: absolute;
 	inset: 0 auto 0 0;
 	width: calc(var(--lane) * 4);
-	background: linear-gradient(var(--freelance), var(--freelance)) no-repeat,
+	background:
+		linear-gradient(var(--freelance), var(--freelance)) no-repeat,
 		linear-gradient(var(--work), var(--work)) no-repeat,
 		linear-gradient(var(--study), var(--study)) no-repeat,
 		linear-gradient(var(--volunteer), var(--volunteer)) no-repeat;
-	background-position: 0 var(--fy, 0), var(--lane) var(--wy, 0),
-		calc(var(--lane) * 2) var(--sy, 0), calc(var(--lane) * 3) var(--vy, 0);
-	background-size: var(--w) var(--fh, 0), var(--w) var(--wh, 100%),
-		var(--w) var(--sh, 0), var(--w) var(--vh, 0);
+	background-position:
+		0 var(--fy, 0),
+		var(--lane) var(--wy, 0),
+		calc(var(--lane) * 2) var(--sy, 0),
+		calc(var(--lane) * 3) var(--vy, 0);
+	background-size:
+		var(--w) var(--fh, 0),
+		var(--w) var(--wh, 100%),
+		var(--w) var(--sh, 0),
+		var(--w) var(--vh, 0);
 }
 
 /* work runs from the first stop to the last */
@@ -298,8 +305,9 @@
 	height: 5.5rem;
 	border: 3px solid #111111;
 	border-radius: 0.5rem 0.5rem 0.75rem 0.75rem;
-	background: linear-gradient(#ffe28a, #ffe28a) 50% calc(100% - 0.25rem) /
-			0.75rem 0.25rem no-repeat,
+	background:
+		linear-gradient(#ffe28a, #ffe28a) 50% calc(100% - 0.25rem) / 0.75rem 0.25rem
+			no-repeat,
 		repeating-linear-gradient(#8fb7c9 0 0.75rem, transparent 0.75rem 1.125rem)
 			50% 0.5rem / 0.625rem 4.1rem no-repeat,
 		#eef1f2;
@@ -308,7 +316,8 @@
 /* Projects: posters in frames on the tiled wall */
 [data-theme='metro'] #projects {
 	max-width: none;
-	background: linear-gradient(
+	background:
+		linear-gradient(
 				transparent calc(100% - 1.25rem),
 				#111111 0 calc(100% - 1rem),
 				var(--work) 0
@@ -416,33 +425,13 @@
 }
 
 [data-theme='metro'] .skills {
-	counter-reset: route;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
+	grid-template-columns: repeat(4, minmax(0, 1fr));
 	gap: 0 clamp(1.5rem, 4vw, 4rem);
 }
 
 [data-theme='metro'] .skills > div {
-	position: relative;
-	padding: 1.25rem 0 1.75rem 4rem;
-	border-top: 2px solid #111111;
-	counter-increment: route;
-}
-
-[data-theme='metro'] .skills > div::before {
-	content: counter(route);
-	position: absolute;
-	top: 1.125rem;
-	left: 0;
-	display: grid;
-	place-items: center;
-	width: 2.75rem;
-	height: 2.75rem;
-	border-radius: 50%;
-	background: var(--bullet);
-	color: var(--bullet-ink, #ffffff);
-	font-weight: 700;
-	font-size: 1.375rem;
-	line-height: 1;
+	padding: 1rem 0 1.75rem;
+	border-top: 0.5rem solid var(--bullet);
 }
 
 [data-theme='metro'] .skills > :nth-child(4n + 1) {
@@ -456,7 +445,6 @@
 }
 [data-theme='metro'] .skills > :nth-child(4n) {
 	--bullet: var(--freelance);
-	--bullet-ink: #111111;
 }
 
 [data-theme='metro'] .skills h3 {
@@ -483,14 +471,17 @@
 	gap: 1rem;
 	padding: 1.25rem 1.5rem 3.25rem;
 	border-radius: 1.5rem 3.5rem 0.5rem 0.5rem;
-	background: linear-gradient(
+	background:
+		linear-gradient(
 				transparent calc(100% - 2rem),
 				var(--work) 0 calc(100% - 1rem),
 				transparent 0
 			)
 			no-repeat,
 		linear-gradient(#e6eaec, #c4cbcf);
-	box-shadow: inset 0 3px 0 #ffffff, 0 4px 0 #6f777c;
+	box-shadow:
+		inset 0 3px 0 #ffffff,
+		0 4px 0 #6f777c;
 }
 
 [data-theme='metro'] .peek .art {
@@ -566,12 +557,16 @@
 		top: calc(100% + 0.375rem + 1.15em);
 	}
 
-	[data-theme='metro'] .bar:is(:nth-child(1), :nth-child(3), :nth-child(7)) .bar-note {
+	[data-theme='metro']
+		.bar:is(:nth-child(1), :nth-child(3), :nth-child(7))
+		.bar-note {
 		top: auto;
 		bottom: calc(100% + 0.375rem + 1.15em);
 	}
 
-	[data-theme='metro'] .bar:is(:nth-child(1), :nth-child(3), :nth-child(7)) .bar-name {
+	[data-theme='metro']
+		.bar:is(:nth-child(1), :nth-child(3), :nth-child(7))
+		.bar-name {
 		top: auto;
 		bottom: calc(100% + 0.375rem);
 	}

@@ -13,6 +13,13 @@ const GROUPS = [
 	['Education', ['study']],
 ]
 
+// Instagram shows the work itself, where there is a picture of it.
+const POSTS = {
+	nullzec: 'nullzec-grandoreiro',
+	'new-my4fw5zu': 'prakarsh-tshirt',
+	'new-my4g1cyn': 'prakarsh-logo',
+}
+
 const Stop = ({ stop, index, open, likes }) => {
 	const Icon = stopIcon(stop)
 	const [liked, setLiked] = useState(false)
@@ -34,6 +41,16 @@ const Stop = ({ stop, index, open, likes }) => {
 				aria-hidden="true"
 				onDoubleClick={like}
 				data-liked={(likes && liked) || undefined}
+				data-post={(likes && POSTS[stop.id]) || undefined}
+				style={
+					likes && POSTS[stop.id]
+						? {
+								backgroundImage: `url(${process.env.PUBLIC_URL}/images/graphics/${
+									POSTS[stop.id]
+								}.webp)`,
+							}
+						: undefined
+				}
 			>
 				{stop.year}
 			</p>

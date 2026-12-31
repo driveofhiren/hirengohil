@@ -660,7 +660,6 @@
 	min-height: 0;
 	padding: 1.5rem;
 	border: 1px solid var(--line);
-	border-left: 4px solid var(--tint);
 }
 
 [data-theme='code'] .tiles li {

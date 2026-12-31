@@ -698,6 +698,11 @@ a.tile:hover svg,
 	padding: 0.2rem 0;
 }
 
+.skills-rest {
+	opacity: 0.85;
+	font-style: italic;
+}
+
 /* Certifications */
 
 .certs {

@@ -563,6 +563,13 @@
 }
 
 /* the big heart */
+[data-theme='insta'] .stop-year[data-post] {
+	border: 1px solid var(--line);
+	background: #ffffff center / contain no-repeat;
+	filter: none;
+	font-size: 0;
+}
+
 [data-theme='insta'] .stop-year::after {
 	content: '';
 	position: absolute;
