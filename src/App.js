@@ -8,7 +8,7 @@ import Graphics from './components/Graphics'
 import Music from './components/Music'
 import Footer from './components/Footer'
 import resumeData from './resumeData'
-import themes, { DEFAULT_THEME } from './themes'
+import themes, { DEFAULT_THEME, getDesktop } from './themes'
 import prepare from './themes/prepare'
 
 const find = (id) => themes.find((t) => t.id === id)
@@ -64,6 +64,8 @@ const App = () => {
 		html.dataset.theme = theme.id
 		if (theme.desktop) html.dataset.desktop = theme.desktop
 		else delete html.dataset.desktop
+		if (theme.os) html.dataset.os = ''
+		else delete html.dataset.os
 		prepare(theme.id).catch(() => {})
 		const bar = document.querySelector('meta[name="theme-color"]')
 		if (bar) {
@@ -110,6 +112,18 @@ const App = () => {
 		}
 	}
 
+	const Desktop = theme.os && getDesktop()
+	if (Desktop) {
+		return (
+			<Desktop
+				key={theme.id}
+				data={resumeData}
+				theme={theme}
+				onTheme={choose}
+			/>
+		)
+	}
+
 	return (
 		<>
 			<Header resumeData={resumeData} theme={theme} onTheme={choose} />
@@ -118,7 +132,7 @@ const App = () => {
 				<Portfolio resumeData={resumeData} theme={theme} />
 				<Resume resumeData={resumeData} theme={theme} />
 				<Graphics resumeData={resumeData} />
-				<Music resumeData={resumeData} theme={theme} />
+				<Music resumeData={resumeData} />
 			</main>
 			<Footer resumeData={resumeData} />
 		</>

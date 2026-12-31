@@ -1,6 +1,5 @@
 import React, { useLayoutEffect, useRef, useState } from 'react'
 import { FiArrowUpRight, FiPlay, FiX } from 'react-icons/fi'
-import MediaPlayer from './MediaPlayer'
 import { coverUrl, embedUrl } from '../spotify'
 
 const Out = ({ href, children }) => (
@@ -96,7 +95,7 @@ const songPlayer = (song) => (
 	/>
 )
 
-const Music = ({ resumeData, theme }) => {
+const Music = ({ resumeData }) => {
 	const channel = `https://www.youtube.com/${resumeData.youtubeId}`
 
 	const songs = resumeData.music.map((song) => ({
@@ -140,24 +139,19 @@ const Music = ({ resumeData, theme }) => {
 					</p>
 				</div>
 
-				{theme.player ? (
-					<MediaPlayer tracks={resumeData.music} artist="Spirit Toy" />
-				) : (
-					<MediaList
-						kind="songs"
-						title="Songs"
-						items={songs}
-						count={5}
-						player={songPlayer}
-					/>
-				)}
+				<MediaList
+					kind="songs"
+					title="Songs"
+					items={songs}
+					count={5}
+					player={songPlayer}
+				/>
 
-				{/* on its own the list is three across */}
 				<MediaList
 					kind="videos"
 					title="Videos"
 					items={videos}
-					count={theme.player ? 6 : 5}
+					count={5}
 					player={videoPlayer}
 					more={
 						<Out href={`${channel}/playlists`}>

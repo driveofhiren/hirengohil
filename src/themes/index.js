@@ -4,11 +4,10 @@
 // "keys" is what the playable bars look like in that theme, for the hint.
 // "fonts" is loaded the first time a theme is used.
 // "sideways" makes the journey move across the screen as the page scrolls.
-// "player" puts the songs in an old media player.
 // "group" is the theme's shelf in the picker.
-// "desktop" turns sections into windows (desktop.css), and with 'windows' adds a
-// taskbar and a Start menu. "clock" adds the time, and "windows" lets a mouse
-// move the window in the hero.
+// "os" replaces the page with a computer that has a desktop and windows (src/os).
+// "desktop" turns sections into windows (desktop.css). "clock" adds the time, and
+// "windows" lets a mouse move the window in the hero.
 // "newestFirst" turns the journey round.
 import './spectrum.css'
 
@@ -129,53 +128,40 @@ const themes = [
 		id: 'xp',
 		name: 'Windows XP',
 		group: 'PCs',
-		note: 'Green hills, a Start menu and that media player',
-		keys: 'folders',
-		player: true,
-		desktop: 'windows',
-		clock: true,
-		windows: true,
+		os: true,
+		note: 'A desktop with real windows, a Start menu and that media player',
 		fonts: OPEN_SANS,
 	},
 	{
 		id: 'win7',
 		name: 'Windows 7',
 		group: 'PCs',
-		note: 'Aero glass, Alt+Tab and windows that snap into place',
-		keys: 'previews',
-		desktop: 'windows',
-		clock: true,
-		windows: true,
+		os: true,
+		note: 'Glass windows that snap, and a stack of them in 3D',
 		fonts: OPEN_SANS,
 	},
 	{
 		id: 'win8',
 		name: 'Windows 8',
 		group: 'PCs',
-		note: 'A Start screen of live tiles that scrolls sideways',
-		keys: 'tiles',
-		sideways: true,
+		os: true,
+		note: 'A Start screen of live tiles that opens into full-screen apps',
 		fonts: OPEN_SANS,
 	},
 	{
 		id: 'win10',
 		name: 'Windows 10',
 		group: 'PCs',
-		note: 'Dark, flat and lit from behind, with a timeline',
-		keys: 'tiles',
-		desktop: 'windows',
-		clock: true,
+		os: true,
+		note: 'Dark, flat windows, with a search and all of them at once',
 		fonts: OPEN_SANS,
 	},
 	{
 		id: 'win11',
 		name: 'Windows 11',
 		group: 'PCs',
-		note: 'A bloom, round corners and an update history',
-		keys: 'pinned apps',
-		desktop: 'windows',
-		clock: true,
-		windows: true,
+		os: true,
+		note: 'Round windows, snap layouts and a Start menu in the middle',
 		fonts: OPEN_SANS,
 	},
 	{
@@ -238,12 +224,21 @@ const themes = [
 export const DEFAULT_THEME = 'spectrum'
 
 let others
-// The css of every theme but the default one, which most visitors never need.
+let Desktop
+export const getDesktop = () => Desktop
+
+// The css of every theme but the default one, which most visitors never need, and
+// the computer that some of them run.
 export const loadStyles = (id) => {
 	if (id === DEFAULT_THEME) return Promise.resolve()
 	others =
 		others ||
-		import('./others').catch((error) => {
+		Promise.all([
+			import('./others'),
+			import('../os/Desktop').then((m) => {
+				Desktop = m.default
+			}),
+		]).catch((error) => {
 			others = null
 			throw error
 		})

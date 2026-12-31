@@ -3,7 +3,6 @@ import { FiPlay, FiSquare } from 'react-icons/fi'
 import Bars from './Bars'
 import Scenery from './Scenery'
 import ThemePicker from './ThemePicker'
-import StartMenu from './StartMenu'
 import Clock from './Clock'
 import useActiveSection from '../useActiveSection'
 import useDrag from '../useDrag'
@@ -54,14 +53,6 @@ const Header = ({ resumeData, theme, onTheme }) => {
 	return (
 		<div className="masthead">
 			<nav className="nav" aria-label="Main">
-				{theme.desktop === 'windows' && (
-					<StartMenu
-						resumeData={resumeData}
-						theme={theme}
-						links={LINKS}
-						onTheme={onTheme}
-					/>
-				)}
 				<a className="nav-name" href="#home">
 					{resumeData.name}
 				</a>
